@@ -2,6 +2,7 @@ name: 🏗️ CI
 
 on:
   pull_request:
+    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.head.label || github.head_ref || github.ref }}
@@ -31,6 +32,7 @@ jobs:
 
       - uses: ./.github/actions/minify-assets
       - run: ./scripts/androidx-release-notes.main.kts build --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      # Native Pages previews are in private alpha. See https://github.com/actions/deploy-pages/issues/337
       - name: Upload complete site
         id: site
         uses: actions/upload-artifact@v7
@@ -130,7 +132,7 @@ jobs:
 
           | Artifact | Link |
           | :--- | :--- |
-          | Complete site | [Download ZIP]($SITE_URL) |
+          | Site | [Download ZIP]($SITE_URL) |
           | Index | [index.html]($INDEX_URL) |
           | Latest release notes | [${LATEST_PAGE#site/}]($LATEST_URL) |
           | Screenshots | $SCREENSHOTS |
