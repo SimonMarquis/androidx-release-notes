@@ -2,7 +2,6 @@ name: 🏗️ CI
 
 on:
   pull_request:
-    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.head.label || github.head_ref || github.ref }}
@@ -20,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      site_url: ${{ steps.site.outputs.artifact-url }}
       index_url: ${{ steps.index.outputs.artifact-url }}
       latest_url: ${{ steps.latest_html.outputs.artifact-url }}
       latest_page: ${{ steps.latest.outputs.page }}
@@ -31,6 +31,15 @@ jobs:
 
       - uses: ./.github/actions/minify-assets
       - run: ./scripts/androidx-release-notes.main.kts build --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload complete site
+        id: site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site/
+          archive: true
+          include-hidden-files: true
+          if-no-files-found: error
       - run: ./scripts/androidx-release-notes.main.kts build --embedded --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload index.html
@@ -107,6 +116,7 @@ jobs:
       - name: Post artifact links in PR comment
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          SITE_URL: ${{ needs.build.outputs.site_url }}
           INDEX_URL: ${{ needs.build.outputs.index_url }}
           LATEST_URL: ${{ needs.build.outputs.latest_url }}
           LATEST_PAGE: ${{ needs.build.outputs.latest_page }}
@@ -120,6 +130,7 @@ jobs:
 
           | Artifact | Link |
           | :--- | :--- |
+          | Complete site | [Download ZIP]($SITE_URL) |
           | Index | [index.html]($INDEX_URL) |
           | Latest release notes | [${LATEST_PAGE#site/}]($LATEST_URL) |
           | Screenshots | $SCREENSHOTS |

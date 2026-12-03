@@ -67,7 +67,7 @@ Run `./scripts/androidx-release-notes.main.kts <command>` from the repository ro
 
 ### Workflows
 
-- [![🏗️ CI](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/ci.yml) builds self-contained preview pages and screenshots on PRs.
+- [![🏗️ CI](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/ci.yml) uploads the complete site, self-contained preview pages, and screenshots on PRs. Extract the `site` ZIP and run `python3 -m http.server 8000` from the directory containing `index.html`.
 - [![🔃 RSS sync](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/rss.yml/badge.svg)](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/rss.yml) runs `sync rss` periodically and commits new JSON in `data/`.
 - [![🧭 Drift sync](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/drift.yml/badge.svg)](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/drift.yml) runs `sync all-channel` weekly and opens a PR when `data/` drifts.
 - [![📝 Pages sync](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/pages.yml/badge.svg)](https://github.com/SimonMarquis/androidx-release-notes/actions/workflows/pages.yml) builds and deploys the site, refreshes `art/` screenshots, and syncs releases.
