@@ -1046,9 +1046,9 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         val active = releases.filterNot(Release::ignored)
             .sortedWith(compareByDescending<Release> { it.date }.thenByDescending { it.updated })
         require(active.distinctBy(Release::anchor).size == active.size) { "Release anchors must be unique" }
-        // Artifacts are listed by name, ignoring the case; the stable sort keeps the stored order of equal names.
+        val entryOrder = compareBy(Entry::group).thenBy(String.CASE_INSENSITIVE_ORDER, Entry::name)
         val decorated = active.map { release ->
-            val entries = release.entries.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER, Entry::name))
+            val entries = release.entries.sortedWith(entryOrder)
             release.copy(entries = entries.map { it.copy(html = ReferenceLinks.decorate(it.html)) })
         }
 
