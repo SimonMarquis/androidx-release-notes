@@ -66,7 +66,6 @@ import kotlin.io.path.Path
 import kotlin.io.path.createDirectories
 import kotlin.io.path.copyToRecursively
 import kotlin.io.path.createTempFile
-import kotlin.io.path.deleteExisting
 import kotlin.io.path.deleteIfExists
 import kotlin.io.path.exists
 import kotlin.io.path.listDirectoryEntries
@@ -1029,7 +1028,6 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
     private val siteTitle = "AndroidX Release Notes"
     private val siteUrl = "https://simonmarquis.github.io/androidx-release-notes/"
     private val siteDescription = "Browse AndroidX release notes across libraries and dates in one place."
-    private val datedPage = Regex("^\\d{4}-\\d{2}-\\d{2}\\.html$")
     private val assets = mutableMapOf<String, String>()
     private val favicon by lazy {
         if (embedded) "data:image/svg+xml;base64," + Base64.encode(asset("favicon.svg").trim().toByteArray())
@@ -1052,13 +1050,6 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         output.resolve("index.html").writeAtomically(page(decorated))
         val dated = decorated.groupBy(Release::date)
         dated.forEach { (date, releases) -> output.resolve("$date.html").writeAtomically(page(releases, date)) }
-        val datedPages = dated.keys.mapTo(mutableSetOf()) { "$it.html" }
-        output.listDirectoryEntries("*.html")
-            .filter { datedPage.matches(it.name) && it.name !in datedPages }
-            .forEach {
-                Log.info("🗑️ Removing stale page ${it.name}")
-                it.deleteExisting()
-            }
         output.resolve("sitemap.xml").writeAtomically(sitemap(dated))
         Log.info("✅ Rendered index.html, sitemap.xml and ${dated.size} dated pages in $output")
     }
