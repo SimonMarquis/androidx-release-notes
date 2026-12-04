@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      site_url: ${{ steps.site.outputs.artifact-url }}
+      site_artifact_id: ${{ steps.site.outputs.artifact_id }}
       index_url: ${{ steps.index.outputs.artifact-url }}
       latest_url: ${{ steps.latest_html.outputs.artifact-url }}
       latest_page: ${{ steps.latest.outputs.page }}
@@ -35,13 +35,11 @@ jobs:
       # Native Pages previews are in private alpha. See https://github.com/actions/deploy-pages/issues/337
       - name: Upload complete site
         id: site
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-pages-artifact@v5
         with:
-          name: site
-          path: site/
-          archive: true
+          path: site
+          retention-days: ${{ github.retention_days }}
           include-hidden-files: true
-          if-no-files-found: error
       - run: ./scripts/androidx-release-notes.main.kts build --embedded --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload index.html
@@ -118,7 +116,7 @@ jobs:
       - name: Post artifact links in PR comment
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          SITE_URL: ${{ needs.build.outputs.site_url }}
+          SITE_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts/${{ needs.build.outputs.site_artifact_id }}
           INDEX_URL: ${{ needs.build.outputs.index_url }}
           LATEST_URL: ${{ needs.build.outputs.latest_url }}
           LATEST_PAGE: ${{ needs.build.outputs.latest_page }}
