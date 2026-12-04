@@ -44,7 +44,7 @@
 
   //region Search and filters
   root.classList.remove("loading");
-  const isIndex = document.body.hasAttribute("data-date-navigation");
+  const isTimeline = document.body.hasAttribute("data-date-navigation");
   const header = document.querySelector(".site-header");
 
   const components = [...document.querySelectorAll(".component")];
@@ -52,7 +52,6 @@
   const groups = [...document.querySelectorAll(".date-group")];
   const search = document.getElementById("release-search");
   const filterButtons = [...document.querySelectorAll("[data-filter]")];
-  const dateLinks = [...document.querySelectorAll(".date-link, .date-back")].map(link => [link, new URL(link.href)]);
 
   const selectedKinds = new Set();
   let lastSearch = location.search;
@@ -70,11 +69,11 @@
     }
     for (const group of groups) {
       // Dated pages keep their date heading (and back chevron) even when nothing matches.
-      const hide = isIndex && !group.querySelector(".component:not([hidden])");
+      const hide = isTimeline && !group.querySelector(".component:not([hidden])");
       if (group.hidden !== hide) group.hidden = hide;
     }
   };
-  // Keep shareable filters in the URL and in date links, including links opened in a new tab.
+  // Keep shareable filters in the URL.
   const syncUrl = () => {
     const url = new URL(location.href);
     if (search.value.trim()) url.searchParams.set("q", search.value);
@@ -83,12 +82,16 @@
     for (const kind of selectedKinds) url.searchParams.append("s", kind);
     history.replaceState(history.state, "", url);
     lastSearch = url.search;
-    for (const [link, target] of dateLinks) {
-      if (target.search === url.search) continue;
-      target.search = url.search;
-      link.href = target.href;
-    }
   };
+  // Links between pages carry the filters, including links opened in a new tab or copied. A link is updated
+  // right before use, so typing does not rewrite the thousands of heading links on the index.
+  const carryFilters = event => {
+    const link = event.target instanceof Element && event.target.closest(".date-link, .date-back, .name a, .breadcrumbs a");
+    if (link && link.search !== location.search) link.search = location.search;
+  };
+  for (const type of ["pointerover", "pointerdown", "focusin", "contextmenu", "click"]) {
+    document.addEventListener(type, carryFilters, {capture: true, passive: true});
+  }
   const restoreFilters = (initial = false) => {
     const params = new URL(location.href).searchParams;
     const query = params.get("q") ?? "";
@@ -169,14 +172,16 @@
   // Record the clicked date in the URL before leaving, so Back lands on it via the alignment below.
   // Manual restoration stops the browser from restoring a pixel offset that no longer matches the
   // reloaded page, where off-screen components only have estimated heights.
-  // When the previous history entry is the index, a dated page's back chevron returns to it
-  // (keeping its position) instead of loading it again. Without the Navigation API it stays a link.
+  // When the previous history entry is a timeline (any page of the site but the dated ones), a dated page's
+  // back chevron returns to it, keeping its position. Without the Navigation API it stays a link to the index.
   document.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
     const back = event.target.closest(".date-back");
     const previous = back && window.navigation?.entries()[navigation.currentEntry.index - 1];
     const previousUrl = previous && new URL(previous.url);
-    if (previousUrl && previousUrl.pathname.replace(/index\.html$/, "") === back.pathname && previousUrl.search === back.search) {
+    const previousPath = previousUrl?.pathname.replace(/index\.html$/, "");
+    const fromTimeline = previousUrl && previousPath.startsWith(back.pathname) && !/\/\d{4}-\d{2}-\d{2}\.html$/.test(previousPath);
+    if (fromTimeline && previousUrl.search === location.search) {
       event.preventDefault();
       history.back();
       return;
@@ -198,7 +203,7 @@
   //endregion
 
   //region Date navigation
-  if (!isIndex) return;
+  if (!isTimeline) return;
   const visibleGroups = () => groups.filter(group => !group.hidden);
   const currentIndex = visible => {
     const edge = header.getBoundingClientRect().bottom + 16;

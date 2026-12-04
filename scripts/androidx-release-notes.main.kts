@@ -66,7 +66,6 @@ import kotlin.io.path.Path
 import kotlin.io.path.createDirectories
 import kotlin.io.path.copyToRecursively
 import kotlin.io.path.createTempFile
-import kotlin.io.path.deleteExisting
 import kotlin.io.path.deleteIfExists
 import kotlin.io.path.exists
 import kotlin.io.path.listDirectoryEntries
@@ -1024,43 +1023,62 @@ class Archive(private val directory: Path = Path(DATA_DIR)) {
 val STATIC_DIR = "static"
 val OUTPUT_DIR = "site"
 
-/** Renders the index and one page per release date into [output], along with a copy of the hand-written [static] files. */
+/** The canonical path is relative to the deployed site, which can live under any base URL. */
+private sealed class SitePage(val path: String) {
+    object Index : SitePage("index.html")
+    class Dated(val date: LocalDate) : SitePage("$date.html")
+    data class Group(val id: String) : SitePage("$id.html")
+    data class Artifact(val group: String, val id: String) : SitePage("$group/$id.html")
+
+    val root = "../".repeat(path.count { it == '/' })
+    val home = root.ifEmpty { "./" }
+}
+
+/** Renders release timelines into [output], along with a copy of the hand-written [static] files. */
 class SiteRenderer(private val static: Path, private val output: Path, private val embedded: Boolean, private val minified: Boolean) {
     private val siteTitle = "AndroidX Release Notes"
     private val siteUrl = "https://simonmarquis.github.io/androidx-release-notes/"
     private val siteDescription = "Browse AndroidX release notes across libraries and dates in one place."
-    private val datedPage = Regex("^\\d{4}-\\d{2}-\\d{2}\\.html$")
     private val assets = mutableMapOf<String, String>()
-    private val favicon by lazy {
-        if (embedded) "data:image/svg+xml;base64," + Base64.encode(asset("favicon.svg").trim().toByteArray())
-        else "assets/favicon.svg"
-    }
+    private val embeddedFavicon by lazy { "data:image/svg+xml;base64," + Base64.encode(asset("favicon.svg").trim().toByteArray()) }
 
     fun render(releases: List<Release>) {
         val active = releases.filterNot(Release::ignored)
             .sortedWith(compareByDescending<Release> { it.date }.thenByDescending { it.updated })
         require(active.distinctBy(Release::anchor).size == active.size) { "Release anchors must be unique" }
-        // Artifacts are listed by name, ignoring the case; the stable sort keeps the stored order of equal names.
+        val entryOrder = compareBy(Entry::group).thenBy(String.CASE_INSENSITIVE_ORDER, Entry::name)
         val decorated = active.map { release ->
-            val entries = release.entries.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER, Entry::name))
+            val entries = release.entries.sortedWith(entryOrder)
             release.copy(entries = entries.map { it.copy(html = ReferenceLinks.decorate(it.html)) })
         }
 
         Log.info("🏗️ Rendering ${active.size} releases (${releases.size - active.size} ignored)")
         output.createDirectories()
         static.copyToRecursively(output, followLinks = false, overwrite = true)
-        output.resolve("index.html").writeAtomically(page(decorated))
-        val dated = decorated.groupBy(Release::date)
-        dated.forEach { (date, releases) -> output.resolve("$date.html").writeAtomically(page(releases, date)) }
-        val datedPages = dated.keys.mapTo(mutableSetOf()) { "$it.html" }
-        output.listDirectoryEntries("*.html")
-            .filter { datedPage.matches(it.name) && it.name !in datedPages }
-            .forEach {
-                Log.info("🗑️ Removing stale page ${it.name}")
-                it.deleteExisting()
+        val lastModified = mutableMapOf<String, LocalDate?>()
+        fun write(page: SitePage, releases: List<Release>) {
+            // Group pages share the site root with the index, the dated pages and the static files.
+            require(page.path !in lastModified && static.resolve(page.path).notExists()) { "${page.path} clashes with another site file" }
+            output.resolve(page.path).writeAtomically("<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html { pageContent(page, releases) })
+            lastModified[page.path] = releases.maxOfOrNull(Release::updated)?.atOffset(UTC)?.toLocalDate()
+        }
+
+        write(SitePage.Index, decorated)
+        val histories = mutableMapOf<SitePage, MutableList<Release>>()
+        for (release in decorated) {
+            write(SitePage.Dated(release.date), listOf(release))
+            for ((group, entries) in release.entries.groupBy(Entry::group)) {
+                require(group.isNotEmpty() && group == group.slug()) { "Invalid group ID: $group" }
+                histories.getOrPut(SitePage.Group(group)) { mutableListOf() }.add(release.copy(entries = entries))
+                for ((id, versions) in entries.groupBy(Entry::id)) {
+                    require(id.isNotEmpty() && id == id.slug()) { "Invalid artifact ID in $group: $id" }
+                    histories.getOrPut(SitePage.Artifact(group, id)) { mutableListOf() }.add(release.copy(entries = versions))
+                }
             }
-        output.resolve("sitemap.xml").writeAtomically(sitemap(dated))
-        Log.info("✅ Rendered index.html, sitemap.xml and ${dated.size} dated pages in $output")
+        }
+        histories.forEach { (page, releases) -> write(page, releases) }
+        output.resolve("sitemap.xml").writeAtomically(sitemap(lastModified))
+        Log.info("✅ Rendered ${lastModified.size} pages and sitemap.xml in $output")
     }
 
     //region Assets
@@ -1080,36 +1098,37 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             .joinToString("\n")
     }
 
-    private fun HEAD.stylesheetAsset(name: String) =
-        if (embedded) style { unsafe { +embeddedAsset(name, "css") } } else link(rel = "stylesheet", href = "assets/${assetName(name, "css")}")
+    private fun HEAD.stylesheetAsset(name: String, root: String) =
+        if (embedded) style { unsafe { +embeddedAsset(name, "css") } } else link(rel = "stylesheet", href = "${root}assets/${assetName(name, "css")}")
 
-    private fun FlowOrMetaDataOrPhrasingContent.scriptAsset(name: String) =
-        if (embedded) script { unsafe { +embeddedAsset(name, "js") } } else script(src = "assets/${assetName(name, "js")}") {}
+    private fun FlowOrMetaDataOrPhrasingContent.scriptAsset(name: String, root: String) =
+        if (embedded) script { unsafe { +embeddedAsset(name, "js") } } else script(src = "${root}assets/${assetName(name, "js")}") {}
 
     //endregion
 
     //region Pages
 
-    /**
-     * Lists the index and dated pages. The index follows the weekly release cadence; dated pages rarely change once published.
-     */
-    private fun sitemap(dated: Map<LocalDate, List<Release>>): String {
-        val dates = dated.mapValues { (_, releases) -> releases.maxOf(Release::updated).atOffset(UTC).toLocalDate() }
-        return """
-        |<?xml version="1.0" encoding="UTF-8"?>
-        |<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        |  <url><loc>$siteUrl</loc>${dates.values.maxOrNull()?.let { "<lastmod>$it</lastmod>" } ?: ""}<changefreq>weekly</changefreq></url>
-        |${dates.entries.joinToString("\n") { (date, updated) -> "  <url><loc>$siteUrl$date.html</loc><lastmod>$updated</lastmod></url>" }}
-        |</urlset>
-        |""".trimMargin()
+    private fun sitemap(lastModified: Map<String, LocalDate?>): String = buildString {
+        appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
+        appendLine("""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">""")
+        for ((path, updated) in lastModified) {
+            val index = path == SitePage.Index.path
+            append("  <url><loc>$siteUrl${if (index) "" else path}</loc>")
+            updated?.let { append("<lastmod>$it</lastmod>") }
+            if (index) append("<changefreq>weekly</changefreq>")
+            appendLine("</url>")
+        }
+        appendLine("</urlset>")
     }
 
-    /** Renders the index when [date] is null, or the page of that date. */
-    private fun page(releases: List<Release>, date: LocalDate? = null): String =
-        "<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html { pageContent(releases, date) }
-
-    private fun HTML.pageContent(releases: List<Release>, date: LocalDate?) {
-        val index = date == null
+    private fun HTML.pageContent(page: SitePage, releases: List<Release>) {
+        val timeline = page !is SitePage.Dated
+        val label = when (page) {
+            SitePage.Index -> null
+            is SitePage.Dated -> page.date.heading
+            is SitePage.Group -> page.id
+            is SitePage.Artifact -> "${page.group} / ${releases.first().entries.first().name}"
+        }
         lang = "en"
         head {
             meta(charset = "utf-8")
@@ -1119,26 +1138,55 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             meta(name = "theme-color", content = "#1b1e22") { attributes("media" to "(prefers-color-scheme: dark)", "data-theme-color" to "dark") }
             // Links open in a new tab unless they set target="_self"; this keeps the attribute off every note link.
             base { attributes["target"] = "_blank" }
-            title(if (date == null) siteTitle else "$siteTitle · ${date.heading}")
-            meta(name = "description", content = if (date == null) siteDescription else description(date, releases))
-            link(rel = "canonical", href = if (date == null) siteUrl else "$siteUrl$date.html")
-            if (!embedded) link(rel = "icon", href = "favicon.ico") { attributes["sizes"] = "48x48" }
-            link(rel = "icon", type = "image/svg+xml", href = favicon)
+            title(if (label == null) siteTitle else "$siteTitle · $label")
+            val description = when (page) {
+                SitePage.Index -> siteDescription
+                is SitePage.Dated -> description(page.date, releases)
+                else -> "Browse the AndroidX release history for $label by date."
+            }
+            meta(name = "description", content = description)
+            link(rel = "canonical", href = if (page == SitePage.Index) siteUrl else siteUrl + page.path)
+            if (!embedded) link(rel = "icon", href = "${page.root}favicon.ico") { attributes["sizes"] = "48x48" }
+            link(rel = "icon", type = "image/svg+xml", href = if (embedded) embeddedFavicon else "${page.root}assets/favicon.svg")
             // Apply the saved theme before the stylesheet or page content can paint.
             script { unsafe { +asset("theme-init.js") } }
-            stylesheetAsset("site.css")
+            stylesheetAsset("site.css", page.root)
         }
         body {
-            if (index) attributes["data-date-navigation"] = "true"
-            siteHeader(index = index)
+            if (timeline) attributes["data-date-navigation"] = "true"
+            siteHeader(page)
             main("page-content") {
                 div("content-inner") {
+                    if (page != SitePage.Index) nav("breadcrumbs") {
+                        attributes["aria-label"] = "Breadcrumb"
+                        // A dated page returns to its date on the index.
+                        a(if (page is SitePage.Dated) "./#${releases.single().anchor}" else page.home) {
+                            target = "_self"
+                            +"All releases"
+                        }
+                        +" / "
+                        if (page is SitePage.Artifact) {
+                            a(page.root + SitePage.Group(page.group).path, classes = "group-id") {
+                                target = "_self"
+                                +page.group
+                            }
+                            +" / "
+                        }
+                        span(if (page is SitePage.Group) "group-id" else null) {
+                            attributes["aria-current"] = "page"
+                            +when (page) {
+                                is SitePage.Dated -> page.date.heading
+                                is SitePage.Group -> page.id
+                                else -> releases.first().entries.first().name
+                            }
+                        }
+                    }
                     div("release-groups") {
-                        releases.forEach { dateGroup(it, index) }
+                        releases.forEach { dateGroup(it, page) }
                     }
                 }
             }
-            scriptAsset("site.js")
+            scriptAsset("site.js", page.root)
         }
     }
 
@@ -1151,9 +1199,9 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         return prefix + (kept ?: entries.first()) + ", and more."
     }
 
-    private fun FlowContent.siteHeader(index: Boolean) = header("site-header") {
+    private fun FlowContent.siteHeader(page: SitePage) = header("site-header") {
         div("header-inner") {
-            a(href = if (index) "#" else "./", classes = "brand") {
+            a(href = if (page == SitePage.Index) "#" else page.home, classes = "brand") {
                 target = "_self"
                 span("brand-name") { +"AndroidX" }
                 span("brand-subtitle") { +"Release Notes" }
@@ -1170,7 +1218,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             // Grouped in one grid column so the filters stay centered until the expanded search needs the room.
             div("header-actions") {
                 // Shown while the page is loading; site.js ends loading once the page is parsed.
-                if (index) span("loader") { attributes["aria-hidden"] = "true" }
+                if (page !is SitePage.Dated) span("loader") { attributes["aria-hidden"] = "true" }
                 // CSS expands the field while it is focused or filled; the icon label focuses it.
                 div("search-control") {
                     label("search-icon") {
@@ -1197,29 +1245,29 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         }
     }
 
-    private fun FlowContent.dateGroup(release: Release, index: Boolean) = section("date-group") {
+    private fun FlowContent.dateGroup(release: Release, page: SitePage) = section("date-group") {
         val anchor = release.anchor
         id = anchor
         div("date-divider") {
-            if (index) div("date-stepper") {
+            if (page !is SitePage.Dated) div("date-stepper") {
                 attributes("role" to "group", "aria-label" to "Navigate release dates")
                 // CSS greys out the steps past the first and last visible dates.
                 dateStep("previous", "Previous date (newer)", "P")
                 dateStep("next", "Next date (older)", "N")
             } else a("./#$anchor", classes = "date-back") {
-                // site.js turns a plain click into history.back() when the previous history entry is the index.
+                // site.js turns a plain click into history.back() when the previous history entry is a timeline.
                 target = "_self"
-                attributes["title"] = "All releases"
+                attributes["title"] = "Back"
             }
             h2("date-title") {
-                if (index) a("${release.date}.html", classes = "date-link") {
+                if (page !is SitePage.Dated) a(page.root + SitePage.Dated(release.date).path, classes = "date-link") {
                     target = "_self"
                     +release.date.heading
                 } else +release.date.heading
             }
             div("divider-line")
         }
-        div("card") { release.entries.forEach { entry(release, it, anchor) } }
+        div("card") { release.entries.forEach { entry(release, it, page) } }
     }
 
     private fun FlowContent.dateStep(step: String, label: String, key: String) =
@@ -1232,17 +1280,31 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             )
         }
 
-    private fun FlowContent.entry(release: Release, entry: Entry, anchor: String) {
+    private fun FlowContent.entry(release: Release, entry: Entry, page: SitePage) {
         val version = entry.version.lowercase()
         val kind = listOf("alpha", "beta", "rc").firstOrNull { it in version } ?: "stable"
         article("component") {
             attributes(
                 "data-release-kind" to kind,
-                "data-search" to "${entry.name} ${entry.version} ${release.date} ${release.date.heading}".lowercase(),
+                "data-search" to "${entry.group} ${entry.name} ${entry.version} ${release.date} ${release.date.heading}".lowercase(),
             )
-            id = "$anchor-${listOf(entry.group, entry.id).distinct().joinToString("-")}-${entry.version.slug()}"
+            id = "${release.anchor}-${listOf(entry.group, entry.id).distinct().joinToString("-")}-${entry.version.slug()}"
             div("head") {
-                h3("name") { a(entry.url.pageUrl) { +entry.name } }
+                h3("name") {
+                    if (page == SitePage.Index || page is SitePage.Dated) span("group-prefix group-id") {
+                        a(page.root + SitePage.Group(entry.group).path) {
+                            target = "_self"
+                            attributes["title"] = "Group history · ${entry.group}"
+                            +entry.group
+                        }
+                        +" / "
+                    }
+                    if (page is SitePage.Artifact) +entry.name else a(page.root + SitePage.Artifact(entry.group, entry.id).path) {
+                        target = "_self"
+                        attributes["title"] = "Artifact history · ${entry.name}"
+                        +entry.name
+                    }
+                }
                 div("actions") {
                     entry.commits?.let { a(href = it, classes = "commits") { attributes["title"] = "Git commits" } }
                     a(href = entry.url, classes = "badge $kind") { +entry.version }
