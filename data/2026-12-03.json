@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "id": "tag:google.com,2016:androidx-release-notes#december_03_2026",
+  "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#december_03_2026",
+  "updated": "2026-12-04T07:40:09.771296480Z",
+  "rssUpdated": "2026-12-03T19:59:00Z",
+  "entries": [
+    {
+      "group": "test-backup",
+      "id": "automated-backup-restore-test",
+      "name": "Automated Backup Restore Test",
+      "version": "1.0.0-alpha06",
+      "url": "https://developer.android.com/jetpack/androidx/releases/test-backup#1.0.0-alpha06",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Added <code>BackupRestoreController.reinstallApp</code> and <code>AppResetMode</code>. With <code>AppResetMode.REINSTALL</code>, <code>runBackupRestoreFlow</code> reinstalls the app before the restore instead of clearing its data. <code>AppResetMode.REINSTALL</code> can't be used with <code>BackupTransportMode.LOCAL</code>. (<a href=\"https://android-review.googlesource.com/#/q/I26f04811fd423d674ea285a3ac826bd91aaff583\">I26f04</a>)</li>\n <li><code>StorageDomain.CustomData</code> takes <code>populateArgs</code> and <code>verifyArgs</code>, one for each action, instead of <code>args</code>: pass both, or neither. <code>BackupRestoreExtension.resolveParameter</code> and <code>supportsParameter</code> now take non-null parameters. (<a href=\"https://android-review.googlesource.com/#/q/I2ec386fec0197cd290f6478572f867802a96d380\">I2ec38</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Backups in <code>BackupTransportMode.CLOUD_UNENCRYPTED</code> no longer include authentication data, such as restore credentials. (<a href=\"https://android-review.googlesource.com/#/q/I0ec4048cce99f04cbeb79e5768737575054a9d9e\">I0ec40</a>)</li>\n <li><code>performBackup</code> and <code>performRestore</code> now succeed when a backup has only authentication data, such as a restore credential: for a device-to-device backup of an app with <code>android:allowBackup=false</code>, and for a restore whose app data is skipped. <code>runBackupRestoreFlow</code> still fails then, unless all its storage domains are <code>CustomData</code> or <code>ExcludedData</code>. (<a href=\"https://android-review.googlesource.com/#/q/I83f5564d4903323bf7031d2c6776cd879e5a7e89\">I83f55</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..d41a274a0997f9c58c0a49be06e85e8e21e27be1/test/backup"
+    }
+  ]
+}
