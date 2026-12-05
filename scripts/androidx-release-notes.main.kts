@@ -1265,6 +1265,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 attributes["title"] = "Back"
             }
             h2("date-title") {
+                attributes["title"] = "Updated ${release.updated.updatedHeading}"
                 if (page !is SitePage.Dated) a(page.root + SitePage.Dated(release.date).path, classes = "date-link") {
                     target = "_self"
                     +release.date.heading
@@ -1696,6 +1697,11 @@ private val anchorFormatter = DateTimeFormatter.ofPattern("MMMM_dd_uuuu", Locale
 
 /** The release heading of this date, e.g. "October 7, 2026". */
 val LocalDate.heading: String get() = format(headingFormatter)
+
+private val updatedFormatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, uuuu 'at' HH:mm:ss 'UTC'", Locale.US).withZone(UTC)
+
+/** The precise update time of this release, e.g. "Tuesday, October 7, 2026 at 12:34:56 UTC". */
+val Instant.updatedHeading: String get() = updatedFormatter.format(this)
 
 /** The current all-channel anchor of this date, e.g. "october_07_2026". */
 val LocalDate.anchor: String get() = format(anchorFormatter).lowercase(Locale.US)
