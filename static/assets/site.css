@@ -364,7 +364,7 @@ button, input {
   border-radius: 0 0 11px 11px;
   background: var(--surface);
   color: var(--secondary);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .header-row .stat-sep, .header-row .crumb-sep {
