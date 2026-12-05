@@ -132,7 +132,7 @@ jobs:
           | :--- | :--- |
           | Site | [Download]($SITE_URL) |
           | Index | [index.html]($INDEX_URL) |
-          | Latest release notes | [${LATEST_PAGE#site/}]($LATEST_URL) |
+          | Latest release notes | [${LATEST_PAGE#site/dates/}]($LATEST_URL) |
           | Screenshots | $SCREENSHOTS |
 
           <sub><em>The artifacts expire after $GITHUB_RETENTION_DAYS days.</em></sub>
