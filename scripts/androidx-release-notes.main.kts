@@ -1029,12 +1029,18 @@ val OUTPUT_DIR = "site"
 /** The canonical path is relative to the deployed site, which can live under any base URL. */
 private sealed class SitePage(val path: String) {
     object Index : SitePage("index.html")
-    class Dated(val date: LocalDate) : SitePage("$date.html")
-    data class Group(val id: String) : SitePage("$id.html")
-    data class Artifact(val group: String, val id: String) : SitePage("$group/$id.html")
+    object DatesIndex : SitePage("dates/index.html")
+    object GroupsIndex : SitePage("groups/index.html")
+    object ArtifactsIndex : SitePage("artifacts/index.html")
+    class Dated(val date: LocalDate) : SitePage("dates/$date.html")
+    data class Group(val id: String) : SitePage("groups/$id.html")
+    data class Artifact(val group: String, val id: String) : SitePage("artifacts/$group/$id.html")
 
     val root = "../".repeat(path.count { it == '/' })
     val home = root.ifEmpty { "./" }
+
+    /** True for the three browse indexes: they list links instead of release entries. */
+    val browseIndex: Boolean get() = this is DatesIndex || this is GroupsIndex || this is ArtifactsIndex
 }
 
 /** Renders release timelines into [output], along with a copy of the hand-written [static] files. */
@@ -1058,11 +1064,12 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         Log.info("🏗️ Rendering ${active.size} releases (${releases.size - active.size} ignored)")
         output.createDirectories()
         static.copyToRecursively(output, followLinks = false, overwrite = true)
+        val counts = archiveCounts(decorated)
         val lastModified = mutableMapOf<String, LocalDate?>()
         fun write(page: SitePage, releases: List<Release>) {
             // Group pages share the site root with the index, the dated pages and the static files.
             require(page.path !in lastModified && static.resolve(page.path).notExists()) { "${page.path} clashes with another site file" }
-            output.resolve(page.path).writeAtomically("<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html { pageContent(page, releases) })
+            output.resolve(page.path).writeAtomically("<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html { pageContent(page, releases, counts) })
             lastModified[page.path] = releases.maxOfOrNull(Release::updated)?.atOffset(UTC)?.toLocalDate()
         }
 
@@ -1080,6 +1087,11 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             }
         }
         histories.forEach { (page, releases) -> write(page, releases) }
+        write(SitePage.DatesIndex, decorated)
+        write(SitePage.GroupsIndex, decorated)
+        write(SitePage.ArtifactsIndex, decorated)
+        // The dated pages moved from the site root to dates/; keep the old URLs working with redirect stubs.
+        decorated.forEach { release -> output.resolve("${release.date}.html").writeAtomically(redirectStub(release.date)) }
         val sitemapXml = sitemap(lastModified)
         output.resolve("sitemap.xml").writeAtomically(sitemapXml)
         output.resolve("sitemap.xml.gz").writeAtomically(sitemapXml.gzip())
@@ -1126,10 +1138,13 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         appendLine("</urlset>")
     }
 
-    private fun HTML.pageContent(page: SitePage, releases: List<Release>) {
-        val timeline = page !is SitePage.Dated
+    private fun HTML.pageContent(page: SitePage, releases: List<Release>, archive: ArchiveCounts) {
+        val timeline = page !is SitePage.Dated && !page.browseIndex
         val label = when (page) {
             SitePage.Index -> null
+            SitePage.DatesIndex -> "Dates"
+            SitePage.GroupsIndex -> "Groups"
+            SitePage.ArtifactsIndex -> "Artifacts"
             is SitePage.Dated -> page.date.heading
             is SitePage.Group -> page.id
             is SitePage.Artifact -> "${page.group} / ${releases.first().entries.first().name}"
@@ -1145,7 +1160,10 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             base { attributes["target"] = "_blank" }
             title(if (label == null) siteTitle else "$siteTitle · $label")
             val description = when (page) {
-                SitePage.Index -> siteDescription
+                SitePage.Index -> indexDescription(archive)
+                SitePage.DatesIndex -> "Browse all ${archive.dates.formatCount()} AndroidX release dates, grouped by year."
+                SitePage.GroupsIndex -> "Browse all ${archive.groups.formatCount()} AndroidX groups."
+                SitePage.ArtifactsIndex -> "Browse all ${archive.artifacts.formatCount()} AndroidX artifacts."
                 is SitePage.Dated -> description(page.date, releases)
                 else -> "Browse the AndroidX release history for $label by date."
             }
@@ -1159,41 +1177,58 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         }
         body {
             if (timeline) attributes["data-date-navigation"] = "true"
-            siteHeader(page)
+            siteHeader(page, if (page == SitePage.Index) archive else null, releases)
             main("page-content") {
                 div("content-inner") {
-                    if (page != SitePage.Index) nav("breadcrumbs") {
-                        attributes["aria-label"] = "Breadcrumb"
-                        // A dated page returns to its date on the index.
-                        a(if (page is SitePage.Dated) "./#${releases.single().anchor}" else page.home) {
-                            target = "_self"
-                            +"All releases"
-                        }
-                        +" / "
-                        if (page is SitePage.Artifact) {
-                            a(page.root + SitePage.Group(page.group).path, classes = "group-id") {
-                                target = "_self"
-                                +page.group
-                            }
-                            +" / "
-                        }
-                        span(if (page is SitePage.Group) "group-id" else null) {
-                            attributes["aria-current"] = "page"
-                            +when (page) {
-                                is SitePage.Dated -> page.date.heading
-                                is SitePage.Group -> page.id
-                                else -> releases.first().entries.first().name
-                            }
-                        }
-                    }
-                    div("release-groups") {
-                        releases.forEach { dateGroup(it, page) }
+                    when (page) {
+                        SitePage.DatesIndex -> datesIndex(page, releases)
+                        SitePage.GroupsIndex -> groupsIndex(page, releases)
+                        SitePage.ArtifactsIndex -> artifactsIndex(page, releases)
+                        else -> div("release-groups") { releases.forEach { dateGroup(it, page) } }
                     }
                 }
             }
             scriptAsset("site.js", page.root)
         }
     }
+
+    private data class ArchiveCounts(val dates: Int, val entries: Int, val groups: Int, val artifacts: Int)
+
+    private fun archiveCounts(releases: List<Release>) = ArchiveCounts(
+        dates = releases.size,
+        entries = releases.sumOf { release -> release.entries.size },
+        groups = releases.flatMap { release -> release.entries.map(Entry::group) }.distinct().size,
+        artifacts = releases.flatMap { release -> release.entries.map { it.group to it.id } }.distinct().size,
+    )
+
+    private fun FlowContent.archiveStats(counts: ArchiveCounts) {
+        nav("header-row") {
+            attributes["aria-label"] = "Archive size"
+            fun stat(value: String, label: String, href: String) {
+                a(href, classes = "stat") {
+                    target = "_self"
+                    strong { +value }
+                    if (label.isNotEmpty()) +" $label"
+                }
+            }
+            fun separator() = span("stat-sep") {
+                attributes["aria-hidden"] = "true"
+                +"•"
+            }
+            stat(counts.dates.formatCount(), "dates", SitePage.DatesIndex.path)
+            separator()
+            stat(counts.groups.formatCount(), "groups", SitePage.GroupsIndex.path)
+            separator()
+            stat(counts.artifacts.formatCount(), "artifacts", SitePage.ArtifactsIndex.path)
+            separator()
+            // The entries count is the current page on the index; "#" keeps it looking like its siblings.
+            stat(counts.entries.formatCount(), "entries", "#")
+        }
+    }
+
+    /** The index description, led by the archive size, in the same order as the stats line. */
+    private fun indexDescription(counts: ArchiveCounts) =
+        "${counts.dates.formatCount()} release dates, ${counts.groups.formatCount()} groups, ${counts.artifacts.formatCount()} artifacts, ${counts.entries.formatCount()} entries. $siteDescription"
 
     private fun description(date: LocalDate, releases: List<Release>): String {
         val prefix = "AndroidX release notes for ${date.heading}: "
@@ -1204,7 +1239,13 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         return prefix + (kept ?: entries.first()) + ", and more."
     }
 
-    private fun FlowContent.siteHeader(page: SitePage) = header("site-header") {
+    private fun FlowContent.siteHeader(page: SitePage, stats: ArchiveCounts? = null, releases: List<Release> = emptyList()) = header("site-header") {
+        // The row is a flex container, so a bare text node would lose its edges to anonymous-item trimming:
+        // the separators are elements, spaced by margins.
+        fun crumbSep() = span("crumb-sep") {
+            attributes["aria-hidden"] = "true"
+            +" / "
+        }
         div("header-inner") {
             a(href = if (page == SitePage.Index) "#" else page.home, classes = "brand") {
                 target = "_self"
@@ -1216,6 +1257,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 listOf("stable" to "Stable", "rc" to "RC", "beta" to "Beta", "alpha" to "Alpha").forEach { (filter, label) ->
                     button(type = ButtonType.button, classes = "filter-btn $filter") {
                         attributes("data-filter" to filter, "aria-pressed" to "false")
+                        if (page.browseIndex) attributes["disabled"] = "true"
                         +label
                     }
                 }
@@ -1233,7 +1275,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                     input(type = InputType.search, name = "release-search") {
                         id = "release-search"
                         placeholder = "Name, version, date…"
-                        attributes("autocomplete" to "off", "aria-label" to "Filter components by name, version or date")
+                        attributes("autocomplete" to "off", "aria-label" to "Filter entries by name, version or date")
                     }
                 }
                 button(type = ButtonType.button, classes = "theme-toggle") {
@@ -1248,6 +1290,37 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 }
             }
         }
+        if (stats != null) archiveStats(stats) else nav("header-row") {
+            attributes["aria-label"] = "Breadcrumb"
+            // A dated page returns to its date on the index.
+            a(if (page is SitePage.Dated) "${page.root}#${releases.single().anchor}" else page.home) {
+                target = "_self"
+                +"All releases"
+            }
+            crumbSep()
+            if (page is SitePage.Artifact) {
+                a(page.root + SitePage.Group(page.group).path, classes = "group-id") {
+                    target = "_self"
+                    +page.group
+                }
+                crumbSep()
+            }
+            span(if (page is SitePage.Group) "group-id" else null) {
+                attributes["aria-current"] = "page"
+                val current = when (page) {
+                    is SitePage.Dated -> page.date.heading
+                    is SitePage.Group -> page.id
+                    SitePage.DatesIndex -> "Dates"
+                    SitePage.GroupsIndex -> "Groups"
+                    SitePage.ArtifactsIndex -> "Artifacts"
+                    else -> releases.first().entries.first().name
+                }
+                // CSS ellipsises this segment when it outgrows the row (long artifact names on narrow screens);
+                // the title keeps the full text one hover away.
+                attributes["title"] = current
+                +current
+            }
+        }
     }
 
     private fun FlowContent.dateGroup(release: Release, page: SitePage) = section("date-group") {
@@ -1259,7 +1332,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 // CSS greys out the steps past the first and last visible dates.
                 dateStep("previous", "Previous date (newer)", "P")
                 dateStep("next", "Next date (older)", "N")
-            } else a("./#$anchor", classes = "date-back") {
+            } else a("${page.root}#$anchor", classes = "date-back") {
                 // site.js turns a plain click into history.back() when the previous history entry is a timeline.
                 target = "_self"
                 attributes["title"] = "Back"
@@ -1289,7 +1362,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
     private fun FlowContent.entry(release: Release, entry: Entry, page: SitePage) {
         val version = entry.version.lowercase()
         val kind = listOf("alpha", "beta", "rc").firstOrNull { it in version } ?: "stable"
-        article("component") {
+        article("entry") {
             attributes(
                 "data-release-kind" to kind,
                 "data-search" to "${entry.group} ${entry.name} ${entry.version} ${release.date} ${release.date.heading}".lowercase(),
@@ -1319,6 +1392,105 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             if (entry.html.isNotBlank()) div("notes") { unsafe { +entry.html } }
         }
     }
+
+    //region Browse indexes
+
+    private fun FlowContent.indexRow(href: String, label: String, count: String, search: String, labelClasses: String? = null) = div("index-row") {
+        attributes["data-search"] = search
+        a(href, classes = labelClasses) {
+            target = "_self"
+            +label
+        }
+        span("index-count") { +count }
+    }
+
+    private fun FlowContent.datesIndex(page: SitePage, releases: List<Release>) {
+        div("release-groups") {
+            releases.groupBy { it.date.year }.forEach { (year, dates) ->
+                section("date-group") {
+                    div("date-divider") {
+                        h2("date-title") { +year.toString() }
+                        div("divider-line")
+                    }
+                    div("card") {
+                        dates.forEach { release ->
+                            indexRow(
+                                page.root + SitePage.Dated(release.date).path,
+                                release.date.heading,
+                                plural(release.entries.size, "entry", "entries"),
+                                "${release.date} ${release.date.heading}".lowercase(),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun FlowContent.groupsIndex(page: SitePage, releases: List<Release>) {
+        val groups = releases.flatMap(Release::entries).groupBy(Entry::group)
+        div("release-groups") {
+            div("card") {
+                groups.toSortedMap(String.CASE_INSENSITIVE_ORDER).forEach { (group, entries) ->
+                    indexRow(page.root + SitePage.Group(group).path, group, plural(entries.mapTo(mutableSetOf()) { it.id }.size, "artifact", "artifacts"), group)
+                }
+            }
+        }
+    }
+
+    private fun FlowContent.artifactsIndex(page: SitePage, releases: List<Release>) {
+        val groups = releases.flatMap(Release::entries).groupBy(Entry::group)
+        div("release-groups") {
+            groups.toSortedMap(String.CASE_INSENSITIVE_ORDER).forEach { (group, entries) ->
+                section("date-group") {
+                    div("date-divider") {
+                        h2("date-title") {
+                            a(page.root + SitePage.Group(group).path, classes = "group-id") {
+                                target = "_self"
+                                attributes["title"] = "Group history · $group"
+                                +group
+                            }
+                        }
+                        div("divider-line")
+                    }
+                    div("card") {
+                        entries.groupBy(Entry::id).toSortedMap(String.CASE_INSENSITIVE_ORDER).forEach { (id, versions) ->
+                            indexRow(
+                                page.root + SitePage.Artifact(group, id).path,
+                                versions.first().name,
+                                plural(versions.map { it.version }.distinct().size, "version", "versions"),
+                                versions.first().name.lowercase(),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun plural(count: Int, one: String, many: String) = "$count ${if (count == 1) one else many}"
+
+    private fun redirectStub(date: LocalDate): String = "<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html {
+        head {
+            meta(charset = "utf-8")
+            meta {
+                attributes["http-equiv"] = "refresh"
+                attributes["content"] = "0;url=${SitePage.Dated(date).path}"
+            }
+            link(rel = "canonical", href = siteUrl + SitePage.Dated(date).path)
+            title("The release notes for ${date.heading} moved")
+        }
+        body {
+            val path = SitePage.Dated(date).path
+            p {
+                +"These release notes moved to "
+                a(path) { +path }
+                +"."
+            }
+        }
+    }
+
+    //endregion
 
     private fun Tag.attributes(vararg pairs: Pair<String, String>) = attributes.putAll(pairs)
 
@@ -1601,7 +1773,7 @@ class GitHubReleases(private val dryRun: Boolean = false, env: Map<String, Strin
             .distinctBy { it.name to it.version }
             .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER, Entry::name).thenBy { Version(it.version) })
         return buildString {
-            appendLine("### 📖 **[Open the release notes digest](https://$owner.github.io/$name/$date.html)**")
+            appendLine("### 📖 **[Open the release notes digest](https://$owner.github.io/$name/dates/$date.html)**")
             appendLine("---")
             entries.forEach { appendLine("- [${it.name} `${it.version}`](${it.url})") }
         }
@@ -1702,6 +1874,9 @@ private val updatedFormatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, uuuu '
 
 /** The precise update time of this release, e.g. "Tuesday, October 7, 2026 at 12:34:56 UTC". */
 val Instant.updatedHeading: String get() = updatedFormatter.format(this)
+
+/** This number with US thousands separators, e.g. "6,316". */
+fun Int.formatCount(): String = String.format(Locale.US, "%,d", this)
 
 /** The current all-channel anchor of this date, e.g. "october_07_2026". */
 val LocalDate.anchor: String get() = format(anchorFormatter).lowercase(Locale.US)

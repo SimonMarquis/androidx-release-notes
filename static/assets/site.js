@@ -47,55 +47,18 @@
   const isTimeline = document.body.hasAttribute("data-date-navigation");
   const header = document.querySelector(".site-header");
 
-  const components = [...document.querySelectorAll(".component")];
-  const cards = [...document.querySelectorAll(".card")];
-  const groups = [...document.querySelectorAll(".date-group")];
+  // The browse indexes (/dates/, /groups/, /artifacts/) list links instead of entries: the kind buttons there
+  // stay inert, while the search field filters their rows through each row's data-search attribute — the same
+  // mechanism as entries. Inert still means holding state: the pressed buttons and the field's value mirror
+  // the URL, and every link carries it downstream.
   const search = document.getElementById("release-search");
   const filterButtons = [...document.querySelectorAll("[data-filter]")];
-
   const selectedKinds = new Set();
-  let lastSearch = location.search;
-  const update = () => {
-    // Every word must match, in any order, so "compose 1.8" finds "compose ui 1.8.0".
-    const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    for (const component of components) {
-      const {releaseKind, search: text} = component.dataset;
-      const hide = !((selectedKinds.size === 0 || selectedKinds.has(releaseKind)) && terms.every(term => text.includes(term)));
-      if (component.hidden !== hide) component.hidden = hide;
-    }
-    for (const card of cards) {
-      const hide = !card.querySelector(".component:not([hidden])");
-      if (card.hidden !== hide) card.hidden = hide;
-    }
-    for (const group of groups) {
-      // Dated pages keep their date heading (and back chevron) even when nothing matches.
-      const hide = isTimeline && !group.querySelector(".component:not([hidden])");
-      if (group.hidden !== hide) group.hidden = hide;
-    }
-  };
-  // Keep shareable filters in the URL.
-  const syncUrl = () => {
-    const url = new URL(location.href);
-    if (search.value.trim()) url.searchParams.set("q", search.value);
-    else url.searchParams.delete("q");
-    url.searchParams.delete("s");
-    for (const kind of selectedKinds) url.searchParams.append("s", kind);
-    history.replaceState(history.state, "", url);
-    lastSearch = url.search;
-  };
-  // Links between pages carry the filters, including links opened in a new tab or copied. A link is updated
-  // right before use, so typing does not rewrite the thousands of heading links on the index.
-  const carryFilters = event => {
-    const link = event.target instanceof Element && event.target.closest(".date-link, .date-back, .name a, .breadcrumbs a");
-    if (link && link.search !== location.search) link.search = location.search;
-  };
-  for (const type of ["pointerover", "pointerdown", "focusin", "contextmenu", "click"]) {
-    document.addEventListener(type, carryFilters, {capture: true, passive: true});
-  }
-  const restoreFilters = (initial = false) => {
+  // Reflect the URL's filters into the controls, inert or not.
+  const readUrl = () => {
     const params = new URL(location.href).searchParams;
     const query = params.get("q") ?? "";
-    search.value = query.trim() ? query : "";
+    if (search) search.value = query.trim() ? query : "";
     const kinds = new Set(params.getAll("s"));
     selectedKinds.clear();
     for (const button of filterButtons) {
@@ -103,39 +66,95 @@
       if (selected) selectedKinds.add(button.dataset.filter);
       button.setAttribute("aria-pressed", selected);
     }
-    if (!initial || search.value || selectedKinds.size) update();
   };
-  for (const button of filterButtons) {
-    button.addEventListener("click", () => {
-      const kind = button.dataset.filter;
-      if (!selectedKinds.delete(kind)) selectedKinds.add(kind);
-      button.setAttribute("aria-pressed", selectedKinds.has(kind));
+  readUrl();
+  // Links between pages carry the filters, including links opened in a new tab or copied. Any link to another
+  // document of this origin gets the current search right before use — external links (release pages, commits,
+  // issues) keep their own URL. A link is updated right before use, so typing does not rewrite the thousands of
+  // heading links on the index.
+  const carryFilters = event => {
+    const link = event.target instanceof Element && event.target.closest("a[href]");
+    if (link && link.origin === location.origin && link.pathname !== location.pathname && link.search !== location.search) link.search = location.search;
+  };
+  for (const type of ["pointerover", "pointerdown", "focusin", "contextmenu", "click"]) {
+    document.addEventListener(type, carryFilters, {capture: true, passive: true});
+  }
+
+  if (search) {
+    const entries = [...document.querySelectorAll(".entry")];
+    const rows = [...document.querySelectorAll(".index-row")];
+    const cards = [...document.querySelectorAll(".card")];
+    const groups = [...document.querySelectorAll(".date-group")];
+    let lastSearch = location.search;
+    const update = () => {
+      // Every word must match, in any order, so "compose 1.8" finds "compose ui 1.8.0".
+      const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      for (const entry of entries) {
+        const {releaseKind, search: text} = entry.dataset;
+        const hide = !((selectedKinds.size === 0 || selectedKinds.has(releaseKind)) && terms.every(term => text.includes(term)));
+        if (entry.hidden !== hide) entry.hidden = hide;
+      }
+      for (const row of rows) {
+        // Browse-index rows carry the same data-search mechanism as entries; the kind filter stays inert there,
+        // so only the search terms apply.
+        const {search: text} = row.dataset;
+        const hide = !terms.every(term => text.includes(term));
+        if (row.hidden !== hide) row.hidden = hide;
+      }
+      for (const card of cards) {
+        const hide = !card.querySelector(".entry:not([hidden]), .index-row:not([hidden])");
+        if (card.hidden !== hide) card.hidden = hide;
+      }
+      for (const group of groups) {
+        // Dated pages keep their date heading (and back chevron) even when nothing matches; timelines and the
+        // browse indexes collapse sections that lost every row.
+        const hide = (isTimeline || rows.length > 0) && !group.querySelector(".entry:not([hidden]), .index-row:not([hidden])");
+        if (group.hidden !== hide) group.hidden = hide;
+      }
+    };
+    // Keep shareable filters in the URL.
+    const syncUrl = () => {
+      const url = new URL(location.href);
+      if (search.value.trim()) url.searchParams.set("q", search.value);
+      else url.searchParams.delete("q");
+      url.searchParams.delete("s");
+      for (const kind of selectedKinds) url.searchParams.append("s", kind);
+      history.replaceState(history.state, "", url);
+      lastSearch = url.search;
+    };
+    for (const button of filterButtons) {
+      button.addEventListener("click", () => {
+        const kind = button.dataset.filter;
+        if (!selectedKinds.delete(kind)) selectedKinds.add(kind);
+        button.setAttribute("aria-pressed", selectedKinds.has(kind));
+        syncUrl();
+        update();
+      });
+    }
+    let searchTimer = 0;
+    search.addEventListener("input", () => {
+      syncUrl();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(update, 150);
+    });
+    search.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      clearTimeout(searchTimer);
+      search.value = "";
+      syncUrl();
+      update();
+      search.blur();
+    });
+    addEventListener("popstate", () => {
+      if (location.search === lastSearch) return;
+      clearTimeout(searchTimer);
+      readUrl();
       syncUrl();
       update();
     });
+    if (search.value || selectedKinds.size) update();
+    syncUrl();
   }
-  let searchTimer = 0;
-  search.addEventListener("input", () => {
-    syncUrl();
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(update, 150);
-  });
-  search.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    clearTimeout(searchTimer);
-    search.value = "";
-    syncUrl();
-    update();
-    search.blur();
-  });
-  addEventListener("popstate", () => {
-    if (location.search === lastSearch) return;
-    clearTimeout(searchTimer);
-    restoreFilters();
-    syncUrl();
-  });
-  restoreFilters(true);
-  syncUrl();
   //endregion
 
   //region Hash navigation and history
@@ -148,8 +167,8 @@
     lastTarget = target;
     lastNavigationAt = Date.now();
     history.replaceState(null, "", `#${target.id}`);
-    // Distant components have estimated heights until rendered. Re-align the target
-    // as those components acquire their real sizes, while keeping CSS scroll margins.
+    // Distant entries have estimated heights until rendered. Re-align the target
+    // as those entries acquire their real sizes, while keeping CSS scroll margins.
     let frame = 0;
     const align = () => {
       if (token !== navigationToken) return;
@@ -171,7 +190,7 @@
   });
   // Record the clicked date in the URL before leaving, so Back lands on it via the alignment below.
   // Manual restoration stops the browser from restoring a pixel offset that no longer matches the
-  // reloaded page, where off-screen components only have estimated heights.
+  // reloaded page, where off-screen entries only have estimated heights.
   // When the previous history entry is a timeline (any page of the site but the dated ones), a dated page's
   // back chevron returns to it, keeping its position. Without the Navigation API it stays a link to the index.
   document.addEventListener("click", event => {

@@ -52,7 +52,7 @@ jobs:
       - name: Find latest release notes
         id: latest
         run: |
-          pages=(site/????-??-??.html)
+          pages=(site/dates/????-??-??.html)
           test -f "${pages[-1]}"
           echo "page=${pages[-1]}" >> "$GITHUB_OUTPUT"
       - name: Upload latest release notes
