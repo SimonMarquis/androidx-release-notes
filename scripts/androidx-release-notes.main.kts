@@ -44,6 +44,7 @@ import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
 import org.jsoup.parser.Parser
 import org.jsoup.safety.Safelist
+import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.URI
 import java.net.http.HttpClient
@@ -61,6 +62,7 @@ import java.time.ZoneOffset.UTC
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import java.util.zip.GZIPOutputStream
 import kotlin.io.encoding.Base64
 import kotlin.io.path.Path
 import kotlin.io.path.createDirectories
@@ -73,6 +75,7 @@ import kotlin.io.path.moveTo
 import kotlin.io.path.name
 import kotlin.io.path.notExists
 import kotlin.io.path.readText
+import kotlin.io.path.writeBytes
 import kotlin.io.path.writeText
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
@@ -1077,8 +1080,10 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             }
         }
         histories.forEach { (page, releases) -> write(page, releases) }
-        output.resolve("sitemap.xml").writeAtomically(sitemap(lastModified))
-        Log.info("✅ Rendered ${lastModified.size} pages and sitemap.xml in $output")
+        val sitemapXml = sitemap(lastModified)
+        output.resolve("sitemap.xml").writeAtomically(sitemapXml)
+        output.resolve("sitemap.xml.gz").writeAtomically(sitemapXml.gzip())
+        Log.info("✅ Rendered ${lastModified.size} pages, sitemap.xml, and sitemap.xml.gz in $output")
     }
 
     //region Assets
@@ -1702,16 +1707,23 @@ fun JsonObject.stringOrNull(key: String): String? = this[key]?.jsonPrimitive?.co
 fun JsonObject.boolOrNull(key: String): Boolean? = this[key]?.jsonPrimitive?.booleanOrNull
 
 /** Writes through a temporary sibling file, so a failure never leaves a partial file behind. */
-fun Path.writeAtomically(content: String) {
+fun Path.writeAtomically(content: String) = writeAtomically(content.toByteArray())
+
+/** Writes through a temporary sibling file, so a failure never leaves a partial file behind. */
+fun Path.writeAtomically(content: ByteArray) {
     parent.createDirectories()
     val temporary = createTempFile(parent, name, ".tmp")
     try {
-        temporary.writeText(content)
+        temporary.writeBytes(content)
         temporary.moveTo(this, REPLACE_EXISTING, ATOMIC_MOVE)
     } finally {
         temporary.deleteIfExists()
     }
 }
+
+fun String.gzip(): ByteArray = ByteArrayOutputStream().also { bytes ->
+    GZIPOutputStream(bytes).use { it.write(toByteArray()) }
+}.toByteArray()
 
 //endregion
 
