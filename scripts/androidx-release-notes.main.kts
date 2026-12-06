@@ -1130,7 +1130,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
         appendLine("""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">""")
         for ((url, updated) in lastModified) {
-            val index = url.isEmpty()
+            val index = url.isEmpty() || url.endsWith("/")
             append("  <url><loc>$siteUrl$url</loc>")
             updated?.let { append("<lastmod>$it</lastmod>") }
             if (index) append("<changefreq>weekly</changefreq>")
