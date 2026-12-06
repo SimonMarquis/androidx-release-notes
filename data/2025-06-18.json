@@ -2,7 +2,7 @@
   "date": "2025-06-18",
   "id": "tag:google.com,2016:androidx-release-notes#june_18_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#june_18_2025",
-  "updated": "2025-06-18T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.217401058Z",
   "entries": [
     {
       "group": "activity",
@@ -262,7 +262,7 @@
       "name": "Wear Watch Face Push",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-watchfacepush#1.0.0-alpha01",
-      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Added the Watch Face Push API which allows a Wear OS app to install a watch face on a watch programmatically.</li>\n <li>The API was previously published as <code>:wear:watchface:watchface-push</code></li>\n</ul>",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Added the Watch Face Push API which allows a Wear OS app to install a watch face on a watch programmatically.</li>\n <li>The API was previously published as <code>:wear:watchface:watchface-push</code></li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/e8af6ab7417811bf386c52a59ab5d0b94d194eeb/wear/watchfacepush/watchfacepush"
     },
     {

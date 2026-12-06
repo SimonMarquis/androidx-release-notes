@@ -2,7 +2,7 @@
   "date": "2026-07-01",
   "id": "tag:google.com,2016:androidx-release-notes#july_01_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#july_01_2026",
-  "updated": "2026-07-01T17:00:00Z",
+  "updated": "2026-12-06T19:45:14.228879037Z",
   "rssUpdated": "2026-07-01T17:00:00Z",
   "entries": [
     {
@@ -254,7 +254,7 @@
       "name": "Palette",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/palette#1.1.0-alpha01",
-      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>This library now uses <a href=\"https://jspecify.dev/\">JSpecify nullness annotations</a>, which are type-use. Kotlin developers should use the following compiler arguments to enforce correct usage: -Xjspecify-annotations=strict, -Xtype-enhancement-improvements-strict-mode (<a href=\"https://android-review.googlesource.com/#/q/Ideef8b4d207f18f08546de9d4c85c93ab7356b64\">Ideef8</a>, <a href=\"https://issuetracker.google.com/issues/326456246\">b/326456246</a>)</li>\n <li>Merged public and experimental API files for n- thru t-paths (<a href=\"https://android-review.googlesource.com/#/q/I103c708874e07493c33c4ee76472978faa62ad31\">I103c7</a>, <a href=\"https://issuetracker.google.com/issues/278769092\">b/278769092</a>)</li>\n</ul>\n<p><strong>External Contribution</strong></p>\n<ul>\n <li>Merge palette-ktx into the palette library. All Kotlin extensions are now part of the main palette artifact. palette-ktx is now an empty artifact for compatibility. (<a href=\"https://android-review.googlesource.com/#/q/I3f1df19145c7bfd91704c730d2d24aa5a6796359\">I3f1df</a>)</li>\n</ul>\n<p>There are no release notes for this artifact.</p>",
+      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>This library now uses <a href=\"https://jspecify.dev/\">JSpecify nullness annotations</a>, which are type-use. Kotlin developers should use the following compiler arguments to enforce correct usage: -Xjspecify-annotations=strict, -Xtype-enhancement-improvements-strict-mode (<a href=\"https://android-review.googlesource.com/#/q/Ideef8b4d207f18f08546de9d4c85c93ab7356b64\">Ideef8</a>, <a href=\"https://issuetracker.google.com/issues/326456246\">b/326456246</a>)</li>\n <li>Merged public and experimental API files for n- thru t-paths (<a href=\"https://android-review.googlesource.com/#/q/I103c708874e07493c33c4ee76472978faa62ad31\">I103c7</a>, <a href=\"https://issuetracker.google.com/issues/278769092\">b/278769092</a>)</li>\n</ul>\n<p><strong>External Contribution</strong></p>\n<ul>\n <li>Merge palette-ktx into the palette library. All Kotlin extensions are now part of the main palette artifact. palette-ktx is now an empty artifact for compatibility. (<a href=\"https://android-review.googlesource.com/#/q/I3f1df19145c7bfd91704c730d2d24aa5a6796359\">I3f1df</a>)</li>\n</ul>\n<p>There are no release notes for this artifact.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/3392a424178238fa2c15db77b28bb528a3dbf0ea/palette"
     },
     {

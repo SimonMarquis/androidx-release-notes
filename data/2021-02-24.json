@@ -2,7 +2,7 @@
   "date": "2021-02-24",
   "id": "tag:google.com,2016:androidx-release-notes#february_24_2021",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_24_2021",
-  "updated": "2021-02-24T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.169665054Z",
   "entries": [
     {
       "group": "activity",
@@ -64,7 +64,7 @@
       "name": "Car App",
       "version": "1.0.0-beta01",
       "url": "https://developer.android.com/jetpack/androidx/releases/car-app#1.0.0-beta01",
-      "html": "<p>This is the first Jetpack release of the previously closed source library, and is compatible with Android Auto 6.1 or above. Follow the <a href=\"https://developer.android.com/training/cars/navigation\">development guide</a> for details on how to build car apps using the library.</p>\n<p><strong>New Features</strong></p>\n<ul>\n <li>Introduced a <a href=\"https://developer.android.com/reference/androidx/car/app/model/GridTemplate\"><code>GridTemplate</code></a> which your app can use to show a list of UI elements in a grid layout.</li>\n <li>Introduced a <a href=\"https://developer.android.com/reference/androidx/car/app/CarAppService#createHostValidator()\"><code>CarAppService.createHostValidator</code></a> method to validate that a host connection is from a trusted source (for example, Android Auto).</li>\n <li>Added a <a href=\"https://developer.android.com/reference/androidx/car/app/notification/CarAppExtender.Builder#setColor(androidx.car.app.model.CarColor)\"><code>CarAppExtender.Builder.setColor</code></a> API. (<a href=\"https://issuetracker.google.com/issues/174231592\">b/174231592</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Fixed an issue where the wrong <code>Screen</code> is resumed when popping screens sequentially. (<a href=\"https://issuetracker.google.com/issues/177590791\">b/177590791</a>)</li>\n</ul>",
+      "html": "<p>This is the first Jetpack release of the previously closed source library, and is compatible with Android Auto 6.1 or above. Follow the <a href=\"https://developer.android.com/training/cars/navigation\">development guide</a> for details on how to build car apps using the library.</p>\n<p><strong>New Features</strong></p>\n<ul>\n <li>Introduced a <a href=\"https://developer.android.com/reference/androidx/car/app/model/GridTemplate\"><code>GridTemplate</code></a> which your app can use to show a list of UI elements in a grid layout.</li>\n <li>Introduced a <a href=\"https://developer.android.com/reference/androidx/car/app/CarAppService#createHostValidator()\"><code>CarAppService.createHostValidator</code></a> method to validate that a host connection is from a trusted source (for example, Android Auto).</li>\n <li>Added a <a href=\"https://developer.android.com/reference/androidx/car/app/notification/CarAppExtender.Builder#setColor(androidx.car.app.model.CarColor)\"><code>CarAppExtender.Builder.setColor</code></a> API. (<a href=\"https://issuetracker.google.com/issues/174231592\">b/174231592</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Fixed an issue where the wrong <code>Screen</code> is resumed when popping screens sequentially. (<a href=\"https://issuetracker.google.com/issues/177590791\">b/177590791</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/9f4c909a46b4d538ee280141d444dc3bf8acca7c/car/app/app"
     },
     {

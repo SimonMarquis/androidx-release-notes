@@ -2,7 +2,7 @@
   "date": "2022-10-05",
   "id": "tag:google.com,2016:androidx-release-notes#october_5_2022",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#october_5_2022",
-  "updated": "2022-10-05T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.187425942Z",
   "entries": [
     {
       "group": "activity",
@@ -28,7 +28,7 @@
       "name": "Asynclayoutinflater",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/asynclayoutinflater#1.1.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Allows configuring a <code>AsyncLayoutFactory</code> when initialzing <code>AsyncLayoutInflater</code>. For AppCompat context, this can be provided through <code>AsyncAppCompatFactory</code> which initializes AppCompat views correctly.</li>\n <li>The inflate API accepts an executor on which <code>OnInflateFinishedListener</code> callback can be triggered.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Allows configuring a <code>AsyncLayoutFactory</code> when initialzing <code>AsyncLayoutInflater</code>. For AppCompat context, this can be provided through <code>AsyncAppCompatFactory</code> which initializes AppCompat views correctly.</li>\n <li>The inflate API accepts an executor on which <code>OnInflateFinishedListener</code> callback can be triggered.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/4586cf6e518f0c59410ef2b291e34ff9fdcff4e1/asynclayoutinflater"
     },
     {
@@ -217,7 +217,7 @@
       "name": "Tv-Foundation",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/tv#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>The first alpha contains early preview implementations of components for TV use cases, including:</p>\n<ul>\n <li>Adding modifier <code>scrollableWithPivot</code> to allow non-lazy scrolling containers such as Row, Column, Grid to have the scrolling container scroll the content so that the item-in-focus remains at the same position on the TV screen.</li>\n <li>Adding composables <code>TvLazyRow</code>,<code>TvLazyColumn</code>, <code>TvLazyHorizontalGrid</code>, <code>TvLazyVerticalGrid</code> to have the scrolling container scroll the content so that the item-in-focus remains at the same position on the TV screen.</li>\n <li>Adding Featured Carousel composable for TV that allows the user to create an auto-scrolling banner carousel.</li>\n <li>Adding Immersive List composable for TV that allows the user to create an Immersive Row/Column/Grid that changes the background based on the list-item in focus.</li>\n</ul>\n<p><strong>Known issues</strong></p>\n<ul>\n <li>When scrolling container gains focus, the first element does not gain focus by default.</li>\n <li>Focusing on a <code>TextField</code> does not always open the keyboard or can inhibit focus from moving to other fields.</li>\n <li>Scrolling vertically in a <code>LazyColumn</code> containing <code>LazyRows</code> has poor performance.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<p>The first alpha contains early preview implementations of components for TV use cases, including:</p>\n<ul>\n <li>Adding modifier <code>scrollableWithPivot</code> to allow non-lazy scrolling containers such as Row, Column, Grid to have the scrolling container scroll the content so that the item-in-focus remains at the same position on the TV screen.</li>\n <li>Adding composables <code>TvLazyRow</code>,<code>TvLazyColumn</code>, <code>TvLazyHorizontalGrid</code>, <code>TvLazyVerticalGrid</code> to have the scrolling container scroll the content so that the item-in-focus remains at the same position on the TV screen.</li>\n <li>Adding Featured Carousel composable for TV that allows the user to create an auto-scrolling banner carousel.</li>\n <li>Adding Immersive List composable for TV that allows the user to create an Immersive Row/Column/Grid that changes the background based on the list-item in focus.</li>\n</ul>\n<p><strong>Known issues</strong></p>\n<ul>\n <li>When scrolling container gains focus, the first element does not gain focus by default.</li>\n <li>Focusing on a <code>TextField</code> does not always open the keyboard or can inhibit focus from moving to other fields.</li>\n <li>Scrolling vertically in a <code>LazyColumn</code> containing <code>LazyRows</code> has poor performance.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/4586cf6e518f0c59410ef2b291e34ff9fdcff4e1/tv"
     },
     {

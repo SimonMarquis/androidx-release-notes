@@ -2,7 +2,7 @@
   "date": "2021-03-24",
   "id": "tag:google.com,2016:androidx-release-notes#march_24_2021",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_24_2021",
-  "updated": "2021-03-24T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.170579128Z",
   "entries": [
     {
       "group": "activity",
@@ -244,7 +244,7 @@
       "name": "ResourceInspection",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/resourceinspection#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>The Resource Inspection library provides a convenient way for library developers to surface the attributes of custom views in Android Studio’s <a href=\"https://developer.android.com/studio/debug/layout-inspector#4-0-0-live-layout-inspector\">Live Layout Inspector</a>. This initial release is <code>1.0.0-alpha01</code>.</p>",
+      "html": "<p><strong>New Features</strong></p>\n<p>The Resource Inspection library provides a convenient way for library developers to surface the attributes of custom views in Android Studio’s <a href=\"https://developer.android.com/studio/debug/layout-inspector#4-0-0-live-layout-inspector\">Live Layout Inspector</a>. This initial release is <code>1.0.0-alpha01</code>.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5c42896eb6591b09e3952030fb7ea8d9b8c42713/resourceinspection"
     },
     {

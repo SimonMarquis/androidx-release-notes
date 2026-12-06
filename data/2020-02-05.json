@@ -2,7 +2,7 @@
   "date": "2020-02-05",
   "id": "tag:google.com,2016:androidx-release-notes#february_5_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_5_2020",
-  "updated": "2020-02-05T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.161205996Z",
   "entries": [
     {
       "group": "core",
@@ -19,7 +19,7 @@
       "name": "Emoji",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/emoji#1.1.0-alpha01",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li><a href=\"https://www.unicode.org/emoji/charts-12.0/emoji-released.html\">Emoji 12</a> and <a href=\"https://www.unicode.org/emoji/charts-12.1/emoji-released.html\">Emoji 12.1</a> are added to the bundled EmojiCompat font.</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li><a href=\"https://www.unicode.org/emoji/charts-12.0/emoji-released.html\">Emoji 12</a> and <a href=\"https://www.unicode.org/emoji/charts-12.1/emoji-released.html\">Emoji 12.1</a> are added to the bundled EmojiCompat font.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/50a39caa72955aae0c75225fd9805ab537cbf049..15eb802358e0836378e4daba5db3d88cf09b7f03/emoji"
     },
     {

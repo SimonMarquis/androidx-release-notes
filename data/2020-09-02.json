@@ -2,7 +2,7 @@
   "date": "2020-09-02",
   "id": "tag:google.com,2016:androidx-release-notes#september_2_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#september_2_2020",
-  "updated": "2020-09-02T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.165682945Z",
   "entries": [
     {
       "group": "compose-animation",
@@ -55,7 +55,7 @@
       "name": "DataStore",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/datastore#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>Jetpack DataStore is a new and improved data storage solution aimed at replacing SharedPreferences. Built on Kotlin coroutines and Flow, DataStore provides two different implementations:</p>\n<ul>\n <li>Proto DataStore, that lets you store typed objects (backed by <a href=\"https://developers.google.com/protocol-buffers\">protocol buffers</a>)</li>\n <li>Preferences DataStore, that stores key-value pairs</li>\n</ul>\n<p>Data is stored asynchronously, consistently, and transactionally, overcoming most of the drawbacks of SharedPreferences.</p>",
+      "html": "<p><strong>New Features</strong></p>\n<p>Jetpack DataStore is a new and improved data storage solution aimed at replacing SharedPreferences. Built on Kotlin coroutines and Flow, DataStore provides two different implementations:</p>\n<ul>\n <li>Proto DataStore, that lets you store typed objects (backed by <a href=\"https://developers.google.com/protocol-buffers\">protocol buffers</a>)</li>\n <li>Preferences DataStore, that stores key-value pairs</li>\n</ul>\n<p>Data is stored asynchronously, consistently, and transactionally, overcoming most of the drawbacks of SharedPreferences.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/31022a2dda22705843be1199c786552a6f9f875d/datastore"
     },
     {

@@ -2,7 +2,7 @@
   "date": "2026-08-26",
   "id": "tag:google.com,2016:androidx-release-notes#august_26_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#august_26_2026",
-  "updated": "2026-08-26T17:00:00Z",
+  "updated": "2026-12-06T19:45:14.230316053Z",
   "rssUpdated": "2026-08-26T17:00:00Z",
   "entries": [
     {
@@ -146,7 +146,7 @@
       "name": "Compose Remote Foundation",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/compose-remote-foundation#foundation-1.0.0-alpha01",
-      "html": "<p>The initial release of the <code>androidx.compose.remote.foundation</code> library. The Remote Foundation library is designed to contain design system agnostic UI Components for Remote Compose.</p>\n<p><code>androidx.compose.remote.foundation:foundation:1.0.0-alpha01</code> is released. Version 1.0.0-alpha01 contains <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/5790527f572101733cfbe2134e864d98fc1a3377/compose/remote/foundation/foundation\">these commits</a>.</p>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Migrated basic Remote Compose widgets (<code>RemoteBasicText</code>, <code>RemoteBasicImage</code>, <code>RemoteSpacer</code>, <code>RemoteBasicIcon</code>) to the new remote-foundation library. (<a href=\"https://android-review.googlesource.com/#/q/I259b24dae1931f3508fba0eb0e40d6068ab82b5c\">I259b2</a>, <a href=\"https://issuetracker.google.com/issues/532028292\">b/532028292</a>)</li>\n</ul>",
+      "html": "<p>The initial release of the <code>androidx.compose.remote.foundation</code> library. The Remote Foundation library is designed to contain design system agnostic UI Components for Remote Compose.</p>\n<p><code>androidx.compose.remote.foundation:foundation:1.0.0-alpha01</code> is released. Version 1.0.0-alpha01 contains <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/5790527f572101733cfbe2134e864d98fc1a3377/compose/remote/foundation/foundation\">these commits</a>.</p>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Migrated basic Remote Compose widgets (<code>RemoteBasicText</code>, <code>RemoteBasicImage</code>, <code>RemoteSpacer</code>, <code>RemoteBasicIcon</code>) to the new remote-foundation library. (<a href=\"https://android-review.googlesource.com/#/q/I259b24dae1931f3508fba0eb0e40d6068ab82b5c\">I259b2</a>, <a href=\"https://issuetracker.google.com/issues/532028292\">b/532028292</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5790527f572101733cfbe2134e864d98fc1a3377/compose/remote/foundation/foundation"
     },
     {
@@ -209,7 +209,7 @@
       "name": "Glance Adaptive",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/glance-adaptive#1.0.0-alpha01",
-      "html": "<p>This is the initial release of the Glance Adaptive library - the library for building template-first <code>RemoteCompose</code> Widgets for multiple form factors and surfaces across Android ecosystem.</p>",
+      "html": "<p>This is the initial release of the Glance Adaptive library - the library for building template-first <code>RemoteCompose</code> Widgets for multiple form factors and surfaces across Android ecosystem.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/f3ed195f0c9ef9eafe437351d974c9ec49ecc2ea/glance/adaptive"
     },
     {

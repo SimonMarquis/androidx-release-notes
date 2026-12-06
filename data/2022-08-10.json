@@ -2,7 +2,7 @@
   "date": "2022-08-10",
   "id": "tag:google.com,2016:androidx-release-notes#august_10_2022",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#august_10_2022",
-  "updated": "2022-08-10T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.186383724Z",
   "entries": [
     {
       "group": "activity",
@@ -217,7 +217,7 @@
       "name": "JavaScriptEngine",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/javascriptengine#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>\n  <p>We’ve added experimental support for <code>JavaScriptSandbox</code> and <code>JavaScriptIsolate</code> to enable clients to evaluate JavaScript in a safe and restricted environment. This is an area of active development; the APIs are subject to change without notice.</p>\n </li>\n <li>\n  <p>Please file feature requests and bugs our <a href=\"https://issuetracker.google.com/issues/new?component=1225213&amp;template=1720664\">JavaScriptEngine component</a>!</p>\n </li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>\n  <p>We’ve added experimental support for <code>JavaScriptSandbox</code> and <code>JavaScriptIsolate</code> to enable clients to evaluate JavaScript in a safe and restricted environment. This is an area of active development; the APIs are subject to change without notice.</p>\n </li>\n <li>\n  <p>Please file feature requests and bugs our <a href=\"https://issuetracker.google.com/issues/new?component=1225213&amp;template=1720664\">JavaScriptEngine component</a>!</p>\n </li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/bea814b246f89ff7244e3c6b0648f0b57e47897c/javascriptengine/javascriptengine"
     },
     {

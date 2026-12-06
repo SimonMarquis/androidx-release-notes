@@ -2,7 +2,7 @@
   "date": "2024-02-21",
   "id": "tag:google.com,2016:androidx-release-notes#february_21_2024",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_21_2024",
-  "updated": "2024-02-21T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.202479185Z",
   "entries": [
     {
       "group": "annotation",
@@ -118,7 +118,7 @@
       "name": "Compose Material3 Adaptive",
       "version": "1.0.0-alpha07",
       "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive#adaptive-1.0.0-alpha07",
-      "html": "<strong>Note:</strong><span> This page contains the Jetpack Compose Material3 Adaptive libraries starting from alpha07.</span>",
+      "html": "<strong>Note:</strong><span> This page contains the Jetpack Compose Material3 Adaptive libraries starting from alpha07.</span> \n<div></div>",
       "commits": null
     },
     {
@@ -199,7 +199,7 @@
       "name": "Lint",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/lint#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>An initial set of lint checks for Gradle Plugin authors to help them catch mistakes in their code. They are expected to be used on Gradle projects that apply <code>java-gradle-plugin</code>. It will catch uses of internal Gradle and Android Gradle Plugin APIs and eager task configuration.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>An initial set of lint checks for Gradle Plugin authors to help them catch mistakes in their code. They are expected to be used on Gradle projects that apply <code>java-gradle-plugin</code>. It will catch uses of internal Gradle and Android Gradle Plugin APIs and eager task configuration.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/e1b82c49c59d8e976ce558aba5586f6c61bc9054/lint/lint-gradle"
     },
     {
@@ -237,6 +237,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.4.0-alpha03",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>The <code>Modifier.inspectable</code> wrapper has been deprecated. This API will create more invalidations of your modifier than necessary, so its use is now discouraged. Developers are encouraged to implement the <code>inspectableProperties()</code> method on <code>ModifierNodeElement</code> if they would like to expose modifier properties to tooling. (<a href=\"https://android-review.googlesource.com/#/q/Ib323690cdea8d9d4739496b95c6be7909dce7d2f\">Ib3236</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have fixed a documentation bug for <code>WearPreview*</code> annotations. (<a href=\"https://android-review.googlesource.com/#/q/Id526df9a5fdfefec7864e47bb75584e093cf2e4d\">Id526d</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/ca2a8cf8da3a3502fccc593974f8085653e38261..e1b82c49c59d8e976ce558aba5586f6c61bc9054/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha18",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha18",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have refactored the defaults pattern for <code>CardColors</code>, <code>ToggleButtonColors</code> and <code>SplitToggleButtonColors</code> by creating cached instances internally and reducing the usage of <code>CompositionLocal</code>. (<a href=\"https://android-review.googlesource.com/#/q/If3fece36743a67fda21bb2c11533d70093568802\">If3fec</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/ca2a8cf8da3a3502fccc593974f8085653e38261..e1b82c49c59d8e976ce558aba5586f6c61bc9054/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

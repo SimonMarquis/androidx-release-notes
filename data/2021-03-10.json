@@ -2,7 +2,7 @@
   "date": "2021-03-10",
   "id": "tag:google.com,2016:androidx-release-notes#march_10_2021",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_10_2021",
-  "updated": "2021-03-10T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.170055986Z",
   "entries": [
     {
       "group": "activity",
@@ -217,7 +217,7 @@
       "name": "Wear Tiles",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-tiles#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>The Wear Tiles Renderer library provides functionality to build custom Tiles for Wear OS devices, along with the classes that allow the system to fetch your Tile and display it right next to your watch face.</li>\n</ul>\n<strong>Note:</strong><span> While you can build and test Tiles with the alpha version of this library, these Tiles aren't currently displayed to Wear OS users.</span>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>The Wear Tiles Renderer library provides functionality to build custom Tiles for Wear OS devices, along with the classes that allow the system to fetch your Tile and display it right next to your watch face.</li>\n</ul>\n<strong>Note:</strong><span> While you can build and test Tiles with the alpha version of this library, these Tiles aren't currently displayed to Wear OS users.</span> \n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/52fbd7ed5b07ca4431fa828325a1f8da45b02e51/wear"
     },
     {

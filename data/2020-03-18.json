@@ -2,7 +2,7 @@
   "date": "2020-03-18",
   "id": "tag:google.com,2016:androidx-release-notes#march_18_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_18_2020",
-  "updated": "2020-03-18T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.162002822Z",
   "entries": [
     {
       "group": "activity",
@@ -82,7 +82,7 @@
       "name": "Slidingpanelayout",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/slidingpanelayout#1.1.0-alpha01",
-      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li><code>SlidingPaneLayout</code> now implements the <code>Openable</code> interface added in <a href=\"https://developer.android.com/jetpack/androidx/releases/customview#1.1.0-alpha02\">CustomView <code>1.1.0-alpha02</code></a>, mirroring the change in <a href=\"https://developer.android.com/jetpack/androidx/releases/drawerlayout#1.1.0-alpha04\">DrawerLayout <code>1.1.0-alpha04</code></a>. (<a href=\"https://issuetracker.google.com/issues/129979320\">b/129979320</a>)</li>\n</ul>",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li><code>SlidingPaneLayout</code> now implements the <code>Openable</code> interface added in <a href=\"https://developer.android.com/jetpack/androidx/releases/customview#1.1.0-alpha02\">CustomView <code>1.1.0-alpha02</code></a>, mirroring the change in <a href=\"https://developer.android.com/jetpack/androidx/releases/drawerlayout#1.1.0-alpha04\">DrawerLayout <code>1.1.0-alpha04</code></a>. (<a href=\"https://issuetracker.google.com/issues/129979320\">b/129979320</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/50a39caa72955aae0c75225fd9805ab537cbf049..8744680798c115f612a99148c5a5c3ad4bd6fbf5/slidingpanelayout/slidingpanelayout"
     },
     {

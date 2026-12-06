@@ -2,7 +2,7 @@
   "date": "2026-10-12",
   "id": "tag:google.com,2016:androidx-release-notes#october_12_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#october_12_2026",
-  "updated": "2026-10-12T17:00:00Z",
+  "updated": "2026-12-06T19:45:14.231748161Z",
   "rssUpdated": "2026-10-12T17:00:00Z",
   "entries": [
     {
@@ -11,7 +11,7 @@
       "name": "Annotation Keep",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/annotation-keep#1.0.0-alpha01",
-      "html": "",
+      "html": "<p><strong>API Changes</strong></p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/c01b149d4ed9ed3ed6932dc1fab475895b942d1f/annotation/keep"
     },
     {

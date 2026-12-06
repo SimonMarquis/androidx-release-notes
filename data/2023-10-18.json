@@ -2,7 +2,7 @@
   "date": "2023-10-18",
   "id": "tag:google.com,2016:androidx-release-notes#october_18_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#october_18_2023",
-  "updated": "2023-10-18T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.199196454Z",
   "entries": [
     {
       "group": "benchmark",
@@ -273,6 +273,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.3.0-alpha08",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have added individual flags to <code>PositionIndicator</code> overloads, to control different animations: <code>showFadeInAnimation</code>, <code>showFadeOutAnimation</code> and <code>showPositionAnimation</code>. The previous API has been deprecated and forwards calls to the new one. For performance reasons and for UX consistency, when the <code>PositionIndicator</code> is used with a scrollable list, we recommend switching off <code>showFadeInAnimation</code> and <code>showPositionAnimation</code> flags. If <code>PositionIndicator</code> is used as a standalone indicator, for example for volume change, then we recommend having all 3 animations turned on. (<a href=\"https://android-review.googlesource.com/#/q/I44294ccbb47f244dda839b4659a1b2cd962c7aef\">I44294</a>)</li>\n <li>We have deprecated the Material <code>SwipeToDismissBoxState</code>, <code>SwipeToDismissValue</code> and <code>edgeSwipeToDismiss</code> following the migration of Swipe-to-Dismiss functionality to <code>wear.compose.foundation</code>. Please replace with the <code>wear.compose.foundation</code> equivalents. (<a href=\"https://android-review.googlesource.com/#/q/Iee8c97aeb50a9109d35fc70d41c57fb755dab699\">Iee8c9</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have updated the baseline profiles for wear compose foundation, material and navigation libraries. (<a href=\"https://android-review.googlesource.com/#/q/Idb060e09eeb5d708f6bf5c531fe9c01b7e5ae465\">Idb060</a>)</li>\n <li>We have reverted a behavioral change for <code>PositionIndicator</code> introduced in a previous CL, such that the <code>PositionIndicator</code> was animated when a screen was initially displayed. We intend to make a similar change in an early 1.4 alpha, so that the <code>PositionIndicator</code> is initially displayed, but without any animation. (<a href=\"https://android-review.googlesource.com/#/q/I41843ef10d4ebad839616c8005070f1989b2e940\">I41843</a>)</li>\n <li>We have addressed some performance issues in <code>PositionIndicator</code>. (<a href=\"https://android-review.googlesource.com/#/q/I1c6546abc834f718c9d8f11d756262d507590acc\">I1c654</a>, <a href=\"https://issuetracker.google.com/issues/302399827\">b/302399827</a>)</li>\n <li>We have optimized performance of the touch exploration state provider default implementation to rely on <code>State&lt;Boolean&gt;</code> rather than derived state. (<a href=\"https://android-review.googlesource.com/#/q/Ieec4de2ea71eefabb5dbac43d61975e4f36cc5df\">Ieec4d</a>)</li>\n <li>We have set <code>systemGestureExclusion</code> rectangles for Android 13 and higher. (<a href=\"https://android-review.googlesource.com/#/q/Ib1f4b09be3efedc382213b58d80f02bb21608e7d\">Ib1f4b</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/1f7407d4293384a1b91bc142880e3525048b3443..465c5c5b7a0d79793bddb26a695f67aba8ea2f7e/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha14",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha14",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have removed the <code>indicatorStyle</code> parameter from the Material3 <code>HorizontalPageIndicator</code> - instead, it will follow the device screen shape (linear or round). (<a href=\"https://android-review.googlesource.com/#/q/I83728bf6fd56805a7281e98e08cde5f58553a156\">I83728</a>)</li>\n <li>We have separated the colors for <code>SplitToggleButton</code> from those for <code>ToggleButton</code>, by adding a new <code>SplitToggleButtonColors</code> class. (<a href=\"https://android-review.googlesource.com/#/q/I78bee267eeca5a62c18874b7a8ae225685f08dbe\">I78bee</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/1f7407d4293384a1b91bc142880e3525048b3443..465c5c5b7a0d79793bddb26a695f67aba8ea2f7e/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

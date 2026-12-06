@@ -2,7 +2,7 @@
   "date": "2023-02-22",
   "id": "tag:google.com,2016:androidx-release-notes#february_22_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_22_2023",
-  "updated": "2023-02-22T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.191113255Z",
   "entries": [
     {
       "group": "activity",
@@ -334,7 +334,7 @@
       "name": "window extensions core",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/window-extensions-core#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Add some local interfaces that are not meant for general developer use. This is an implementation detail to support the androidx.window library. Please see the <code>androidx.window</code> library instead.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Add some local interfaces that are not meant for general developer use. This is an implementation detail to support the androidx.window library. Please see the <code>androidx.window</code> library instead.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/87533b4ff06971ed59028936cd9b6da988cd4522/"
     }
   ]

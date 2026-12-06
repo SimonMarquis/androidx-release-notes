@@ -2,7 +2,7 @@
   "date": "2024-04-03",
   "id": "tag:google.com,2016:androidx-release-notes#april_3_2024",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#april_3_2024",
-  "updated": "2024-04-03T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.203729668Z",
   "entries": [
     {
       "group": "activity",
@@ -318,6 +318,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.4.0-alpha06",
       "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have added an internal draft of rotary support, as part of the larger effort of migrating Rotary behavior into AndroidX from Horologist. (<a href=\"https://android-review.googlesource.com/#/q/I617d118b8c76136ea1a6bfa39a49647dbc84949a\">I617d1</a>)</li>\n <li>We have added an internal draft of haptics support, as part of the larger effort of migrating Rotary behavior into AndroidX from Horologist. (<a href=\"https://android-review.googlesource.com/#/q/I5568a40e3aa3620b9777995b31a6e271ab2976df\">I5568a</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/a57d7d17753695012b58c9ce7ad55a8d39157e62..02b55f664eba38e42e362e1af3913be1df552d55/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha20",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha20",
+      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have adjusted the Ripple pressed and focused state alphas for contrast. (<a href=\"https://android-review.googlesource.com/#/q/I59f0ad2674e88f9a23eae8fa265c764de2cc82ce\">I59f0a</a>)</li>\n <li>We have added spacing between primary and secondary labels in <code>Button</code>, <code>ToggleButton</code> and <code>RadioButton</code>, following the latest changes to typography styles and line heights. (<a href=\"https://android-review.googlesource.com/#/q/I2c0ba50b84bf3e00d5c85ecc36a6e98fc6c19651\">I2c0ba</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/638a8d3a474af45f6ad5fdc3d6d1836ea42d1778..02b55f664eba38e42e362e1af3913be1df552d55/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

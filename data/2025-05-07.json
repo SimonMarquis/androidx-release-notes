@@ -2,7 +2,7 @@
   "date": "2025-05-07",
   "id": "tag:google.com,2016:androidx-release-notes#may_7_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#may_7_2025",
-  "updated": "2025-05-07T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.216248774Z",
   "entries": [
     {
       "group": "annotation",
@@ -19,7 +19,7 @@
       "name": "appfunctions",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/appfunctions#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>The <code>AppFunctions</code> Jetpack library is built on top of <code>android.app.appfunctions</code> platform APIs. This library simplifies exposing your app's functionality to the Assistant and allows the Assistant to interact with the app's exposed functions.</p>\n<ul>\n <li><strong><code>androidx.appfunctions:appfunctions</code></strong>: Core client APIs for managing (enable/disable) and interacting with (search/execute) <code>AppFunctions</code>.</li>\n <li><strong><code>androidx.appfunctions:appfunctions-service</code></strong>: Service-side APIs to easily expose your app's functionalities as <code>AppFunctions</code>.</li>\n <li><strong><code>androidx.appfunctions:appfunctions-compiler</code></strong>: Required KSP compiler to generate necessary code for exposing <code>AppFunctions</code>.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<p>The <code>AppFunctions</code> Jetpack library is built on top of <code>android.app.appfunctions</code> platform APIs. This library simplifies exposing your app's functionality to the Assistant and allows the Assistant to interact with the app's exposed functions.</p>\n<ul>\n <li><strong><code>androidx.appfunctions:appfunctions</code></strong>: Core client APIs for managing (enable/disable) and interacting with (search/execute) <code>AppFunctions</code>.</li>\n <li><strong><code>androidx.appfunctions:appfunctions-service</code></strong>: Service-side APIs to easily expose your app's functionalities as <code>AppFunctions</code>.</li>\n <li><strong><code>androidx.appfunctions:appfunctions-compiler</code></strong>: Required KSP compiler to generate necessary code for exposing <code>AppFunctions</code>.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/b6c541571b9fb5471f965fc52612cb280713e5e4/appfunctions"
     },
     {
@@ -190,7 +190,7 @@
       "name": "credentials providerevents",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/credentials-providerevents#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>A new <code>CredentialProviderEventsService</code> is being added that credential providers will support to receive events from Credential Manager APIs. One of the features that credential providers can now support through this service is the passkey conditional create experience. This service is designed to propagate other credential provider updates as well in the future.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li><code>CredentialProviderEventsService</code> - a new service for credential providers to extend from in order to receive events from Credential manager API.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>A new <code>CredentialProviderEventsService</code> is being added that credential providers will support to receive events from Credential Manager APIs. One of the features that credential providers can now support through this service is the passkey conditional create experience. This service is designed to propagate other credential provider updates as well in the future.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li><code>CredentialProviderEventsService</code> - a new service for credential providers to extend from in order to receive events from Credential manager API.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/b6c541571b9fb5471f965fc52612cb280713e5e4/credentials/providerevents"
     },
     {

@@ -2,7 +2,7 @@
   "date": "2025-12-17",
   "id": "tag:google.com,2016:androidx-release-notes#december_17_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#december_17_2025",
-  "updated": "2025-12-17T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.222839082Z",
   "rssUpdated": "2025-12-17T00:00:00Z",
   "entries": [
     {
@@ -101,7 +101,7 @@
       "name": "remote compose",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/compose-remote#1.0.0-alpha01",
-      "html": "<ul>\n <li>Remote Compose is a framework to create UI for remote surfaces.</li>\n</ul>",
+      "html": "<ul>\n <li>Remote Compose is a framework to create UI for remote surfaces.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/ec985eed3cba8444e5aaa52a748333397a1298f3/compose/remote"
     },
     {

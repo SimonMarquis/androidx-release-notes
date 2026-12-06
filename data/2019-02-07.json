@@ -2,7 +2,7 @@
   "date": "2019-02-07",
   "id": "tag:google.com,2016:androidx-release-notes#february_7_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_7_2019",
-  "updated": "2019-02-07T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.152795471Z",
   "entries": [
     {
       "group": "appcompat",
@@ -19,7 +19,7 @@
       "name": "Dynamicanimation-Ktx",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/dynamicanimation#dynamicanimation-ktx-1.0.0-alpha01",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>New Kotlin API for creating <code>SpringAnimations</code> and <code>FlingAnimations</code></li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>New Kotlin API for creating <code>SpringAnimations</code> and <code>FlingAnimations</code></li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -37,7 +37,7 @@
       "name": "Jetifier",
       "version": "1.0.0-beta03",
       "url": "https://developer.android.com/jetpack/androidx/releases/jetifier#1.0.0-beta03",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Jetifier now throws an exception if it finds a signature inside a jetified JAR. This can be disabled by using <code>-stripSignatures</code> which will remove all signature files. This does not apply to libraries that do not have any dependencies on old support library as jetifier skips these (<a href=\"https://android-review.googlesource.com/894356/\">aosp/894356</a>)</li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed jetification of android.support.customtabs so jetifier no longer migrates the constants (<a href=\"https://android-review.googlesource.com/875343/\">aosp/875343</a>)</li>\n <li>Fixed that jetifier always marked non-modified archives as modified if they contained a POM file (<a href=\"https://android-review.googlesource.com/876353/\">aosp/876353</a>)</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Jetifier now throws an exception if it finds a signature inside a jetified JAR. This can be disabled by using <code>-stripSignatures</code> which will remove all signature files. This does not apply to libraries that do not have any dependencies on old support library as jetifier skips these (<a href=\"https://android-review.googlesource.com/894356/\">aosp/894356</a>)</li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed jetification of android.support.customtabs so jetifier no longer migrates the constants (<a href=\"https://android-review.googlesource.com/875343/\">aosp/875343</a>)</li>\n <li>Fixed that jetifier always marked non-modified archives as modified if they contained a POM file (<a href=\"https://android-review.googlesource.com/876353/\">aosp/876353</a>)</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -64,7 +64,7 @@
       "name": "ViewPager2",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/viewpager2#1.0.0-alpha01",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Comparing to its predecessor <code>android.support.v4.view.ViewPager</code> (VP1):\n  <ul>\n   <li>Right-to-left (RTL) layout support</li>\n   <li>Vertical orientation support</li>\n   <li><code>notifyDataSetChanged</code> fully functional (VP1 bugs addressed)</li>\n  </ul></li>\n</ul>\n<p><strong>API changes</strong></p>\n<ul>\n <li><code>FragmentStateAdapter</code> replaces <code>FragmentStatePagerAdapter</code></li>\n <li><code>RecyclerView.Adapter</code> replaces <code>PagerAdapter</code></li>\n <li><code>registerOnPageChangeCallback</code> replaces <code>addPageChangeListener</code></li>\n</ul>\n<p><strong>Known issues</strong></p>\n<ul>\n <li>clipToPadding</li>\n <li>no fakeDrag</li>\n <li>JavaDoc</li>\n <li>nested scrolling parallel to orientation</li>\n <li>no offscreen limit control</li>\n <li>needs better TabLayout integration</li>\n <li>no pageWidth setter (forced 100%/100%)</li>\n <li>page transformer: no hardware/software layer choice; no reverse drawing order</li>\n <li>keep current item visible when inserting a page before current</li>\n <li>keyboard navigation needs work</li>\n <li><code>FragmentStateAdapter</code> stability / performance improvements coming</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Comparing to its predecessor <code>android.support.v4.view.ViewPager</code> (VP1):\n  <ul>\n   <li>Right-to-left (RTL) layout support</li>\n   <li>Vertical orientation support</li>\n   <li><code>notifyDataSetChanged</code> fully functional (VP1 bugs addressed)</li>\n  </ul></li>\n</ul>\n<p><strong>API changes</strong></p>\n<ul>\n <li><code>FragmentStateAdapter</code> replaces <code>FragmentStatePagerAdapter</code></li>\n <li><code>RecyclerView.Adapter</code> replaces <code>PagerAdapter</code></li>\n <li><code>registerOnPageChangeCallback</code> replaces <code>addPageChangeListener</code></li>\n</ul>\n<p><strong>Known issues</strong></p>\n<ul>\n <li>clipToPadding</li>\n <li>no fakeDrag</li>\n <li>JavaDoc</li>\n <li>nested scrolling parallel to orientation</li>\n <li>no offscreen limit control</li>\n <li>needs better TabLayout integration</li>\n <li>no pageWidth setter (forced 100%/100%)</li>\n <li>page transformer: no hardware/software layer choice; no reverse drawing order</li>\n <li>keep current item visible when inserting a page before current</li>\n <li>keyboard navigation needs work</li>\n <li><code>FragmentStateAdapter</code> stability / performance improvements coming</li>\n</ul>\n<div></div>",
       "commits": null
     }
   ]

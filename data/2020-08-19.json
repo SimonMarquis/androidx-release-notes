@@ -2,7 +2,7 @@
   "date": "2020-08-19",
   "id": "tag:google.com,2016:androidx-release-notes#august_19_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#august_19_2020",
-  "updated": "2020-08-19T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.165298382Z",
   "entries": [
     {
       "group": "activity",
@@ -217,7 +217,7 @@
       "name": "Security-Identity-Credential",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/security#security-identity-credential-1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>This Jetpack release features a Jetpack version of the Identity Credential APIs which was added to Android 11 and API level 30. If running on Android 11 and the device has hardware-backed Identity Credential support then this Jetpack simply forwards calls to the platform API. Otherwise, an Android Keystore-backed implementation will be used. While the Android Keystore-backed implementation does not provide the same level of security and privacy it is perfectly adequate for both holders and issuers in cases where all data is issuer-signed. This library requires API level 24 or later.</p>\n<p>The Identity Credential APIs provide an interface to a secure store for user identity documents. These APIs are deliberately fairly general and abstract. To the extent possible, specification of the message formats and semantics of communication with credential verification devices and Issuing Authorities (IAs) is out of scope for these APIs. The data structures that the APIs do depend on are compatible with the data structures in the soon to be released ISO/IEC IS 18013-5 Personal identification — ISO-compliant driving licence — Part 5: Mobile driving licence (mDL) application standard.</p>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Added Identity Credential Jetpack. (<a href=\"https://android-review.googlesource.com/#/q/Icf90bf39c485c00acb4485c1b402c894cde3e317\">Icf90b</a>)</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<p>This Jetpack release features a Jetpack version of the Identity Credential APIs which was added to Android 11 and API level 30. If running on Android 11 and the device has hardware-backed Identity Credential support then this Jetpack simply forwards calls to the platform API. Otherwise, an Android Keystore-backed implementation will be used. While the Android Keystore-backed implementation does not provide the same level of security and privacy it is perfectly adequate for both holders and issuers in cases where all data is issuer-signed. This library requires API level 24 or later.</p>\n<p>The Identity Credential APIs provide an interface to a secure store for user identity documents. These APIs are deliberately fairly general and abstract. To the extent possible, specification of the message formats and semantics of communication with credential verification devices and Issuing Authorities (IAs) is out of scope for these APIs. The data structures that the APIs do depend on are compatible with the data structures in the soon to be released ISO/IEC IS 18013-5 Personal identification — ISO-compliant driving licence — Part 5: Mobile driving licence (mDL) application standard.</p>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Added Identity Credential Jetpack. (<a href=\"https://android-review.googlesource.com/#/q/Icf90bf39c485c00acb4485c1b402c894cde3e317\">Icf90b</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/96eb302ee1740ba656c90c9fb27df3723a1a89c1/security/identity-credential"
     },
     {
@@ -235,7 +235,7 @@
       "name": "TV Provider",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/tvprovider#1.1.0-alpha01",
-      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>PreviewChannelHelper was made backward compatible with older Android API versions (&lt;26) by doing a no-op now. (<a href=\"https://android-review.googlesource.com/c/platform/frameworks/support/+/1310579\">aosp/1310579</a>, <a href=\"https://issuetracker.google.com/issues/136123939\">b/136123939</a>)</li>\n <li>PreviewChannel now handles the nullability in the <code>setDescription</code> method. (<a href=\"https://android-review.googlesource.com/c/platform/frameworks/support/+/1310577\">aosp/1310577</a>, <a href=\"https://issuetracker.google.com/issues/119800858\">b/119800858</a>)</li>\n</ul>",
+      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>PreviewChannelHelper was made backward compatible with older Android API versions (&lt;26) by doing a no-op now. (<a href=\"https://android-review.googlesource.com/c/platform/frameworks/support/+/1310579\">aosp/1310579</a>, <a href=\"https://issuetracker.google.com/issues/136123939\">b/136123939</a>)</li>\n <li>PreviewChannel now handles the nullability in the <code>setDescription</code> method. (<a href=\"https://android-review.googlesource.com/c/platform/frameworks/support/+/1310577\">aosp/1310577</a>, <a href=\"https://issuetracker.google.com/issues/119800858\">b/119800858</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/96eb302ee1740ba656c90c9fb27df3723a1a89c1/tv-provider/tv-provider"
     },
     {

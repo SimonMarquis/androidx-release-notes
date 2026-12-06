@@ -2,7 +2,7 @@
   "date": "2024-04-17",
   "id": "tag:google.com,2016:androidx-release-notes#april_17_2024",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#april_17_2024",
-  "updated": "2024-04-17T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.204266371Z",
   "entries": [
     {
       "group": "activity",
@@ -363,6 +363,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.4.0-alpha07",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have added <code>Modifier.rotary</code>, a new modifier that connects rotary events with scrollable containers, allowing users to scroll via a crown or a rotating bezel on their Wear OS device. In addition, <code>ScalingLazyColumn</code> and Picker now support rotary input by default, with new overloads that include the <code>rotaryBehavior</code> parameter for specifying the configuration of either scroll or snap. If the <code>rotaryBehavior</code> parameter is set to snap, then it is recommended to provide snap via the <code>flingBehavior</code> parameter as well, for touch scrolling. (<a href=\"https://android-review.googlesource.com/#/q/I2ef6f6e4c804e8f2b53f5553ab4e34ddd8bbd9fe\">I2ef6f</a>)</li>\n <li><code>NestedScroll</code> sources Drag and Fling are being replaced by <code>UserInput</code> and <code>SideEffect</code> to accommodate for the extended definition of these sources that now include animations (Side Effect) and Mouse Wheel and Keyboard (UserInput). (<a href=\"https://android-review.googlesource.com/#/q/I40579c9b053d6bcf477191b212c7a72876a588b7\">I40579</a>)</li>\n <li>We have added <code>SelectableChip</code> and <code>SplitSelectableChip</code> to make the distinction clearer between toggle controls such as <code>Switch/Checkbox</code> and selectable controls such as <code>RadioButton</code>. This replaces the previously added overloads of <code>ToggleChip/SplitToggleChip</code> with <code>selectionControl</code> parameters. (<a href=\"https://android-review.googlesource.com/#/q/Ia0217e0c1c71782921ff3daf02c194a1f05dd6d7\">Ia0217</a>)</li>\n <li>Updated visibility modifier of <code>IndeterminateStrokeWidth</code> in <code>ProgressIndicatorDefaults</code> to public. (<a href=\"https://android-review.googlesource.com/#/q/I5b5a4927c39c6f9db22ba0e582205855587be626\">I5b5a4</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/02b55f664eba38e42e362e1af3913be1df552d55..67004410fdbff19f90caa4cc43965ab21dca1943/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha21",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha21",
+      "html": "<ul>\n <li>This release was triggered due to a technical issue in the previous release that resulted in missing source jars. There are no new commits in this release.</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/02b55f664eba38e42e362e1af3913be1df552d55..67004410fdbff19f90caa4cc43965ab21dca1943/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

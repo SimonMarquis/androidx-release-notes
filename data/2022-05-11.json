@@ -2,7 +2,7 @@
   "date": "2022-05-11",
   "id": "tag:google.com,2016:androidx-release-notes#may_11_2022",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#may_11_2022",
-  "updated": "2022-05-11T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.184140959Z",
   "entries": [
     {
       "group": "activity",
@@ -136,7 +136,7 @@
       "name": "Health Connect Client",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/health#health-connect-client-1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>API for reading fitness and health records shared by other apps.</li>\n <li>API for writing fitness and health records to share with other apps.</li>\n <li>API to retrieve aggregated metrics for accessible records.</li>\n <li>API to retrieve incremental changes (insert, update or delete) of records by other apps.</li>\n <li>API to prompt users for health permissions.</li>\n <li>API to check for permissions or revoke granted health permissions.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>API for reading fitness and health records shared by other apps.</li>\n <li>API for writing fitness and health records to share with other apps.</li>\n <li>API to retrieve aggregated metrics for accessible records.</li>\n <li>API to retrieve incremental changes (insert, update or delete) of records by other apps.</li>\n <li>API to prompt users for health permissions.</li>\n <li>API to check for permissions or revoke granted health permissions.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/b18424ac8b7d47a65751381a4f8ad4777f537107/health/health-connect-client"
     },
     {

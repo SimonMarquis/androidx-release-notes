@@ -2,7 +2,7 @@
   "date": "2020-06-10",
   "id": "tag:google.com,2016:androidx-release-notes#june_10_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#june_10_2020",
-  "updated": "2020-06-10T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.163697378Z",
   "entries": [
     {
       "group": "activity",
@@ -136,7 +136,7 @@
       "name": "Hilt",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/hilt#1.0.0-alpha01",
-      "html": "<p>The <code>androidx.hilt</code> package and libraries extend the functionality of <a href=\"https://dagger.dev/hilt\">Dagger Hilt</a> to enable dependency injection of certain classes from the androidx libraries.</p>",
+      "html": "<p>The <code>androidx.hilt</code> package and libraries extend the functionality of <a href=\"https://dagger.dev/hilt\">Dagger Hilt</a> to enable dependency injection of certain classes from the androidx libraries.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/945594abd75f83bd14daf4fbcd8621796161281e/hilt"
     },
     {
@@ -199,7 +199,7 @@
       "name": "Startup",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/startup#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>The App Startup library provides a straightforward, performant way to initialize components at application startup. Both library developers and app developers can use App Startup to streamline startup sequences and explicitly set the order of initialization. This initial release is <code>1.0.0-alpha01</code>.</p>",
+      "html": "<p><strong>New Features</strong></p>\n<p>The App Startup library provides a straightforward, performant way to initialize components at application startup. Both library developers and app developers can use App Startup to streamline startup sequences and explicitly set the order of initialization. This initial release is <code>1.0.0-alpha01</code>.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/945594abd75f83bd14daf4fbcd8621796161281e/startup/startup-runtime"
     },
     {

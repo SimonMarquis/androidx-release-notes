@@ -2,7 +2,7 @@
   "date": "2019-07-02",
   "id": "tag:google.com,2016:androidx-release-notes#july_2_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#july_2_2019",
-  "updated": "2019-07-02T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.157100109Z",
   "entries": [
     {
       "group": "activity",
@@ -46,7 +46,7 @@
       "name": "Autofill",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/autofill#1.0.0-alpha01",
-      "html": "<p>This is the first release of <code>androidx.autofill:autofill:1.0.0-alpha01</code>. The commits included in this initial version can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/a6ddab53486a549190d183f626993551dfaeacf5/autofill\">here</a>.</p> \n<strong>Note:</strong><span> This version is dependent on the Java 8 programming language. Please read <a href=\"https://developer.android.com/studio/write/java8-support\">Use Java 8 language features</a> to learn how to use it in your project.</span> \n<p><strong>New features</strong></p>\n<p>This is the initial release of autofill AndroidX module. It provides new autofill hint constants added to allow more granular annotation of form fields.</p>",
+      "html": "<p>This is the first release of <code>androidx.autofill:autofill:1.0.0-alpha01</code>. The commits included in this initial version can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/a6ddab53486a549190d183f626993551dfaeacf5/autofill\">here</a>.</p> \n<strong>Note:</strong><span> This version is dependent on the Java 8 programming language. Please read <a href=\"https://developer.android.com/studio/write/java8-support\">Use Java 8 language features</a> to learn how to use it in your project.</span> \n<p><strong>New features</strong></p>\n<p>This is the initial release of autofill AndroidX module. It provides new autofill hint constants added to allow more granular annotation of form fields.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/a6ddab53486a549190d183f626993551dfaeacf5/autofill"
     },
     {

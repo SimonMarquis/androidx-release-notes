@@ -2,7 +2,7 @@
   "date": "2025-10-22",
   "id": "tag:google.com,2016:androidx-release-notes#october_22_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#october_22_2025",
-  "updated": "2025-10-22T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.221222985Z",
   "rssUpdated": "2025-10-22T00:00:00Z",
   "entries": [
     {
@@ -353,7 +353,7 @@
       "name": "XR Projected",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/xr-projected#projected-1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Adds Projected XR library (<a href=\"https://android-review.googlesource.com/#/q/Ieedea759434c0dd59976d5e56f1d3e47f597d402\">Ieedea7</a>)</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Adds Projected XR library (<a href=\"https://android-review.googlesource.com/#/q/Ieedea759434c0dd59976d5e56f1d3e47f597d402\">Ieedea7</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/03fefa290d190d39c7e47025f76847d7b8baaf1c/xr/projected/projected"
     },
     {

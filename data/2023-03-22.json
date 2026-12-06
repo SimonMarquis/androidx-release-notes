@@ -2,7 +2,7 @@
   "date": "2023-03-22",
   "id": "tag:google.com,2016:androidx-release-notes#march_22_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_22_2023",
-  "updated": "2023-03-22T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.192566145Z",
   "entries": [
     {
       "group": "activity",
@@ -289,7 +289,7 @@
       "name": "GridLayout",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/gridlayout#1.1.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Remove dependency on <code>androidx.legacy</code> library and drop support for legacy <code>Space</code> class in GridLayout. Developers should be using the platform version of Space class instead of the <code>androidx.legacy</code> version.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Remove dependency on <code>androidx.legacy</code> library and drop support for legacy <code>Space</code> class in GridLayout. Developers should be using the platform version of Space class instead of the <code>androidx.legacy</code> version.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5e7d256f82fbafb6d059ab7b18fddd87c7531553/gridlayout/gridlayout"
     },
     {
@@ -435,6 +435,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.2.0-alpha07",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have moved the Expandable Item components (added in 1.2.0-alpha06) from material to foundation, since they had no meaningful reference to the <code>MaterialTheme</code>. (<a href=\"https://android-review.googlesource.com/#/q/Ib052565ab33d190655b6fae6e7a2e44f743313dd\">Ib0525</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have fixed a crash that occurred in a screen using <code>PickerGroup</code>, by ensuring that <code>PickerGroup</code> handles focus correctly when no Picker has the focus. Also added support for RSB scrolling in our Picker demos. (<a href=\"https://android-review.googlesource.com/#/q/If8c19c69617d2cad60d8e1897bafa55b632c735e\">If8c19</a>)</li>\n <li>We have improved the dialog transitions - the intro transition is now smoother to match the outro transition. (<a href=\"https://android-review.googlesource.com/#/q/Ib5af9b7c468543e8fb5988b50bf712bbfb1a340f\">Ib5af9</a>)</li>\n <li>We have added a <code>DefaultTextStyle</code> to Wear Compose which defaults the <code>PlatformTextStyle.includeFontPadding</code> property to true (this is the current setting). This will allows us to synchronize turning off font padding by default with the Compose libraries in the future - see (<a href=\"https://medium.com/androiddevelopers/fixing-font-padding-in-compose-text-768cd232425b\">Fix font padding in Compose</a>) for background. (<a href=\"https://android-review.googlesource.com/#/q/I2aee81620b17057aab192c02e888392f3c0c96f6\">I2aee8</a>)</li>\n <li>Reverted an <code>UpsideDownCake</code> preview dependency via activity-compose that blocked publishing apps to the Google Play Store. (<a href=\"https://android-review.googlesource.com/#/q/I6443d4e7b9b568ad4d7e19d966c23e66e863ddce\">I6443d</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/3f3da5079e3673cd35c9f14ffb59b9d21d6fd1b6..5e7d256f82fbafb6d059ab7b18fddd87c7531553/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha01",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha01",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>\n  <p>Material 3 is the next evolution of Material Design and includes updated theming and redesigned components. Material 3 on Wear Compose is designed to be cohesive with the Material 3 Compose library on Android. This first alpha release contains early, functional implementations of the following:</p>\n  <ul>\n   <li>Material theme - configures the color scheme, typography and shapes consistently across components in the library. The Material3 theme has revised colors which support accessible contrast. (<a href=\"https://android-review.googlesource.com/#/q/I8400524e8aaa1d3231571a1e29ba75850cc7f9ab\">I84005</a>)</li>\n   <li>Text/Icon - building blocks for Wear Compose apps (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/2b07cd3007cc2a2afd2e730e46cd584ccafab343\">I8e06a</a>)</li>\n  </ul>\n </li>\n <li>\n  <p>We will continue to develop Wear Material (<code>androidx.wear.compose:compose-material</code>) and Wear Material 3 (<code>androidx.wear.compose:compose-material3</code>) in parallel. Future material3 releases will extend the widget set to include other familiar components from Compose for Wear OS, such as buttons, pickers, and sliders.</p>\n </li>\n <li>\n  <p>The Wear Material and Wear Material 3 libraries are mutually exclusive and should not be mixed in the same app, primarily because they reference different themes which would lead to unexpected inconsistencies.</p>\n </li>\n</ul>\n<div></div>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5e7d256f82fbafb6d059ab7b18fddd87c7531553/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

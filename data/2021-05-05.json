@@ -2,7 +2,7 @@
   "date": "2021-05-05",
   "id": "tag:google.com,2016:androidx-release-notes#may_5_2021",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#may_5_2021",
-  "updated": "2021-05-05T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.171572983Z",
   "entries": [
     {
       "group": "activity",
@@ -19,7 +19,7 @@
       "name": "AppSearch",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/appsearch#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<p>AppSearch is a search library for managing locally stored structured data, with APIs for indexing data and retrieving data via full-text search. Use it to build custom in-app search capabilities for your users. This initial release is <code>1.0.0-alpha01</code>.</p>",
+      "html": "<p><strong>New Features</strong></p>\n<p>AppSearch is a search library for managing locally stored structured data, with APIs for indexing data and retrieving data via full-text search. Use it to build custom in-app search capabilities for your users. This initial release is <code>1.0.0-alpha01</code>.</p>\n<div></div>",
       "commits": "https://googleplex-android.googlesource.com/platform/frameworks/support/+log/43efd2a468468f712e4555faaea12019fdfb06e9/appsearch"
     },
     {

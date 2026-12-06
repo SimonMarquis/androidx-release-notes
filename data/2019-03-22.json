@@ -2,7 +2,7 @@
   "date": "2019-03-22",
   "id": "tag:google.com,2016:androidx-release-notes#march_22_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_22_2019",
-  "updated": "2019-03-22T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.154053656Z",
   "entries": [
     {
       "group": "arch-core",
@@ -10,7 +10,7 @@
       "name": "Arch Core",
       "version": "2.0.1",
       "url": "https://developer.android.com/jetpack/androidx/releases/arch-core#2.0.1",
-      "html": "<ul>\n <li>Maximum number of threads in the ArchExecutor is increased from 2 to 4.</li>\n</ul>",
+      "html": "<ul>\n <li>Maximum number of threads in the ArchExecutor is increased from 2 to 4.</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {

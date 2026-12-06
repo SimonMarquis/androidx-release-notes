@@ -2,7 +2,7 @@
   "date": "2019-03-13",
   "id": "tag:google.com,2016:androidx-release-notes#march_13_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_13_2019",
-  "updated": "2019-03-13T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.153739741Z",
   "entries": [
     {
       "group": "activity",
@@ -64,7 +64,7 @@
       "name": "Exifinterface",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/exifinterface#1.1.0-alpha01",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Support HEIF format</li>\n</ul>\n<p><strong>API changes</strong></p>\n<ul>\n <li>Added more constructors of ExifInterface</li>\n <li>Fixed Typo: <code>TAG_CAMARA_OWNER_NAME</code> -&gt; <code>TAG_CAMERA_OWNER_NAME</code></li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed the check of possible overflow for thumbnail image (<a href=\"https://android-review.googlesource.com/c/748608\">aosp/748608</a>)</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Support HEIF format</li>\n</ul>\n<p><strong>API changes</strong></p>\n<ul>\n <li>Added more constructors of ExifInterface</li>\n <li>Fixed Typo: <code>TAG_CAMARA_OWNER_NAME</code> -&gt; <code>TAG_CAMERA_OWNER_NAME</code></li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed the check of possible overflow for thumbnail image (<a href=\"https://android-review.googlesource.com/c/748608\">aosp/748608</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/3478ef7cbc6b27d8c1497d76c3ffff688771380e..0b2c8b5a3ea18e80b32b57c49dba74c2812946ee/exifinterface"
     },
     {
@@ -163,7 +163,7 @@
       "name": "ShareTarget",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/sharetarget#1.0.0-alpha01",
-      "html": "<p>This module provides backwards compatibility for publishing direct share targets on pre-Q Android versions. None of the APIs in this module are meant to be used directly by the app, but when imported as a dependency, will add extra background functionality to <code>ShortcutManagerCompat</code> in the <code>androidx.core</code> module.</p>\n<p>The full list of commits included in this initial release can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/79285e90f077844e4b3b1a72a4a051389e3c190a/sharetarget\">here</a>.</p>\n<p>Please file bugs and feature requests under the <a href=\"https://issuetracker.google.com/issues/new?component=586834&amp;template=1235956\">ShareTarger Issue Tracker</a>.</p>\n<p><strong>New features</strong></p>\n<ul>\n <li>This is the first release of this module.</li>\n</ul>",
+      "html": "<p>This module provides backwards compatibility for publishing direct share targets on pre-Q Android versions. None of the APIs in this module are meant to be used directly by the app, but when imported as a dependency, will add extra background functionality to <code>ShortcutManagerCompat</code> in the <code>androidx.core</code> module.</p>\n<p>The full list of commits included in this initial release can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/79285e90f077844e4b3b1a72a4a051389e3c190a/sharetarget\">here</a>.</p>\n<p>Please file bugs and feature requests under the <a href=\"https://issuetracker.google.com/issues/new?component=586834&amp;template=1235956\">ShareTarger Issue Tracker</a>.</p>\n<p><strong>New features</strong></p>\n<ul>\n <li>This is the first release of this module.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/79285e90f077844e4b3b1a72a4a051389e3c190a/sharetarget"
     },
     {
@@ -172,7 +172,7 @@
       "name": "Sqlite",
       "version": "2.0.1",
       "url": "https://developer.android.com/jetpack/androidx/releases/sqlite#2.0.1",
-      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Fixed two issues where <code>FrameworkSQLiteOpenHelper</code> wouldn’t properly recover from a corrupted database or a bad migration during initialization. (<a href=\"https://issuetracker.google.com/111504749\">b/111504749</a> and <a href=\"https://issuetracker.google.com/111519144\">b/111519144</a>)</li>\n</ul>",
+      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Fixed two issues where <code>FrameworkSQLiteOpenHelper</code> wouldn’t properly recover from a corrupted database or a bad migration during initialization. (<a href=\"https://issuetracker.google.com/111504749\">b/111504749</a> and <a href=\"https://issuetracker.google.com/111519144\">b/111519144</a>)</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {

@@ -2,7 +2,7 @@
   "date": "2023-06-07",
   "id": "tag:google.com,2016:androidx-release-notes#june_7_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#june_7_2023",
-  "updated": "2023-06-07T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.195123117Z",
   "entries": [
     {
       "group": "activity",
@@ -282,6 +282,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.2.0-beta02",
       "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>We have added the new experimental <code>LocalReduceMotion</code> <code>CompositionLocal</code> variable which disables scaling and fading on <code>ScalingLazyColumn</code>. (<a href=\"https://android-review.googlesource.com/#/q/I5802434d7978c582cddeb5667c26cf7b4fcb9c89\">I58024</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have updated the baseline profiles for the wear compose foundation and material libraries(<a href=\"https://android-review.googlesource.com/#/q/I4725dc48f803b7b9d8a416660f27a61e6bfeaff3\">I4725d</a>)</li>\n <li>We have fixed an inconsistency in the default values for <code>SwipeToDismissBox</code> <code>contentScrimColor</code> parameters (<a href=\"https://android-review.googlesource.com/#/q/I2d70f70ae0d88f5e744808ac9f40546d2a3b6213\">I2d70f</a>)</li>\n <li>We have fixed the <code>DefaultTextStyle</code> default value used for the <code>IncludeFontPadding</code> setting (<a href=\"https://android-review.googlesource.com/#/q/I737edd967b9997de5fff260728a760ec0a747028\">I737ed</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/06ba27a6a7d155acd0b8eea379b0948333901d86..df792c9ff86d87f538bab5d7f9dd9f56e2437b15/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha06",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha06",
+      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have updated <code>TextButton</code> to use the <code>toDisabledColor</code> extension function for correct disabled alpha values. (<a href=\"https://android-review.googlesource.com/#/q/I814c880d60429e2085db31836f13c50a94282235\">I814c8</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/06ba27a6a7d155acd0b8eea379b0948333901d86..df792c9ff86d87f538bab5d7f9dd9f56e2437b15/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

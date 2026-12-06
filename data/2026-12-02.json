@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "id": "tag:google.com,2016:androidx-release-notes#december_02_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#december_02_2026",
-  "updated": "2026-12-03T06:46:16.312913558Z",
+  "updated": "2026-12-06T19:45:14.234020151Z",
   "rssUpdated": "2026-12-02T17:00:00Z",
   "entries": [
     {
@@ -227,7 +227,7 @@
       "name": "Agesignals",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/credentials-agesignals#1.0.0-alpha01",
-      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Add <code>AgeSignalManager</code> and <code>AgeSignalProvider</code> to agesignals library (<a href=\"https://android-review.googlesource.com/#/q/Ib412cdb6702fa4bef175b71bbb57873093dc3c27\">Ib412c</a>)</li>\n <li>Add core models, annotations, exceptions, and callbacks for Age Signals API (<a href=\"https://android-review.googlesource.com/#/q/Ibf71fa58fd8e6e604aec2852ca10f3f16b276f75\">Ibf71f</a>)</li>\n <li>Added new libraries to add age signals support (<a href=\"https://android-review.googlesource.com/#/q/Iebde7e4e86fb243251d0ca276b93f744584307e8\">Iebde7</a>)</li>\n</ul>",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Add <code>AgeSignalManager</code> and <code>AgeSignalProvider</code> to agesignals library (<a href=\"https://android-review.googlesource.com/#/q/Ib412cdb6702fa4bef175b71bbb57873093dc3c27\">Ib412c</a>)</li>\n <li>Add core models, annotations, exceptions, and callbacks for Age Signals API (<a href=\"https://android-review.googlesource.com/#/q/Ibf71fa58fd8e6e604aec2852ca10f3f16b276f75\">Ibf71f</a>)</li>\n <li>Added new libraries to add age signals support (<a href=\"https://android-review.googlesource.com/#/q/Iebde7e4e86fb243251d0ca276b93f744584307e8\">Iebde7</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba/credentials/agesignals"
     },
     {

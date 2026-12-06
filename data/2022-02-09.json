@@ -2,7 +2,7 @@
   "date": "2022-02-09",
   "id": "tag:google.com,2016:androidx-release-notes#february_9_2022",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_9_2022",
-  "updated": "2022-02-09T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.181316322Z",
   "entries": [
     {
       "group": "activity",
@@ -262,7 +262,7 @@
       "name": "Metrics",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/metrics#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>The <code>JankStats</code> library provides functionality to instrument and receive callbacks in your application at runtime which can help find real world performance problems.</li>\n <li><code>JankStats</code> combines an API that makes it easy to inject information about UI state with capabilities for tracking and reporting per-frame performance to allow developers to understand not whether an application has performance issues, but when and why.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>The <code>JankStats</code> library provides functionality to instrument and receive callbacks in your application at runtime which can help find real world performance problems.</li>\n <li><code>JankStats</code> combines an API that makes it easy to inject information about UI state with capabilities for tracking and reporting per-frame performance to allow developers to understand not whether an application has performance issues, but when and why.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/db2ecbef194afcddfaede22e1d884a8959a9277c/metrics/metrics-performance"
     },
     {

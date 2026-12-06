@@ -2,7 +2,7 @@
   "date": "2021-09-15",
   "id": "tag:google.com,2016:androidx-release-notes#september_15_2021",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#september_15_2021",
-  "updated": "2021-09-15T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.175695334Z",
   "entries": [
     {
       "group": "activity",
@@ -172,7 +172,7 @@
       "name": "Viewpager",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/viewpager#1.1.0-alpha01",
-      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Added support for Android 12 stretch over scroll edge effect.</li>\n</ul>",
+      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Added support for Android 12 stretch over scroll edge effect.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/1a3dcfb231517d6104969f17063fcc6c97ba6eeb/viewpager/viewpager"
     },
     {

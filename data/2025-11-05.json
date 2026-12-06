@@ -2,7 +2,7 @@
   "date": "2025-11-05",
   "id": "tag:google.com,2016:androidx-release-notes#november_5_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#november_5_2025",
-  "updated": "2025-11-05T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.221467565Z",
   "rssUpdated": "2025-11-05T00:00:00Z",
   "entries": [
     {
@@ -191,7 +191,7 @@
       "name": "glimmer and glimmer-google-fonts",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/xr-glimmer#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Initial developer release of Jetpack Compose Glimmer, design language and UI components for building augmented Android XR experiences. Designed for clarity, legibility, and minimal distraction with simplified styling, differentiated focus, and optimized elevation.</li>\n <li>Get started with our initial set of Jetpack Compose Glimmer components:\n  <ul>\n   <li>Text</li>\n   <li>Icons</li>\n   <li>Title Chips</li>\n   <li>Cards</li>\n   <li>Lists</li>\n   <li>Buttons</li>\n   <li>Stacks (Under development)</li>\n  </ul></li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Initial developer release of Jetpack Compose Glimmer, design language and UI components for building augmented Android XR experiences. Designed for clarity, legibility, and minimal distraction with simplified styling, differentiated focus, and optimized elevation.</li>\n <li>Get started with our initial set of Jetpack Compose Glimmer components:\n  <ul>\n   <li>Text</li>\n   <li>Icons</li>\n   <li>Title Chips</li>\n   <li>Cards</li>\n   <li>Lists</li>\n   <li>Buttons</li>\n   <li>Stacks (Under development)</li>\n  </ul></li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/c907d5394acb1b40d6145046653734db55e55b8b/xr/glimmer/glimmer"
     }
   ]

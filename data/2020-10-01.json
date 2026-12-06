@@ -2,7 +2,7 @@
   "date": "2020-10-01",
   "id": "tag:google.com,2016:androidx-release-notes#october_1_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#october_1_2020",
-  "updated": "2020-10-01T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.166291506Z",
   "entries": [
     {
       "group": "activity",
@@ -46,7 +46,7 @@
       "name": "Compose Compiler",
       "version": "1.0.0-alpha04",
       "url": "https://developer.android.com/jetpack/androidx/releases/compose-compiler#compiler-1.0.0-alpha04",
-      "html": "<strong>Note:</strong><span> Compose Version 1.0.0-alpha04 is only compatible with Android Studio 4.2 Canary 13 and later.</span> \n<p><code>androidx.compose:compose-compiler</code> has been refactored to <code>androidx.compose.compiler:compiler</code>. This is the first release in the new group.</p>",
+      "html": "<strong>Note:</strong><span> Compose Version 1.0.0-alpha04 is only compatible with Android Studio 4.2 Canary 13 and later.</span> \n<p><code>androidx.compose:compose-compiler</code> has been refactored to <code>androidx.compose.compiler:compiler</code>. This is the first release in the new group.</p>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/f5a2c7477391539d8bc9f65a8f0db1e8a7bf2cf5/compose/compiler/compiler"
     },
     {

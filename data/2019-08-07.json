@@ -2,7 +2,7 @@
   "date": "2019-08-07",
   "id": "tag:google.com,2016:androidx-release-notes#august_7_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#august_7_2019",
-  "updated": "2019-08-07T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.157800339Z",
   "entries": [
     {
       "group": "activity",
@@ -64,7 +64,7 @@
       "name": "Camera-Extensions and Camera-View",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/camera#extensions-1.0.0-alpha01",
-      "html": "<ul>\n <li>New library for future Camera Extensions for accessing effects on supported devices. This library is a work in progress.</li>\n <li>New Camera View class. This library is a work in progress.</li>\n</ul>",
+      "html": "<ul>\n <li>New library for future Camera Extensions for accessing effects on supported devices. This library is a work in progress.</li>\n <li>New Camera View class. This library is a work in progress.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/da18b8e358a305e4ae90edc548eb48927f037696..6bc5fc2e82861585a6f28128dee9abbbe2e18591/camera"
     },
     {

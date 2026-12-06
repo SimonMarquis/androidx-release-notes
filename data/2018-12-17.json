@@ -2,7 +2,7 @@
   "date": "2018-12-17",
   "id": "tag:google.com,2016:androidx-release-notes#december_17_2018",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#december_17_2018",
-  "updated": "2018-12-17T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.151301449Z",
   "entries": [
     {
       "group": "activity",
@@ -19,7 +19,7 @@
       "name": "Biometric",
       "version": "1.0.0-alpha03",
       "url": "https://developer.android.com/jetpack/androidx/releases/biometric#1.0.0-alpha03",
-      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed fragment-related issues</li>\n <li>On devices O and older, lockout errors are returned immediately to be consistent with P and above</li>\n</ul>",
+      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed fragment-related issues</li>\n <li>On devices O and older, lockout errors are returned immediately to be consistent with P and above</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -28,7 +28,7 @@
       "name": "Concurrent",
       "version": "1.0.0-alpha03",
       "url": "https://developer.android.com/jetpack/androidx/releases/concurrent#1.0.0-alpha03",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li><code>CallbackToFutureAdapter</code> was introduced. It’s a new, safer API to wrap a callback driven API into <code>ListenableFuture</code>. Prefer it over using <code>ResolvableFuture</code>.</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li><code>CallbackToFutureAdapter</code> was introduced. It’s a new, safer API to wrap a callback driven API into <code>ListenableFuture</code>. Prefer it over using <code>ResolvableFuture</code>.</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -64,7 +64,7 @@
       "name": "Localbroadcastmanager",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/localbroadcastmanager#1.1.0-alpha01",
-      "html": "<p><code>androidx.localbroadcastmanager</code> is being deprecated in version <code>1.1.0-alpha01</code>.</p>\n<p><strong>Reason</strong></p>\n<ul>\n <li><code>LocalBroadcastManager</code> is an application-wide event bus and embraces layer violations in your app; any component may listen to events from any other component.</li>\n <li>It inherits unnecessary use-case limitations of system <code>BroadcastManager</code>; developers have to use <code>Intent</code> even though objects live in only one process and never leave it. For this same reason, it doesn’t follow feature-wise <code>BroadcastManager</code> .</li>\n</ul>\n<p>These add up to a confusing developer experience.</p>\n<p><strong>Replacement</strong></p>\n<ul>\n <li>You can replace usage of <code>LocalBroadcastManager</code> with other implementations of the observable pattern. Depending on your use case, suitable options may be <code>LiveData</code> or reactive streams.</li>\n</ul>",
+      "html": "<p><code>androidx.localbroadcastmanager</code> is being deprecated in version <code>1.1.0-alpha01</code>.</p>\n<p><strong>Reason</strong></p>\n<ul>\n <li><code>LocalBroadcastManager</code> is an application-wide event bus and embraces layer violations in your app; any component may listen to events from any other component.</li>\n <li>It inherits unnecessary use-case limitations of system <code>BroadcastManager</code>; developers have to use <code>Intent</code> even though objects live in only one process and never leave it. For this same reason, it doesn’t follow feature-wise <code>BroadcastManager</code> .</li>\n</ul>\n<p>These add up to a confusing developer experience.</p>\n<p><strong>Replacement</strong></p>\n<ul>\n <li>You can replace usage of <code>LocalBroadcastManager</code> with other implementations of the observable pattern. Depending on your use case, suitable options may be <code>LiveData</code> or reactive streams.</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -91,7 +91,7 @@
       "name": "Multidex",
       "version": "2.0.1",
       "url": "https://developer.android.com/jetpack/androidx/releases/multidex#2.0.1",
-      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed compatibility with Robolectric testing. Improved performance of version checking code.</li>\n</ul>",
+      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed compatibility with Robolectric testing. Improved performance of version checking code.</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -109,7 +109,7 @@
       "name": "Savedstate",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/savedstate#1.0.0-alpha01",
-      "html": "<p>This is the first release of <code>SavedState</code>.</p>\n<p><strong>New features</strong></p>\n<p><code>androidx.savedstate</code> is a new set of alpha APIs that allow developers to plugin components to the restore / saveInstanceState process. The main entry point of the API is <code>SavedStateRegistry&lt;T&gt;</code>, which provides a way to retrieve previously savedstate via <code>consumeRestoredStateForKey</code> and register a callback to <code>registerSavedStateProvider</code> to provide a savedstate once system requests it.</p>",
+      "html": "<p>This is the first release of <code>SavedState</code>.</p>\n<p><strong>New features</strong></p>\n<p><code>androidx.savedstate</code> is a new set of alpha APIs that allow developers to plugin components to the restore / saveInstanceState process. The main entry point of the API is <code>SavedStateRegistry&lt;T&gt;</code>, which provides a way to retrieve previously savedstate via <code>consumeRestoredStateForKey</code> and register a callback to <code>registerSavedStateProvider</code> to provide a savedstate once system requests it.</p>\n<div></div>",
       "commits": null
     }
   ]

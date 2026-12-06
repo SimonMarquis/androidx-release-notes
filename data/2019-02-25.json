@@ -2,7 +2,7 @@
   "date": "2019-02-25",
   "id": "tag:google.com,2016:androidx-release-notes#february_25_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#february_25_2019",
-  "updated": "2019-02-25T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.153018970Z",
   "entries": [
     {
       "group": "annotation",
@@ -19,7 +19,7 @@
       "name": "Documentfile",
       "version": "1.0.1",
       "url": "https://developer.android.com/jetpack/androidx/releases/documentfile#1.0.1",
-      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed bug where deep tree URIs were truncated by <code>Document.fromUri</code> (<a href=\"https://issuetracker.google.com/37081745\">b/37081745</a>)</li>\n</ul>",
+      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed bug where deep tree URIs were truncated by <code>Document.fromUri</code> (<a href=\"https://issuetracker.google.com/37081745\">b/37081745</a>)</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {

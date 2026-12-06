@@ -2,7 +2,7 @@
   "date": "2026-05-19",
   "id": "tag:google.com,2016:androidx-release-notes#may_19_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#may_19_2026",
-  "updated": "2026-05-19T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.227821656Z",
   "entries": [
     {
       "group": "car-app",
@@ -271,7 +271,7 @@
       "name": "test ext",
       "version": "1.0.0-alpha03",
       "url": "https://developer.android.com/jetpack/androidx/releases/test-ext#junit-gtest-1.0.0-alpha03",
-      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Deprecate all APIs in junit-gtest. (<a href=\"https://android-review.googlesource.com/#/q/I355dfb907ec590913e843a37bb6077441171e5b0\">I355df</a>, <a href=\"https://issuetracker.google.com/issues/500007449\">b/500007449</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Change <code>minSdkVersion</code> to 21 to allow for NDK upgrade (<a href=\"https://android-review.googlesource.com/#/q/Ic748f8570b1fb31702be340d0403a37c65401cbc\">Ic748f</a>)</li>\n</ul>",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Deprecate all APIs in junit-gtest. (<a href=\"https://android-review.googlesource.com/#/q/I355dfb907ec590913e843a37bb6077441171e5b0\">I355df</a>, <a href=\"https://issuetracker.google.com/issues/500007449\">b/500007449</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Change <code>minSdkVersion</code> to 21 to allow for NDK upgrade (<a href=\"https://android-review.googlesource.com/#/q/Ic748f8570b1fb31702be340d0403a37c65401cbc\">Ic748f</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/01aefa1ec2d8ae54b9a4dd42cedfa13352d71cae..466b8fd7dc877ebc2e961649f1c65a6c3627275f/test/ext/junit-gtest"
     },
     {

@@ -2,7 +2,7 @@
   "date": "2025-08-27",
   "id": "tag:google.com,2016:androidx-release-notes#august_27_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#august_27_2025",
-  "updated": "2025-08-27T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.219663013Z",
   "entries": [
     {
       "group": "activity",
@@ -244,7 +244,7 @@
       "name": "text-vertical",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/text-vertical#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>A new vertical text library to support vertical text layout mainly for Japanese, by leveraging the new <a href=\"https://developer.android.com/reference/android/graphics/Paint#VERTICAL_TEXT_FLAG\">VERTICAL_TEXT_FLAG</a> flag added in Android 16.</li>\n <li>Added <code>VerticalTextLayout</code> that displayed vertical text with proper line breaks, mixed orientation (e.g., horizontal Latin characters within a vertical line), and ruby text. (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/8b3a10cb8bc1ad17da5da6bb1386499453a4899e\">8b3a10</a>)</li>\n <li>Added <code>FontShearSpan</code> for italic-like style in vertical text. (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/1ffd782e24d6143a899c18c1599a95cab0d6cf64\">1ffd78</a>)</li>\n <li>Added <code>EmphasisRun</code> for emphasis marks. (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/fe12d9efff8394cfed4717324fe5dc648dc1e927\">fe12d9</a>)</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>A new vertical text library to support vertical text layout mainly for Japanese, by leveraging the new <a href=\"https://developer.android.com/reference/android/graphics/Paint#VERTICAL_TEXT_FLAG\">VERTICAL_TEXT_FLAG</a> flag added in Android 16.</li>\n <li>Added <code>VerticalTextLayout</code> that displayed vertical text with proper line breaks, mixed orientation (e.g., horizontal Latin characters within a vertical line), and ruby text. (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/8b3a10cb8bc1ad17da5da6bb1386499453a4899e\">8b3a10</a>)</li>\n <li>Added <code>FontShearSpan</code> for italic-like style in vertical text. (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/1ffd782e24d6143a899c18c1599a95cab0d6cf64\">1ffd78</a>)</li>\n <li>Added <code>EmphasisRun</code> for emphasis marks. (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/fe12d9efff8394cfed4717324fe5dc648dc1e927\">fe12d9</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/cd8ce2bdb21194a81a76325a8e65dad5d7e28681/text/text-vertical"
     },
     {

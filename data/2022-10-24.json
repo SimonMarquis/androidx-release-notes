@@ -2,7 +2,7 @@
   "date": "2022-10-24",
   "id": "tag:google.com,2016:androidx-release-notes#october_24_2022",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#october_24_2022",
-  "updated": "2022-10-24T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.187991799Z",
   "entries": [
     {
       "group": "activity",
@@ -190,7 +190,7 @@
       "name": "Graphics-Core",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/graphics#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Initial release of the graphics core AndroidX library. This includes APIs to support low latency use cases such as stylus input. This also introduces some helper APIs for OpenGL usage.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Introduces <code>GLFrontBufferedRenderer</code> to assist in front and multi-buffered rendering to achieve both low latency and high quality rendering output.</li>\n <li>Introduces <code>GLRenderer</code> API to assist in OpenGL rendering for various Surface providers such as <code>SurfaceView</code>, <code>TextureView</code> and others.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Initial release of the graphics core AndroidX library. This includes APIs to support low latency use cases such as stylus input. This also introduces some helper APIs for OpenGL usage.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Introduces <code>GLFrontBufferedRenderer</code> to assist in front and multi-buffered rendering to achieve both low latency and high quality rendering output.</li>\n <li>Introduces <code>GLRenderer</code> API to assist in OpenGL rendering for various Surface providers such as <code>SurfaceView</code>, <code>TextureView</code> and others.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/548c8ac2570ae6cf15798fea1380491f7d93796b/graphics/graphics-core"
     },
     {
@@ -217,7 +217,7 @@
       "name": "Input-Motionprediction",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/input#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Initial release of the input prediction AndroidX library. This includes an API to reduce the perceived latency of input interactions by predicting future motion events.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Introduces <code>MotionEventPredictor</code>, a utility that provides predicted motion events based on the previously received ones.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>Initial release of the input prediction AndroidX library. This includes an API to reduce the perceived latency of input interactions by predicting future motion events.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Introduces <code>MotionEventPredictor</code>, a utility that provides predicted motion events based on the previously received ones.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/548c8ac2570ae6cf15798fea1380491f7d93796b/input/input-motionprediction"
     },
     {

@@ -2,7 +2,7 @@
   "date": "2019-03-21",
   "id": "tag:google.com,2016:androidx-release-notes#march_21_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_21_2019",
-  "updated": "2019-03-21T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.153972554Z",
   "entries": [
     {
       "group": "enterprise",
@@ -10,7 +10,7 @@
       "name": "Enterprise",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/enterprise#1.0.0-alpha01",
-      "html": "<p>This the first release of <code>androidx.enterprise:enterprise-feedback</code>.</p>\n<p><code>androidx.enterprise:enterprise-feedback:1.0.0-alpha01</code> introduces <code>KeyedAppStatesReporter</code> and <code>KeyedAppStatesService</code>, which allow apps to report state changes to EMMs (Enterprise Mobility Management).</p>\n<p>The commits included in this initial release can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/b0b22bbedaad3ad1f808037a7ada92f0335a71d3/enterprise\">here</a>.</p>\n<p><strong>Features</strong></p>\n<ul>\n <li><code>KeyedAppStatesReporter</code> can be used by apps to report state changes.</li>\n <li><code>KeyedAppStatesService</code> can be used by DPCs to receive and handle state changes.</li>\n</ul>",
+      "html": "<p>This the first release of <code>androidx.enterprise:enterprise-feedback</code>.</p>\n<p><code>androidx.enterprise:enterprise-feedback:1.0.0-alpha01</code> introduces <code>KeyedAppStatesReporter</code> and <code>KeyedAppStatesService</code>, which allow apps to report state changes to EMMs (Enterprise Mobility Management).</p>\n<p>The commits included in this initial release can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/b0b22bbedaad3ad1f808037a7ada92f0335a71d3/enterprise\">here</a>.</p>\n<p><strong>Features</strong></p>\n<ul>\n <li><code>KeyedAppStatesReporter</code> can be used by apps to report state changes.</li>\n <li><code>KeyedAppStatesService</code> can be used by DPCs to receive and handle state changes.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/b0b22bbedaad3ad1f808037a7ada92f0335a71d3/enterprise"
     },
     {

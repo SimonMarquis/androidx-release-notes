@@ -2,7 +2,7 @@
   "date": "2022-06-01",
   "id": "tag:google.com,2016:androidx-release-notes#june_1_2022",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#june_1_2022",
-  "updated": "2022-06-01T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.184851905Z",
   "entries": [
     {
       "group": "annotation",
@@ -127,7 +127,7 @@
       "name": "Core Ultra Wideband (UWB)",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/core-uwb#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>The UWB library provides a set of APIs for developers to interact with UWB-enabled devices. The use-case will be limited to partnered devices which already assume the Controller profile of UWB ranging sessions, with the support for Controller profile planned in the near future. Two top level API surfaces are included in this initial release, <code>UwbManager</code> and <code>UwbClientSessionScope</code>.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>The UWB library provides a set of APIs for developers to interact with UWB-enabled devices. The use-case will be limited to partnered devices which already assume the Controller profile of UWB ranging sessions, with the support for Controller profile planned in the near future. Two top level API surfaces are included in this initial release, <code>UwbManager</code> and <code>UwbClientSessionScope</code>.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/ca25209860b49786e2067cb4fd696085171b3d01/core/uwb/uwb"
     },
     {

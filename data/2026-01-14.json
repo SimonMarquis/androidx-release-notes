@@ -2,7 +2,7 @@
   "date": "2026-01-14",
   "id": "tag:google.com,2016:androidx-release-notes#january_14_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#january_14_2026",
-  "updated": "2026-01-14T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.223209272Z",
   "entries": [
     {
       "group": "activity",
@@ -172,7 +172,7 @@
       "name": "Glance Wear",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/glance-wear#1.0.0-alpha01",
-      "html": "<ul>\n <li>Glance Wear is a library for building Widgets for Wear OS using <code>RemoteCompose</code>.</li>\n</ul>",
+      "html": "<ul>\n <li>Glance Wear is a library for building Widgets for Wear OS using <code>RemoteCompose</code>.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/adeb519268e4eeff7d0a5a9d024dbe26d88bb6ad/glance/wear"
     },
     {

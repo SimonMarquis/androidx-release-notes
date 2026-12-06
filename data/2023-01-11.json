@@ -2,7 +2,7 @@
   "date": "2023-01-11",
   "id": "tag:google.com,2016:androidx-release-notes#january_11_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#january_11_2023",
-  "updated": "2023-01-11T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.189741348Z",
   "entries": [
     {
       "group": "activity",
@@ -154,7 +154,7 @@
       "name": "credentials",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/credentials#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>This release contains a new jetpack library which provides a unified access to a user's credentials. This can include passwords, passkeys and federated credentials. This library should be used to provide seamless and secure sign-in experiences.</li>\n <li>`androidx.credentials:credentials-play-services-auth:1.0.0-alpha01 ‘ is an optional library that allows credentials to be stored to, and retrieved from Google Password Manager. This dependency is needed for devices running Android API level &lt;= 33.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>New library with new APIs</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>This release contains a new jetpack library which provides a unified access to a user's credentials. This can include passwords, passkeys and federated credentials. This library should be used to provide seamless and secure sign-in experiences.</li>\n <li>`androidx.credentials:credentials-play-services-auth:1.0.0-alpha01 ‘ is an optional library that allows credentials to be stored to, and retrieved from Google Password Manager. This dependency is needed for devices running Android API level &lt;= 33.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>New library with new APIs</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/adf1c279a86ab3886e1666c08e2c3efba783367b/credentials"
     },
     {
@@ -226,7 +226,7 @@
       "name": "privacysandbox ads",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/privacysandbox-ads#1.0.0-alpha01",
-      "html": "<ul>\n <li>This is a new Jetpack library that enables integration with Privacy Sandbox’s Privacy Preserving APIs (<a href=\"https://developer.android.com/design-for-safety/privacy-sandbox/guides/topics\">Topics</a>, <a href=\"https://developer.android.com/design-for-safety/privacy-sandbox/guides/fledge\">FLEDGE</a> and <a href=\"https://developer.android.com/design-for-safety/privacy-sandbox/guides/attribution\">Attribution Reporting</a>).</li>\n <li>The Jetpack Privacy Sandbox APIs can be used as a drop-in replacement for the Privacy Sandbox APIs provided in the <a href=\"https://developer.android.com/guide/sdk-extensions\">Extension SDK 4</a>.</li>\n</ul>",
+      "html": "<ul>\n <li>This is a new Jetpack library that enables integration with Privacy Sandbox’s Privacy Preserving APIs (<a href=\"https://developer.android.com/design-for-safety/privacy-sandbox/guides/topics\">Topics</a>, <a href=\"https://developer.android.com/design-for-safety/privacy-sandbox/guides/fledge\">FLEDGE</a> and <a href=\"https://developer.android.com/design-for-safety/privacy-sandbox/guides/attribution\">Attribution Reporting</a>).</li>\n <li>The Jetpack Privacy Sandbox APIs can be used as a drop-in replacement for the Privacy Sandbox APIs provided in the <a href=\"https://developer.android.com/guide/sdk-extensions\">Extension SDK 4</a>.</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -235,7 +235,7 @@
       "name": "privacysandbox sdkruntime",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/privacysandbox-sdkruntime#1.0.0-alpha01",
-      "html": "<p><code>androidx.privacysandbox.sdkruntime:sdkruntime-*:1.0.0-alpha01</code>is released.</p>\n<ul>\n <li>This is a new Jetpack library that contains components for building and loading Runtime enabled SDKs (Privacy Sandbox) on old versions of Android Platform.</li>\n</ul>",
+      "html": "<p><code>androidx.privacysandbox.sdkruntime:sdkruntime-*:1.0.0-alpha01</code>is released.</p>\n<ul>\n <li>This is a new Jetpack library that contains components for building and loading Runtime enabled SDKs (Privacy Sandbox) on old versions of Android Platform.</li>\n</ul>\n<div></div>",
       "commits": null
     },
     {
@@ -316,7 +316,7 @@
       "name": "wear protolayout",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-protolayout#1.0.0-alpha01",
-      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>This release introduces a new library \"ProtoLayout Expression\" for creating expressions from dynamic variables.</li>\n</ul>",
+      "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>This release introduces a new library \"ProtoLayout Expression\" for creating expressions from dynamic variables.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/adf1c279a86ab3886e1666c08e2c3efba783367b/wear/protolayout"
     },
     {

@@ -2,7 +2,7 @@
   "date": "2026-11-04",
   "id": "tag:google.com,2016:androidx-release-notes#november_04_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#november_04_2026",
-  "updated": "2026-11-04T18:00:00Z",
+  "updated": "2026-12-06T19:45:14.232849599Z",
   "rssUpdated": "2026-11-04T18:00:00Z",
   "entries": [
     {
@@ -290,7 +290,7 @@
       "name": "Web",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/web#web-1.0.0-alpha01",
-      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li><code>WebContent</code>: Introducing a new API to hold a persistent web engine session state that can safely outlive individual UI views or Activities. (<a href=\"https://android-review.googlesource.com/#/q/I413973fcf8af9c93f650bf35c7c3c66bd6cf1a87\">I41397</a>)</li>\n <li><code>WebContentView</code>: Introducing a new specialized <code>WebView</code> designed to integrate with <code>WebContent</code>. (<a href=\"https://android-review.googlesource.com/#/q/I413973fcf8af9c93f650bf35c7c3c66bd6cf1a87\">I41397</a>)</li>\n <li><code>DetachedWebContentView</code>: A specialized <code>WebContentView</code> that <code>WebContent</code> attaches to when not attached to an Activity. (<a href=\"https://android-review.googlesource.com/#/q/I413973fcf8af9c93f650bf35c7c3c66bd6cf1a87\">I41397</a>)</li>\n</ul>",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li><code>WebContent</code>: Introducing a new API to hold a persistent web engine session state that can safely outlive individual UI views or Activities. (<a href=\"https://android-review.googlesource.com/#/q/I413973fcf8af9c93f650bf35c7c3c66bd6cf1a87\">I41397</a>)</li>\n <li><code>WebContentView</code>: Introducing a new specialized <code>WebView</code> designed to integrate with <code>WebContent</code>. (<a href=\"https://android-review.googlesource.com/#/q/I413973fcf8af9c93f650bf35c7c3c66bd6cf1a87\">I41397</a>)</li>\n <li><code>DetachedWebContentView</code>: A specialized <code>WebContentView</code> that <code>WebContent</code> attaches to when not attached to an Activity. (<a href=\"https://android-review.googlesource.com/#/q/I413973fcf8af9c93f650bf35c7c3c66bd6cf1a87\">I41397</a>)</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/b4510a0ac49baf283afedaa15ee936afa8a25ff4/web/web"
     },
     {

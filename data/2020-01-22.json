@@ -2,7 +2,7 @@
   "date": "2020-01-22",
   "id": "tag:google.com,2016:androidx-release-notes#january_22_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#january_22_2020",
-  "updated": "2020-01-22T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.160818609Z",
   "entries": [
     {
       "group": "activity",
@@ -82,7 +82,7 @@
       "name": "Heifwriter",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/heifwriter#1.1.0-alpha01",
-      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fined tune logic to pick HEVC/HEIC encoder</li>\n <li>Improved the exception handling during the shutdown sequence</li>\n <li>Bug fixes for quality control mode</li>\n</ul>",
+      "html": "<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fined tune logic to pick HEVC/HEIC encoder</li>\n <li>Improved the exception handling during the shutdown sequence</li>\n <li>Bug fixes for quality control mode</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/50a39caa72955aae0c75225fd9805ab537cbf049..0a3d894e8fe0217f1312fb163a89ad51bf15794e/heifwriter"
     },
     {

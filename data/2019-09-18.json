@@ -2,7 +2,7 @@
   "date": "2019-09-18",
   "id": "tag:google.com,2016:androidx-release-notes#september_18_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#september_18_2019",
-  "updated": "2019-09-18T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.158722646Z",
   "entries": [
     {
       "group": "ads",
@@ -19,7 +19,7 @@
       "name": "Annotation-Experimental",
       "version": "1.0.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/annotation#experimental-1.0.0-alpha01",
-      "html": "<strong>Note:</strong><span> This version is dependent on the Java 8 programming language. Please read <a href=\"https://developer.android.com/studio/write/java8-support\">Use Java 8 language features</a> to learn how to use it in your project.</span> \n<p><strong>New features</strong></p>\n<ul>\n <li>\n  <p>The Jetpack Experimental annotation library provides a Java-compatible implementation of Kotlin’s <a href=\"https://kotlinlang.org/docs/reference/experimental.html\">experimental API markers</a>. The <code>-lint</code> artifact provides a Lint-based implementation of experimental usage restrictions and enforces restrictions on Java usages of Kotlin’s native experimental API markers.</p>\n </li>\n <li>\n  <p>When using the <code>annotation-experimental</code> artifact as a dependency, the Lint rules provided by the <code>annotation-experimental-lint</code> artifact will be enforced automatically.</p>\n </li>\n</ul>",
+      "html": "<strong>Note:</strong><span> This version is dependent on the Java 8 programming language. Please read <a href=\"https://developer.android.com/studio/write/java8-support\">Use Java 8 language features</a> to learn how to use it in your project.</span> \n<p><strong>New features</strong></p>\n<ul>\n <li>\n  <p>The Jetpack Experimental annotation library provides a Java-compatible implementation of Kotlin’s <a href=\"https://kotlinlang.org/docs/reference/experimental.html\">experimental API markers</a>. The <code>-lint</code> artifact provides a Lint-based implementation of experimental usage restrictions and enforces restrictions on Java usages of Kotlin’s native experimental API markers.</p>\n </li>\n <li>\n  <p>When using the <code>annotation-experimental</code> artifact as a dependency, the Lint rules provided by the <code>annotation-experimental-lint</code> artifact will be enforced automatically.</p>\n </li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/571d7a890c8b1e90e9f4db8f783380a928da3624..cd1aae0250ae03f6383bf4fd28a60036778bb509/annotation/annotation-experimental"
     },
     {

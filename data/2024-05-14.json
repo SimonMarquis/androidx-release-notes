@@ -2,7 +2,7 @@
   "date": "2024-05-14",
   "id": "tag:google.com,2016:androidx-release-notes#may_14_2024",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#may_14_2024",
-  "updated": "2024-05-14T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.205304272Z",
   "entries": [
     {
       "group": "annotation",
@@ -273,6 +273,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.4.0-beta01",
       "html": "<p>The 1.4-beta01 release of Compose for Wear OS indicates that this release of the library is feature complete and the API is locked (except where marked as experimental). Wear Compose 1.4 includes the following new functionality:</p>\n<ul>\n <li>We have added <code>Modifier.rotaryScrollable</code>, a new modifier that connects rotary events with scrollable containers, allowing users to scroll via a crown or a rotating bezel on their Wear OS device. In addition, <code>ScalingLazyColumn</code> and <code>Picker</code> now support rotary input by default. Use the <code>rotaryScrollableBehavior</code> parameter to configure either scroll or snap behavior. For snap behavior, it is recommended to provide snap via the <code>flingBehavior</code> parameter as well for touch scrolling.</li>\n <li><code>SwipeDismissableNavHost</code> now provides an entry animation for in-app transitions.</li>\n <li><code>PositionIndicator</code> is now shown by default when a screen is first displayed.</li>\n <li><code>SelectableChip</code> and <code>SplitSelectableChip</code> have been added as a variation on <code>ToggleChip</code> - use this with <code>RadioButton</code> in order to provide selectable semantics instead of toggleable semantics for accessibility</li>\n <li><code>ListHeader</code> now supports height adjustments when contents need extra height to accommodate large font sizes.</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have fixed a bug where selectable chips announced double tap to toggle when already selected. (<a href=\"https://android-review.googlesource.com/#/q/I7ed88da3c5f36e6c7484e43d1b245fa5273620ca\">I7ed88</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/fbd1ac175922f44c69a13545d194066ee428b342..6a69101fd0edc8d02aa316df1f43e0552fd2d7c4/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha23",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha23",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have updated <code>ToggleButton</code> and <code>RadioButton</code> APIs such that disabled colors can be configured. (<a href=\"https://android-review.googlesource.com/#/q/If13a7869e543030d12c2abf38ceee2a23e7fe4bf\">If13a7</a>)</li>\n <li>We have added a new <code>CircularProgressIndicator</code> for Material3. (<a href=\"https://android-review.googlesource.com/#/q/Ib3bd7e32752ec8fceaa6bb1d5e52fdc7027a9528\">Ib3bd7</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have fixed a bug where selectable buttons announced double tap to toggle when already selected. (<a href=\"https://android-review.googlesource.com/#/q/I7ed88da3c5f36e6c7484e43d1b245fa5273620ca\">I7ed88</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/fbd1ac175922f44c69a13545d194066ee428b342..6a69101fd0edc8d02aa316df1f43e0552fd2d7c4/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

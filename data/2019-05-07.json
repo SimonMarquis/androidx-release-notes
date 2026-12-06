@@ -2,7 +2,7 @@
   "date": "2019-05-07",
   "id": "tag:google.com,2016:androidx-release-notes#may_7_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#may_7_2019",
-  "updated": "2019-05-07T00:00:00Z",
+  "updated": "2026-12-06T19:45:14.155571575Z",
   "entries": [
     {
       "group": "activity",
@@ -244,7 +244,7 @@
       "name": "Slice",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/slice#1.1.0-alpha01",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li><code>onCreatePermissionRequest</code> can be overridden in <code>SliceProvider</code> to customize the permission grant behavior</li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed OnSliceActionListener was not getting called when a row item with only one action was clicked</li>\n <li>Fixed SliceView has not respecting MeasureSpec.EXACTLY layout params</li>\n <li>Fixed duplicate onClick during onLongClick on SliceView</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li><code>onCreatePermissionRequest</code> can be overridden in <code>SliceProvider</code> to customize the permission grant behavior</li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed OnSliceActionListener was not getting called when a row item with only one action was clicked</li>\n <li>Fixed SliceView has not respecting MeasureSpec.EXACTLY layout params</li>\n <li>Fixed duplicate onClick during onLongClick on SliceView</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/50a39caa72955aae0c75225fd9805ab537cbf049..557d5e4baea877324ddd0d6b9f2b969f080a8b7b/slices"
     },
     {
@@ -298,7 +298,7 @@
       "name": "Webkit",
       "version": "1.1.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/webkit#1.1.0-alpha01",
-      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Getter APIs to complement <code>setWebViewClient()</code> and <code>setWebChromeClient()</code></li>\n <li>ProxyController API to set a network request proxy for an app's WebViews.</li>\n <li>AssetLoader API to simplify loading APK assets and resources via request interception, allowing access to web resources without disabling CORS.</li>\n <li>TracingController API to collect WebView tracing information for debugging purposes.</li>\n <li>RenderProcess APIs to manage WebView renderer services, and to detect when poorly behaved content causes WebView renderers to become unresponsive.</li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Minor fixes to documentation formatting for existing APIs.</li>\n</ul>",
+      "html": "<p><strong>New features</strong></p>\n<ul>\n <li>Getter APIs to complement <code>setWebViewClient()</code> and <code>setWebChromeClient()</code></li>\n <li>ProxyController API to set a network request proxy for an app's WebViews.</li>\n <li>AssetLoader API to simplify loading APK assets and resources via request interception, allowing access to web resources without disabling CORS.</li>\n <li>TracingController API to collect WebView tracing information for debugging purposes.</li>\n <li>RenderProcess APIs to manage WebView renderer services, and to detect when poorly behaved content causes WebView renderers to become unresponsive.</li>\n</ul>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Minor fixes to documentation formatting for existing APIs.</li>\n</ul>\n<div></div>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/50a39caa72955aae0c75225fd9805ab537cbf049..a0c2e45e3baa2b73dcdbbd7122900f1a324738c3/webkit"
     }
   ]
