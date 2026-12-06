@@ -241,8 +241,8 @@
     },
     {
       "group": "mediarouter",
-      "id": "add-mediarouterparams-support-for-enabling-the-media-transfer-feature-without-the-need-for-a-manifest-tag-iec56b",
-      "name": "- Add MediaRouterParams support for enabling the media transfer feature without the need for a manifest tag. (Iec56b)",
+      "id": "mediarouter",
+      "name": "Mediarouter",
       "version": "1.9.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/mediarouter#1.9.0-alpha01",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Add <code>MediaRouter</code> APIs to support device suggestions (<a href=\"https://android-review.googlesource.com/#/q/I34cf120ff37d5772267637ff79ee5079cb50c948\">I34cf1</a>, <a href=\"https://issuetracker.google.com/issues/438200509\">b/438200509</a>)</li>\n <li>Add methods for permission-based route visibility (<a href=\"https://android-review.googlesource.com/#/q/I8f8144fc4e6c1e3c942dab1040c1aab1074ce77c\">I8f814</a>, <a href=\"https://issuetracker.google.com/issues/395174487\">b/395174487</a>)</li>\n <li>Added a new constructor for <code>MediaRouteDiscoveryRequest</code> which accepts a new parameter along with the existing params to indicate whether the scanning should happen even with screen off. (<a href=\"https://android-review.googlesource.com/#/q/I987c8b11a291477924f728ae693d80b2d0538670\">I987c8</a>, <a href=\"https://issuetracker.google.com/issues/451842800\">b/451842800</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Change the default <code>minSdk</code> from API 21 to API 23. (<a href=\"https://android-review.googlesource.com/#/q/Ibdfca5942dbb414ca07594ba240093db14aad4df\">Ibdfca</a>, <a href=\"https://issuetracker.google.com/issues/380448311\">b/380448311</a>, <a href=\"https://issuetracker.google.com/issues/435705964\">b/435705964</a>, <a href=\"https://issuetracker.google.com/issues/435705223\">b/435705223</a>)</li>\n</ul>\n<p><strong>External Contribution</strong></p>\n<ul>\n <li>Replace most PNG assets with vector drawables.</li>\n</ul>",
