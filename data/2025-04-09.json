@@ -2,7 +2,7 @@
   "date": "2025-04-09",
   "id": "tag:google.com,2016:androidx-release-notes#april_9_2025",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#april_9_2025",
-  "updated": "2025-04-09T00:00:00Z",
+  "updated": "2026-12-06T23:44:14.572284073Z",
   "entries": [
     {
       "group": "activity",
@@ -354,6 +354,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.5.0-alpha13",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Projects released with Kotlin 2.0 require KGP 2.0.0 or newer to be consumed (<a href=\"https://android-review.googlesource.com/#/q/Idb6b5d6ae1625ab870ffe74f9790ffabc82a63b4\">Idb6b5</a>)</li>\n <li>Added <code>targetPage</code> property to <code>PagerState</code> (<a href=\"https://android-review.googlesource.com/#/q/I4de8bd987798efc1150fdfcaad8a19e2f92db9c5\">I4de8b</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Prevent unnecessary recomposition during predictive back. (<a href=\"https://android-review.googlesource.com/#/q/Iecd6d67e18f316cb6cadd0783052fe9609af48ce\">Iecd6d</a>)</li>\n <li>Fixed <code>ScrollInfoProvider</code>’s <code>isScrollable</code> property to return the current value. (<a href=\"https://android-review.googlesource.com/#/q/Icbfb8d0ca90620e7d7693cac28717c6e73aa007d\">Icbfb8</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/78132378b67c86698d1ade3dc368c9f15d738a71..4c37298a97c16270c139eb812ddadaba03e23a52/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha36",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha36",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Replaced <code>ButtonDefaults.imageBackgroundButtonColors</code> with <code>ImageButton</code>, <code>ButtonDefaults.imageButtonColors</code>, <code>ButtonDefaults.containerPainter</code> and <code>ButtonDefaults.disabledContainerPainter</code>. And similar changes for Card. The painters are removed from <code>ButtonColors</code> and <code>CardColors</code>. (<a href=\"https://android-review.googlesource.com/#/q/I8c6a141bdaa046953bf5c354808905f019f04a9f\">I8c6a1</a>)</li>\n <li>Updated placeholders to simplify the API. We now provide two Modifiers, <code>Modifier.placeholderShimmer</code> to apply a shimmer effect at the component level, and <code>Modifier.placeholder</code> to apply a mask on top of unloaded content (<a href=\"https://android-review.googlesource.com/#/q/Iaee7a9eabf64ed21d6b61aa92c8f03e4839c3ea2\">Iaee7a</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Integrated overscroll into the <code>ScrollIndicator</code>. (<a href=\"https://android-review.googlesource.com/#/q/Icfb7f4d02ccbf592b21c02d956b4ce09b39d4023\">Icfb7f</a>)</li>\n <li>Address blank backgrounds and missing dialogs when launching material3 dialogs. (<a href=\"https://android-review.googlesource.com/#/q/Ice59724a2d7f43d84bbfa0abbfd70588629cfb8b\">Ice597</a>)</li>\n <li>Fixed issues in <code>FadingExpandingLabel</code> when text spans multiple lines. (<a href=\"https://android-review.googlesource.com/#/q/I04eb73accbba82348bce40827edd882d6e8861fd\">I04eb7</a>)</li>\n <li>Updated padding between primary and secondary labels on buttons. (<a href=\"https://android-review.googlesource.com/#/q/I99b7babb8e35d15a9fef843a38f8f1cc07575989\">I99b7b</a>)</li>\n <li><code>ArcLarge</code> has been reduced from <code>20sp</code> to <code>18sp</code>, and letter spacings on <code>ArcLarge</code> and <code>ArcSmall</code> have been updated. <code>ConfirmationDialog</code>/<code>OpenOnPhoneDialog</code> now use the default <code>ArcLarge</code> instead of overriding it to <code>18sp</code>. (<a href=\"https://android-review.googlesource.com/#/q/Id39a8d0270ce2e81c7fa8b4465e8182dbfd25994\">Id39a8</a>)</li>\n</ul>\n<p><strong>Dependency Updates</strong></p>\n<ul>\n <li>This library now targets Kotlin 2.0 language level and requires KGP 2.0.0 or newer. (<a href=\"https://android-review.googlesource.com/#/q/Idb6b5d6ae1625ab870ffe74f9790ffabc82a63b4\">Idb6b5</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/78132378b67c86698d1ade3dc368c9f15d738a71..4c37298a97c16270c139eb812ddadaba03e23a52/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

@@ -2,7 +2,7 @@
   "date": "2021-03-10",
   "id": "tag:google.com,2016:androidx-release-notes#march_10_2021",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_10_2021",
-  "updated": "2021-03-10T00:00:00Z",
+  "updated": "2026-12-06T23:44:14.527306520Z",
   "entries": [
     {
       "group": "activity",
@@ -235,7 +235,7 @@
       "name": "WorkManager",
       "version": "2.7.0-alpha02",
       "url": "https://developer.android.com/jetpack/androidx/releases/work#2.7.0-alpha02",
-      "html": "<strong>Note:</strong><span> WorkManager Version 2.7.0-alpha02 is <strong>only compatible</strong> with the Android 12 Developer Preview 1 SDK.</span> \n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Make <code>PendingIntent</code> mutability explicit, to fix a crash when targeting Android 12. (<a href=\"https://issuetracker.google.com/issues/180884673\">b/180884673</a>)</li>\n</ul>",
+      "html": "<strong>Note:</strong><span> WorkManager Version 2.7.0-alpha02 is <strong>only compatible</strong> with the Android 12 Developer Preview 1 SDK.</span>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Make <code>PendingIntent</code> mutability explicit, to fix a crash when targeting Android 12. (<a href=\"https://issuetracker.google.com/issues/180884673\">b/180884673</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/51b9293137916801ce8564a523a6ae77398694c1..23e58206a34ee2ac5a0e6ac8bf8d6e4f1e070efb/work"
     }
   ]

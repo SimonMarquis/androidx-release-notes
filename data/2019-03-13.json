@@ -2,7 +2,7 @@
   "date": "2019-03-13",
   "id": "tag:google.com,2016:androidx-release-notes#march_13_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#march_13_2019",
-  "updated": "2019-03-13T00:00:00Z",
+  "updated": "2026-12-06T23:44:14.510045796Z",
   "entries": [
     {
       "group": "activity",
@@ -109,7 +109,7 @@
       "name": "Media",
       "version": "1.1.0-alpha02",
       "url": "https://developer.android.com/jetpack/androidx/releases/media#1.1.0-alpha02",
-      "html": "<strong>Note:</strong><span> Please upgrade to version <a href=\"https://developer.android.com/jetpack/androidx/releases/media#1.1.0-alpha03\">1.1.0-alpha03</a> if you'd like to use these new features. Version <a href=\"https://developer.android.com/jetpack/androidx/releases/media#1.1.0-alpha03\">1.1.0-alpha03</a> contains a critical bugfix to <code>MedaBrowserServiceCompat</code>; <a href=\"https://android-review.googlesource.com/930246\">aosp/930246</a>.</span> \n<p><code>androidx.media:media:1.1.0-alpha02</code> is released. The full list of commits included in this version can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/b9925c3695ce7da0625a2fd3ded0149b7153826c..e5cd630912f6f9165114ab5ae9b2aead36cfc713/media\">here</a>.</p>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed crash of <code>MediaBrowserCompat</code> while connecting</li>\n <li>Fixed <code>IllegalStateException</code> happened in <code>getCurrentBrowserInfo()</code>/<code>getBrowserRootHints()</code></li>\n <li>Make <code>MediaBrowserServiceCompat.getCurrentBrowserInfo()</code> return the same <code>RemoteUserInfo</code> instance for the same <code>MediaBrowserCompat</code> in <code>onGetRoot()</code></li>\n</ul>",
+      "html": "<strong>Note:</strong><span> Please upgrade to version <a href=\"https://developer.android.com/jetpack/androidx/releases/media#1.1.0-alpha03\">1.1.0-alpha03</a> if you'd like to use these new features. Version <a href=\"https://developer.android.com/jetpack/androidx/releases/media#1.1.0-alpha03\">1.1.0-alpha03</a> contains a critical bugfix to <code>MedaBrowserServiceCompat</code>; <a href=\"https://android-review.googlesource.com/930246\">aosp/930246</a>.</span>\n<p><code>androidx.media:media:1.1.0-alpha02</code> is released. The full list of commits included in this version can be found <a href=\"https://android.googlesource.com/platform/frameworks/support/+log/b9925c3695ce7da0625a2fd3ded0149b7153826c..e5cd630912f6f9165114ab5ae9b2aead36cfc713/media\">here</a>.</p>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed crash of <code>MediaBrowserCompat</code> while connecting</li>\n <li>Fixed <code>IllegalStateException</code> happened in <code>getCurrentBrowserInfo()</code>/<code>getBrowserRootHints()</code></li>\n <li>Make <code>MediaBrowserServiceCompat.getCurrentBrowserInfo()</code> return the same <code>RemoteUserInfo</code> instance for the same <code>MediaBrowserCompat</code> in <code>onGetRoot()</code></li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/b9925c3695ce7da0625a2fd3ded0149b7153826c..e5cd630912f6f9165114ab5ae9b2aead36cfc713/media"
     },
     {

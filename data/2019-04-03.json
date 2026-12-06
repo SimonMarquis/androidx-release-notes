@@ -2,7 +2,7 @@
   "date": "2019-04-03",
   "id": "tag:google.com,2016:androidx-release-notes#april_3_2019",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#april_3_2019",
-  "updated": "2019-04-03T00:00:00Z",
+  "updated": "2026-12-06T23:44:14.510794396Z",
   "entries": [
     {
       "group": "activity",
@@ -19,7 +19,7 @@
       "name": "Annotation",
       "version": "1.1.0-beta01",
       "url": "https://developer.android.com/jetpack/androidx/releases/annotation#1.1.0-beta01",
-      "html": "<strong>Note:</strong><span> this version of Annotation is incompatible with Activity 1.0.0-alpha04 and 1.0.0-alpha05 as well as Fragment 1.1.0-alpha04 and 1.1.0-alpha05. Please upgrade to Activity 1.0.0-alpha06 and Fragment 1.1.0-alpha06, respectively.</span> \n<p><strong>New features</strong></p>\n<ul>\n <li>New <code>@InspectableProperty</code>annotation to support the new view inspection APIs added in Android 10. This annotation can be applied to getters on views or other UI elements. Code generation tools may use it to create companion objects that map property names and attribute IDs to property values without the overhead of reflection.</li>\n</ul>\n<p><strong>API changes</strong></p>\n<ul>\n <li>Breaking change: <code>@ContentView</code> has been changed to a constructor annotation and the <code>@LayoutRes</code> value has been removed. Classes wishing to support <code>@ContentView</code> annotations should add this annotation to a constructor that takes a <code>@LayoutRes int</code> parameter. This fixes an issue when using this annotation in library modules. (<a href=\"https://issuetracker.google.com/issues/128352521\">b/128352521</a>)</li>\n</ul>",
+      "html": "<strong>Note:</strong><span> this version of Annotation is incompatible with Activity 1.0.0-alpha04 and 1.0.0-alpha05 as well as Fragment 1.1.0-alpha04 and 1.1.0-alpha05. Please upgrade to Activity 1.0.0-alpha06 and Fragment 1.1.0-alpha06, respectively.</span>\n<p><strong>New features</strong></p>\n<ul>\n <li>New <code>@InspectableProperty</code>annotation to support the new view inspection APIs added in Android 10. This annotation can be applied to getters on views or other UI elements. Code generation tools may use it to create companion objects that map property names and attribute IDs to property values without the overhead of reflection.</li>\n</ul>\n<p><strong>API changes</strong></p>\n<ul>\n <li>Breaking change: <code>@ContentView</code> has been changed to a constructor annotation and the <code>@LayoutRes</code> value has been removed. Classes wishing to support <code>@ContentView</code> annotations should add this annotation to a constructor that takes a <code>@LayoutRes int</code> parameter. This fixes an issue when using this annotation in library modules. (<a href=\"https://issuetracker.google.com/issues/128352521\">b/128352521</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/091eca9ac5e20c1346e4c1fdace7b63721f9ce43..2f634eec2143acd6a4ea19a375a6e3877cdcc2ed/annotations"
     },
     {
@@ -100,7 +100,7 @@
       "name": "Lifecycle",
       "version": "2.1.0-alpha04",
       "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle#2.1.0-alpha04",
-      "html": "<strong>Note:</strong><span> lifecycle-viewmodel-ktx is incompatible with Activity 1.0.0-alpha01 through 1.0.0-alpha05 and Fragment 1.1.0-alpha01 through 1.1.0-alpha05. Please upgrade to Activity 1.0.0-alpha06 and Fragment 1.1.0-alpha06, respectively.</span> \n<p><strong>API changes</strong></p>\n<ul>\n <li>Breaking change: the underlying API behind <code>by viewModels()</code> and <code>by activityViewModels()</code> has been changed to support a <code>ViewModelStore</code> directly, rather than only a <code>ViewModelStoreOwner</code>. (<a href=\"https://android-review.googlesource.com/932932/\">aosp/932932</a>)</li>\n</ul>",
+      "html": "<strong>Note:</strong><span> lifecycle-viewmodel-ktx is incompatible with Activity 1.0.0-alpha01 through 1.0.0-alpha05 and Fragment 1.1.0-alpha01 through 1.1.0-alpha05. Please upgrade to Activity 1.0.0-alpha06 and Fragment 1.1.0-alpha06, respectively.</span>\n<p><strong>API changes</strong></p>\n<ul>\n <li>Breaking change: the underlying API behind <code>by viewModels()</code> and <code>by activityViewModels()</code> has been changed to support a <code>ViewModelStore</code> directly, rather than only a <code>ViewModelStoreOwner</code>. (<a href=\"https://android-review.googlesource.com/932932/\">aosp/932932</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/69fcbbce9f910d6cb9b2693dacd7c40040ffa495..7e9a5afb451c3bff1c20e2ce0121c3677810cd5b/lifecycle"
     },
     {

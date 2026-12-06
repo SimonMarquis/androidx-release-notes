@@ -2,7 +2,7 @@
   "date": "2023-04-19",
   "id": "tag:google.com,2016:androidx-release-notes#april_19_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#april_19_2023",
-  "updated": "2023-04-19T00:00:00Z",
+  "updated": "2026-12-06T23:44:14.549930991Z",
   "entries": [
     {
       "group": "activity",
@@ -291,6 +291,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.2.0-alpha09",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Add <code>angularSizeDp</code> to the <code>CurvedModifier</code> api for setting angular width in DP (<a href=\"https://android-review.googlesource.com/#/q/I89a52b7f6ea258dbdbe96ba926e7a51ee20a4e31\">I89a52</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have fixed accessibility issues in our time picker demos(<a href=\"https://android-review.googlesource.com/#/q/Id0eb7539e87b24210d71be4f2fa291619515e7d2\">Id0eb7</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/a200cb82769634cecdb118ec4f0bfdf0b086e597..01bd392d5702480f8bfe61a8f8bbbea64cf362a0/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha03",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha03",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have added the Material 3 Button component - this is our stadium-shaped button and was formerly named Chip in the Wear Compose Material library (it has been renamed to Button for consistency with the Compose Material 3 library). The default Button has a filled background and there are button variations for <code>FilledTonal</code> (muted background), Outlined (transparent with a thin border) and Child (transparent background and no border, used for supplementary actions with the lowest amount of prominence). Round buttons for simple icon and text content will follow in a future release.(<a href=\"https://android-review.googlesource.com/#/q/Ia69423e823d0b307a1b0a4782dcdd58659731c77\">Ia6942</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/a200cb82769634cecdb118ec4f0bfdf0b086e597..01bd392d5702480f8bfe61a8f8bbbea64cf362a0/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",
