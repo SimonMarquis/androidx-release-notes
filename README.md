@@ -41,7 +41,6 @@ The site (built in [`site/`](site), with the hand-written files of [`static`](st
 | **artifact** | A section of a group page, releasing one or more Maven artifacts together; the group itself when the page has no sections. | [`core-performance`](https://developer.android.com/jetpack/androidx/releases/core#core-performance_2) |
 | **version** | A dated version section of an artifact. | [`1.0.0-rc01`](https://developer.android.com/jetpack/androidx/releases/core#1.0.0-rc01) |
 | **release** | All versions released on a date: one `data/YYYY-MM-DD.json`. | [`2026-11-11`](data/2026-11-11.json) |
-| **entry** | One artifact version of a release. | |
 
 ### Sources
 
