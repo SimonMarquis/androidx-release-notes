@@ -43,6 +43,7 @@ import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
 import org.jsoup.parser.Parser
+import org.jsoup.safety.Cleaner
 import org.jsoup.safety.Safelist
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -461,6 +462,7 @@ fun List<ListedRelease>.sameDaysMerged(): List<ListedRelease> = groupBy(ListedRe
 class GroupPageParser {
     private val versionHeading = Regex("(?:^|\\s)v?(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z][0-9A-Za-z.-]*)?)$")
     private val notesHeading = Regex("(?i)\\bsince\\b")
+    private val changelogBullet = Regex("^[-*•]\\s")
     private val versionSuffix = Regex("[\\s,]*(?:\\bVersion\\s+)?v?\\d+(?:\\.\\d+)+(?:-[0-9A-Za-z.-]+)?\\.?$", RegexOption.IGNORE_CASE)
     private val notesSafelist = Safelist.relaxed()
         .addTags("details", "summary", "kbd", "samp", "var", "dl", "dt", "dd", "figure", "figcaption")
@@ -476,7 +478,7 @@ class GroupPageParser {
         val url = document.location().pageUrl
         val id = url.substringAfter(RELEASES_URL, "").ifEmpty { return null }
         fun fail(message: String): Nothing = error("$url: $message")
-        val body = document.selectFirst(".devsite-article-body") ?: fail("no article body")
+        val body = document.selectFirst(".devsite-article-body")?.heal() ?: fail("no article body")
         val name = document.selectFirst("h1.devsite-page-title")?.text()?.ifBlank { null } ?: fail("no page title")
         val group = Group(id, name, url)
         val page = Page(group, body)
@@ -505,6 +507,21 @@ class GroupPageParser {
             }
         }
         return GroupPage(group, sections.deduplicated(group)).also { it.log() }
+    }
+
+    /** Repairs structural defects in the upstream HTML that would otherwise mis-parse. */
+    private fun Element.heal() = apply {
+        healChangelogBulletHeadings()
+    }
+
+    // Google's generator sometimes promotes a changelog bullet to a heading, e.g. mediarouter 1.9.0-alpha02:
+    // https://developer.android.com/jetpack/androidx/releases/mediarouter#-_add_mediarouterparams_support_for_enabling_the_media_transfer_feature_without_the_need_for_a_manifest_tag_iec56b_2
+    // As a heading it names the next version section and cuts off the previous one's notes, so demote it to a paragraph.
+    private fun Element.healChangelogBulletHeadings() {
+        select(HEADINGS).filter { changelogBullet.containsMatchIn(it.text()) }.forEach { stray ->
+            Log.issue(Issue.Stray, "${stray.baseUri()}: '${stray.text()}' is a changelog bullet, demoted to a paragraph")
+            stray.tagName("p")
+        }
     }
 
     /** A heading, with its text, version, and release date read once. */
@@ -545,8 +562,14 @@ class GroupPageParser {
             val commits = section.commitLogUrl()
             section.body().stripLeadingReleaseMetadata()
             // Cleaning also resolves relative links against the page URL.
-            val html = Jsoup.clean(section.body().html(), group.url, notesSafelist).takeIf { it.hasVisibleDetails() }.orEmpty()
+            val cleaned = Cleaner(notesSafelist).clean(section).body().stripEmptyDivs()
+            val html = cleaned.takeIf { it.hasVisibleDetails() }?.html().orEmpty()
             return html to commits
+        }
+
+        // The safelist strips devsite chrome (e.g. hats-survey) but keeps its <div> wrapper, leaving an empty one behind.
+        private fun Element.stripEmptyDivs(): Element = apply {
+            select("div").filter { it.children().isEmpty() && it.text().isBlank() }.forEach { it.remove() }
         }
     }
 
@@ -648,15 +671,14 @@ private val sectionTitle = Regex(
         "Important changes since .+|Known Issues|Other Changes|Documentation Changes):?$",
 )
 
-/** Whether this HTML shows more than section titles. */
-fun String.hasVisibleDetails(): Boolean {
-    val body = Jsoup.parseBodyFragment(this).body()
-    if (body.text().isBlank()) return false
+/** Whether this element shows more than section titles. */
+fun Element.hasVisibleDetails(): Boolean {
+    if (text().isBlank()) return false
     fun Element.isSectionTitle(): Boolean {
         val isTitle = headingLevel != null || normalName() == "p" && children().size == 1 && child(0).normalName() == "strong"
         return isTitle && sectionTitle.matches(text())
     }
-    return body.children().let { children -> children.isEmpty() || children.any { !it.isSectionTitle() } }
+    return children().let { children -> children.isEmpty() || children.any { !it.isSectionTitle() } }
 }
 
 //endregion
@@ -1812,6 +1834,7 @@ enum class Issue(val emoji: String, val label: String) {
     Duplicate("👯", "duplicated version sections"),
     Blank("♻️", "stored notes or commits kept"),
     Stale("🧹", "stored entries not found again"),
+    Stray("🩹", "changelog bullets rendered as headings"),
 }
 
 object Log {
