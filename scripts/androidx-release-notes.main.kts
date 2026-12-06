@@ -63,7 +63,6 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import java.util.zip.GZIPOutputStream
-import kotlin.io.encoding.Base64
 import kotlin.io.path.Path
 import kotlin.io.path.createDirectories
 import kotlin.io.path.copyToRecursively
@@ -130,14 +129,13 @@ class GroupsSyncCommand : SyncSourceCommand("groups") {
 
 class BuildCommand : CliktCommand(name = "build") {
     override fun help(context: Context) = "Rebuild all static pages from the stored releases."
-    private val embedded by option(help = "Inline CSS, JS, and favicon so each page works on its own.").flag()
     private val minified by option(help = "Use minified CSS and JS (generate the minified assets first).").flag()
     private val output by option(help = "Directory receiving the site.").default(OUTPUT_DIR)
 
     override fun run() {
         val releases = Archive().load()
         Log.info("📂 Loaded ${releases.size} releases")
-        SiteRenderer(Path(STATIC_DIR), Path(output), embedded, minified).render(releases)
+        SiteRenderer(Path(STATIC_DIR), Path(output), minified).render(releases)
     }
 }
 
@@ -1045,12 +1043,11 @@ private sealed class SitePage(val path: String) {
 }
 
 /** Renders release timelines into [output], along with a copy of the hand-written [static] files. */
-class SiteRenderer(private val static: Path, private val output: Path, private val embedded: Boolean, private val minified: Boolean) {
+class SiteRenderer(private val static: Path, private val output: Path, private val minified: Boolean) {
     private val siteTitle = "AndroidX Release Notes"
     private val siteUrl = "https://simonmarquis.github.io/androidx-release-notes/"
     private val siteDescription = "Browse AndroidX release notes across libraries and dates in one place."
     private val assets = mutableMapOf<String, String>()
-    private val embeddedFavicon by lazy { "data:image/svg+xml;base64," + Base64.encode(asset("favicon.svg").trim().toByteArray()) }
 
     fun render(releases: List<Release>) {
         val active = releases.filterNot(Release::ignored)
@@ -1101,26 +1098,10 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
 
     //region Assets
 
-    // Pages load the assets copied to assets/; embedded pages inline them so a single file works on its own.
     private fun asset(name: String): String = assets.getOrPut(name) { static.resolve("assets/$name").readText() }
 
     private fun assetName(name: String, extension: String): String =
         if (minified) "${name.removeSuffix(".$extension")}.min.$extension" else name
-
-    private fun embeddedAsset(name: String, extension: String): String {
-        if (!minified) return asset(name)
-        val minifiedName = assetName(name, extension)
-        // The standalone HTML has no adjacent source map.
-        return asset(minifiedName).lineSequence()
-            .filterNot { it.contains("sourceMappingURL=$minifiedName.map") }
-            .joinToString("\n")
-    }
-
-    private fun HEAD.stylesheetAsset(name: String, root: String) =
-        if (embedded) style { unsafe { +embeddedAsset(name, "css") } } else link(rel = "stylesheet", href = "${root}assets/${assetName(name, "css")}")
-
-    private fun FlowOrMetaDataOrPhrasingContent.scriptAsset(name: String, root: String) =
-        if (embedded) script { unsafe { +embeddedAsset(name, "js") } } else script(src = "${root}assets/${assetName(name, "js")}") {}
 
     //endregion
 
@@ -1170,11 +1151,11 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
             }
             meta(name = "description", content = description)
             link(rel = "canonical", href = siteUrl + page.url)
-            if (!embedded) link(rel = "icon", href = "${page.root}favicon.ico") { attributes["sizes"] = "48x48" }
-            link(rel = "icon", type = "image/svg+xml", href = if (embedded) embeddedFavicon else "${page.root}assets/favicon.svg")
+            link(rel = "icon", href = "${page.root}favicon.ico") { attributes["sizes"] = "48x48" }
+            link(rel = "icon", type = "image/svg+xml", href = "${page.root}assets/favicon.svg")
             // Apply the saved theme before the stylesheet or page content can paint.
             script { unsafe { +asset("theme-init.js") } }
-            stylesheetAsset("site.css", page.root)
+            link(rel = "stylesheet", href = "${page.root}assets/${assetName("site.css", "css")}")
         }
         body {
             if (timeline) attributes["data-date-navigation"] = "true"
@@ -1189,7 +1170,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                     }
                 }
             }
-            scriptAsset("site.js", page.root)
+            script(src = "${page.root}assets/${assetName("site.js", "js")}") {}
         }
     }
 
