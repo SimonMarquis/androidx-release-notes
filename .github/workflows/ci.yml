@@ -52,7 +52,7 @@ jobs:
       - name: Find latest release notes
         id: latest
         run: |
-          pages=(site/????-??-??.html)
+          pages=(site/dates/????-??-??.html)
           test -f "${pages[-1]}"
           echo "page=${pages[-1]}" >> "$GITHUB_OUTPUT"
       - name: Upload latest release notes
@@ -132,7 +132,7 @@ jobs:
           | :--- | :--- |
           | Site | [Download]($SITE_URL) |
           | Index | [index.html]($INDEX_URL) |
-          | Latest release notes | [${LATEST_PAGE#site/}]($LATEST_URL) |
+          | Latest release notes | [${LATEST_PAGE#site/dates/}]($LATEST_URL) |
           | Screenshots | $SCREENSHOTS |
 
           <sub><em>The artifacts expire after $GITHUB_RETENTION_DAYS days.</em></sub>
