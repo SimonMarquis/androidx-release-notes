@@ -75,7 +75,6 @@ import kotlin.io.path.name
 import kotlin.io.path.notExists
 import kotlin.io.path.readText
 import kotlin.io.path.writeBytes
-import kotlin.io.path.writeText
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
@@ -775,18 +774,20 @@ class Sync(
             Log.issue(Issue.Gone, "$label: ${link.pageUrl} has no release notes; keeping the link only")
         }
         val sameVersion = page.sections.filter { it.version.sameVersionAs(link.version) }
-        sameVersion.filter { it.date == release.date }.ifEmpty { null }?.let { sameDay ->
+        val sameDay = sameVersion.filter { it.date == release.date }
+        if (sameDay.isNotEmpty()) {
             if (sameDay.none { it.headingId == link.fragment }) Log.info("🔀 $label: #${link.fragment} is ${sameDay.joinToString { "#${it.anchor}" }}")
             return
         }
         // Sections can move to a more specific page, e.g. Wear Compose Material3 from wear-compose to wear-compose-m3.
-        pages.parsed.filter { it.group.id.startsWith("${page.group.id}-") }
+        val moved = pages.parsed.filter { it.group.id.startsWith("${page.group.id}-") }
             .flatMap(GroupPage::sections).filter { it.date == release.date && it.version.sameVersionAs(link.version) }
-            .ifEmpty { null }?.let { moved ->
-                Log.info("🔀 $label: #${link.fragment} is ${moved.joinToString { "${it.group.id}#${it.anchor}" }}")
-                // The page may only have been parsed to check the feed, without its versions being collected.
-                return moved.forEach { observe(release.date, it.toEntry()) }
-            }
+        if (moved.isNotEmpty()) {
+            Log.info("🔀 $label: #${link.fragment} is ${moved.joinToString { "${it.group.id}#${it.anchor}" }}")
+            // The page may only have been parsed to check the feed, without its versions being collected.
+            moved.forEach { observe(release.date, it.toEntry()) }
+            return
+        }
         val section = sameVersion.firstOrNull { it.headingId == link.fragment }
             ?: sameVersion.filter { it.date != null && abs(ChronoUnit.DAYS.between(it.date, release.date)) <= 31 }
                 .minByOrNull { abs(ChronoUnit.DAYS.between(it.date, release.date)) }
@@ -850,11 +851,14 @@ class Sync(
         entries.dropStale(date, found.keys, scope)
         val id = idOf(date, previous, listed)
         val sortedEntries = entries.values.sortedBy(Entry::key)
-        val changed = previous == null || previous.id != id || previous.entries != sortedEntries
+        val updated = when {
+            previous == null || previous.id != id || previous.entries != sortedEntries -> Instant.now()
+            else -> previous.updated
+        }
         val release = Release(
             date = date,
             id = id,
-            updated = if (changed) Instant.now() else previous!!.updated,
+            updated = updated,
             entries = sortedEntries,
             rssUpdated = listed?.updated ?: previous?.rssUpdated,
         )
@@ -1222,86 +1226,92 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
     }
 
     private fun FlowContent.siteHeader(page: SitePage, stats: ArchiveCounts? = null, releases: List<Release> = emptyList()) = header("site-header") {
-        // The row is a flex container, so a bare text node would lose its edges to anonymous-item trimming:
-        // the separators are elements, spaced by margins.
-        fun crumbSep() = span("crumb-sep") {
-            attributes["aria-hidden"] = "true"
-            +" / "
-        }
         div("header-inner") {
             a(href = if (page == SitePage.Index) "#" else page.home, classes = "brand") {
                 target = "_self"
                 span("brand-name") { +"AndroidX" }
                 span("brand-subtitle") { +"Release Notes" }
             }
-            div("header-filters") {
-                attributes("role" to "group", "aria-label" to "Filter by stability")
-                listOf("stable" to "Stable", "rc" to "RC", "beta" to "Beta", "alpha" to "Alpha").forEach { (filter, label) ->
-                    button(type = ButtonType.button, classes = "filter-btn $filter") {
-                        attributes("data-filter" to filter, "aria-pressed" to "false")
-                        if (page.browseIndex) attributes["disabled"] = "true"
-                        +label
-                    }
-                }
-            }
+            stabilityFilters(page)
             // Grouped in one grid column so the filters stay centered until the expanded search needs the room.
-            div("header-actions") {
-                // Shown while the page is loading; site.js ends loading once the page is parsed.
-                if (page !is SitePage.Dated) span("loader") { attributes["aria-hidden"] = "true" }
-                // CSS expands the field while it is focused or filled; the icon label focuses it.
-                div("search-control") {
-                    label("search-icon") {
-                        htmlFor = "release-search"
-                        attributes["title"] = "Search"
-                    }
-                    input(type = InputType.search, name = "release-search") {
-                        id = "release-search"
-                        placeholder = "Name, version, date…"
-                        attributes("autocomplete" to "off", "aria-label" to "Filter entries by name, version or date")
-                    }
-                }
-                button(type = ButtonType.button, classes = "theme-toggle") {
-                    id = "theme-toggle"
-                    attributes["title"] = "Toggle theme"
-                }
-                a(href = "https://developer.android.com/jetpack/androidx/versions", classes = "android-link") {
-                    attributes["title"] = "View official AndroidX releases"
-                }
-                a(href = "https://github.com/SimonMarquis/androidx-release-notes", classes = "github-link") {
-                    attributes["title"] = "View project on GitHub"
-                }
+            headerActions(page)
+        }
+        if (stats != null) archiveStats(stats) else breadcrumb(page, releases)
+    }
+
+    private fun FlowContent.stabilityFilters(page: SitePage) = div("header-filters") {
+        attributes("role" to "group", "aria-label" to "Filter by stability")
+        listOf("stable" to "Stable", "rc" to "RC", "beta" to "Beta", "alpha" to "Alpha").forEach { (filter, label) ->
+            button(type = ButtonType.button, classes = "filter-btn $filter") {
+                attributes("data-filter" to filter, "aria-pressed" to "false")
+                if (page.browseIndex) attributes["disabled"] = "true"
+                +label
             }
         }
-        if (stats != null) archiveStats(stats) else nav("header-row") {
-            attributes["aria-label"] = "Breadcrumb"
-            // A dated page returns to its date on the index.
-            a(if (page is SitePage.Dated) "${page.root}#${releases.single().anchor}" else page.home) {
+    }
+
+    private fun FlowContent.headerActions(page: SitePage) = div("header-actions") {
+        // Shown while the page is loading; site.js ends loading once the page is parsed.
+        if (page !is SitePage.Dated) span("loader") { attributes["aria-hidden"] = "true" }
+        // CSS expands the field while it is focused or filled; the icon label focuses it.
+        div("search-control") {
+            label("search-icon") {
+                htmlFor = "release-search"
+                attributes["title"] = "Search"
+            }
+            input(type = InputType.search, name = "release-search") {
+                id = "release-search"
+                placeholder = "Name, version, date…"
+                attributes("autocomplete" to "off", "aria-label" to "Filter entries by name, version or date")
+            }
+        }
+        button(type = ButtonType.button, classes = "theme-toggle") {
+            id = "theme-toggle"
+            attributes["title"] = "Toggle theme"
+        }
+        a(href = "https://developer.android.com/jetpack/androidx/versions", classes = "android-link") {
+            attributes["title"] = "View official AndroidX releases"
+        }
+        a(href = "https://github.com/SimonMarquis/androidx-release-notes", classes = "github-link") {
+            attributes["title"] = "View project on GitHub"
+        }
+    }
+
+    private fun FlowContent.breadcrumb(page: SitePage, releases: List<Release>) = nav("header-row") {
+        attributes["aria-label"] = "Breadcrumb"
+        // The row is a flex container, so a bare text node would lose its edges to anonymous-item trimming:
+        // the separators are elements, spaced by margins.
+        fun crumbSep() = span("crumb-sep") {
+            attributes["aria-hidden"] = "true"
+            +" / "
+        }
+        // A dated page returns to its date on the index.
+        a(if (page is SitePage.Dated) "${page.root}#${releases.single().anchor}" else page.home) {
+            target = "_self"
+            +"All releases"
+        }
+        crumbSep()
+        if (page is SitePage.Artifact) {
+            a(page.root + SitePage.Group(page.group).path, classes = "group-id") {
                 target = "_self"
-                +"All releases"
+                +page.group
             }
             crumbSep()
-            if (page is SitePage.Artifact) {
-                a(page.root + SitePage.Group(page.group).path, classes = "group-id") {
-                    target = "_self"
-                    +page.group
-                }
-                crumbSep()
+        }
+        span(if (page is SitePage.Group) "group-id" else null) {
+            attributes["aria-current"] = "page"
+            val current = when (page) {
+                is SitePage.Dated -> page.date.heading
+                is SitePage.Group -> page.id
+                SitePage.DatesIndex -> "Dates"
+                SitePage.GroupsIndex -> "Groups"
+                SitePage.ArtifactsIndex -> "Artifacts"
+                else -> releases.first().entries.first().name
             }
-            span(if (page is SitePage.Group) "group-id" else null) {
-                attributes["aria-current"] = "page"
-                val current = when (page) {
-                    is SitePage.Dated -> page.date.heading
-                    is SitePage.Group -> page.id
-                    SitePage.DatesIndex -> "Dates"
-                    SitePage.GroupsIndex -> "Groups"
-                    SitePage.ArtifactsIndex -> "Artifacts"
-                    else -> releases.first().entries.first().name
-                }
-                // CSS ellipsises this segment when it outgrows the row (long artifact names on narrow screens);
-                // the title keeps the full text one hover away.
-                attributes["title"] = current
-                +current
-            }
+            // CSS ellipsises this segment when it outgrows the row (long artifact names on narrow screens);
+            // the title keeps the full text one hover away.
+            attributes["title"] = current
+            +current
         }
     }
 
@@ -1604,29 +1614,32 @@ object ReferenceLinks {
 
     /** Drops the parentheses around "(link, link)" reference groups, since the links render as icons. */
     private fun Document.unwrapReferenceGroups() {
-        for (parent in body().allElements) {
+        body().allElements.forEach { parent ->
             val nodes = parent.childNodes()
-            for ((index, node) in nodes.withIndex()) {
-                val opening = node as? TextNode ?: continue
-                val openingMatch = openingParenthesis.find(opening.wholeText) ?: continue
-                val separators = mutableListOf<TextNode>()
-                var links = 0
-                for (next in nodes.drop(index + 1)) {
-                    when {
-                        // Reference links carry the "ref" class by now; the sanitized notes have no classes of their own.
-                        next is Element && next.normalName() == "a" && next.hasClass("ref") -> links++
-                        next is TextNode && links > 0 && separatingComma.matches(next.wholeText) -> separators += next
-                        else -> {
-                            if (next is TextNode && links > 0 && separators.size == links - 1 &&
-                                closingParenthesis.containsMatchIn(next.wholeText)
-                            ) {
-                                opening.text(opening.wholeText.removeRange(openingMatch.range))
-                                next.text(next.wholeText.replaceFirst(closingParenthesis, ""))
-                                separators.forEach { it.text(" ") }
-                            }
-                            break
-                        }
+            nodes.forEachIndexed { index, node -> unwrapGroup(nodes, index, node) }
+        }
+    }
+
+    /** Drops the parentheses, and the commas between them, of the "(link, link)" group opened by [node]. */
+    private fun unwrapGroup(nodes: List<Node>, index: Int, node: Node) {
+        val opening = node as? TextNode ?: return
+        val openingMatch = openingParenthesis.find(opening.wholeText) ?: return
+        val separators = mutableListOf<TextNode>()
+        var links = 0
+        for (next in nodes.drop(index + 1)) {
+            when {
+                // Reference links carry the "ref" class by now; the sanitized notes have no classes of their own.
+                next is Element && next.normalName() == "a" && next.hasClass("ref") -> links++
+                next is TextNode && links > 0 && separatingComma.matches(next.wholeText) -> separators += next
+                else -> {
+                    if (next is TextNode && links > 0 && separators.size == links - 1 &&
+                        closingParenthesis.containsMatchIn(next.wholeText)
+                    ) {
+                        opening.text(opening.wholeText.removeRange(openingMatch.range))
+                        next.text(next.wholeText.replaceFirst(closingParenthesis, ""))
+                        separators.forEach { it.text(" ") }
                     }
+                    break
                 }
             }
         }
