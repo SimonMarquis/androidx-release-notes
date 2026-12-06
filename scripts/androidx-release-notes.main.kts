@@ -1038,6 +1038,7 @@ private sealed class SitePage(val path: String) {
 
     val root = "../".repeat(path.count { it == '/' })
     val home = root.ifEmpty { "./" }
+    val url: String = path.removeSuffix("index.html")
 
     /** True for the three browse indexes: they list links instead of release entries. */
     val browseIndex: Boolean get() = this is DatesIndex || this is GroupsIndex || this is ArtifactsIndex
@@ -1067,10 +1068,10 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         val counts = archiveCounts(decorated)
         val lastModified = mutableMapOf<String, LocalDate?>()
         fun write(page: SitePage, releases: List<Release>) {
-            // Pages are keyed by path: reject one that collides with another page or with a hand-written static file.
-            require(page.path !in lastModified && static.resolve(page.path).notExists()) { "${page.path} clashes with another site file" }
+            // Pages are keyed by their linked URL: reject one that collides with another page or with a hand-written static file.
+            require(page.url !in lastModified && static.resolve(page.path).notExists()) { "${page.path} clashes with another site file" }
             output.resolve(page.path).writeAtomically("<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html { pageContent(page, releases, counts) })
-            lastModified[page.path] = releases.maxOfOrNull(Release::updated)?.atOffset(UTC)?.toLocalDate()
+            lastModified[page.url] = releases.maxOfOrNull(Release::updated)?.atOffset(UTC)?.toLocalDate()
         }
 
         write(SitePage.Index, decorated)
@@ -1128,9 +1129,9 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
     private fun sitemap(lastModified: Map<String, LocalDate?>): String = buildString {
         appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
         appendLine("""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">""")
-        for ((path, updated) in lastModified) {
-            val index = path == SitePage.Index.path
-            append("  <url><loc>$siteUrl${if (index) "" else path}</loc>")
+        for ((url, updated) in lastModified) {
+            val index = url.isEmpty()
+            append("  <url><loc>$siteUrl$url</loc>")
             updated?.let { append("<lastmod>$it</lastmod>") }
             if (index) append("<changefreq>weekly</changefreq>")
             appendLine("</url>")
@@ -1168,7 +1169,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 else -> "Browse the AndroidX release history for $label by date."
             }
             meta(name = "description", content = description)
-            link(rel = "canonical", href = if (page == SitePage.Index) siteUrl else siteUrl + page.path)
+            link(rel = "canonical", href = siteUrl + page.url)
             if (!embedded) link(rel = "icon", href = "${page.root}favicon.ico") { attributes["sizes"] = "48x48" }
             link(rel = "icon", type = "image/svg+xml", href = if (embedded) embeddedFavicon else "${page.root}assets/favicon.svg")
             // Apply the saved theme before the stylesheet or page content can paint.
@@ -1215,11 +1216,11 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 attributes["aria-hidden"] = "true"
                 +"•"
             }
-            stat(counts.dates.formatCount(), "dates", SitePage.DatesIndex.path)
+            stat(counts.dates.formatCount(), "dates", SitePage.DatesIndex.url)
             separator()
-            stat(counts.groups.formatCount(), "groups", SitePage.GroupsIndex.path)
+            stat(counts.groups.formatCount(), "groups", SitePage.GroupsIndex.url)
             separator()
-            stat(counts.artifacts.formatCount(), "artifacts", SitePage.ArtifactsIndex.path)
+            stat(counts.artifacts.formatCount(), "artifacts", SitePage.ArtifactsIndex.url)
             separator()
             // The entries count is the current page on the index; "#" keeps it looking like its siblings.
             stat(counts.entries.formatCount(), "entries", "#")
