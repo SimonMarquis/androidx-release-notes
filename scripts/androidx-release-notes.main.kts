@@ -1067,7 +1067,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         val counts = archiveCounts(decorated)
         val lastModified = mutableMapOf<String, LocalDate?>()
         fun write(page: SitePage, releases: List<Release>) {
-            // Group pages share the site root with the index, the dated pages and the static files.
+            // Pages are keyed by path: reject one that collides with another page or with a hand-written static file.
             require(page.path !in lastModified && static.resolve(page.path).notExists()) { "${page.path} clashes with another site file" }
             output.resolve(page.path).writeAtomically("<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html { pageContent(page, releases, counts) })
             lastModified[page.path] = releases.maxOfOrNull(Release::updated)?.atOffset(UTC)?.toLocalDate()
@@ -1208,7 +1208,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
                 a(href, classes = "stat") {
                     target = "_self"
                     strong { +value }
-                    if (label.isNotEmpty()) +" $label"
+                    +" $label"
                 }
             }
             fun separator() = span("stat-sep") {
@@ -1395,9 +1395,9 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
 
     //region Browse indexes
 
-    private fun FlowContent.indexRow(href: String, label: String, count: String, search: String, labelClasses: String? = null) = div("index-row") {
+    private fun FlowContent.indexRow(href: String, label: String, count: String, search: String) = div("index-row") {
         attributes["data-search"] = search
-        a(href, classes = labelClasses) {
+        a(href) {
             target = "_self"
             +label
         }

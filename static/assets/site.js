@@ -46,6 +46,7 @@
   root.classList.remove("loading");
   const isTimeline = document.body.hasAttribute("data-date-navigation");
   const header = document.querySelector(".site-header");
+  const groups = [...document.querySelectorAll(".date-group")];
 
   // The browse indexes (/dates/, /groups/, /artifacts/) list links instead of entries: the kind buttons there
   // stay inert, while the search field filters their rows through each row's data-search attribute — the same
@@ -84,7 +85,6 @@
     const entries = [...document.querySelectorAll(".entry")];
     const rows = [...document.querySelectorAll(".index-row")];
     const cards = [...document.querySelectorAll(".card")];
-    const groups = [...document.querySelectorAll(".date-group")];
     let lastSearch = location.search;
     const update = () => {
       // Every word must match, in any order, so "compose 1.8" finds "compose ui 1.8.0".
@@ -225,7 +225,8 @@
   if (!isTimeline) return;
   const visibleGroups = () => groups.filter(group => !group.hidden);
   const currentIndex = visible => {
-    const edge = header.getBoundingClientRect().bottom + 16;
+    const painted = Math.max(header.getBoundingClientRect().bottom, ...[...header.children].map(child => child.getBoundingClientRect().bottom));
+    const edge = painted + 16;
     const index = visible.findIndex(group => group.getBoundingClientRect().top > edge);
     return (index < 0 ? visible.length : index) - 1;
   };
