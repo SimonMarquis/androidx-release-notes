@@ -1377,9 +1377,9 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
 
     //region Browse indexes
 
-    private fun FlowContent.indexRow(href: String, label: String, count: String, search: String) = div("index-row") {
+    private fun FlowContent.indexRow(href: String, label: String, count: String, search: String, linkClasses: String? = null) = div("index-row") {
         attributes["data-search"] = search
-        a(href) {
+        a(href, classes = linkClasses) {
             target = "_self"
             +label
         }
@@ -1414,7 +1414,7 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         div("release-groups") {
             div("card") {
                 groups.toSortedMap(String.CASE_INSENSITIVE_ORDER).forEach { (group, entries) ->
-                    indexRow(page.root + SitePage.Group(group).path, group, plural(entries.mapTo(mutableSetOf()) { it.id }.size, "artifact", "artifacts"), group)
+                    indexRow(page.root + SitePage.Group(group).path, group, plural(entries.mapTo(mutableSetOf()) { it.id }.size, "artifact", "artifacts"), group, linkClasses = "group-id")
                 }
             }
         }
