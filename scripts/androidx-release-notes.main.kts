@@ -465,7 +465,8 @@ class GroupPageParser {
     private val changelogBullet = Regex("^[-*•]\\s")
     private val versionSuffix = Regex("[\\s,]*(?:\\bVersion\\s+)?v?\\d+(?:\\.\\d+)+(?:-[0-9A-Za-z.-]+)?\\.?$", RegexOption.IGNORE_CASE)
     private val notesSafelist = Safelist.relaxed()
-        .addTags("details", "summary", "kbd", "samp", "var", "dl", "dt", "dd", "figure", "figcaption")
+        .addTags("details", "summary", "kbd", "samp", "var", "dl", "dt", "dd", "figure", "figcaption", "aside")
+        .addAttributes("aside", "class")
     private val githubCommitsPath = Regex("^/[^/]+/[^/]+/(?:commits|compare)/[^/]+/?$")
     private val releasedAnnouncement = Regex("(?i)\\b(?:is|are|has been|have been)\\s+released\\b")
     private val commitAnnouncement = Regex("(?i)\\bcontains?\\s+(?:(?:these|the\\s+following)\\s+)?commits\\b")
@@ -512,6 +513,7 @@ class GroupPageParser {
     /** Repairs structural defects in the upstream HTML that would otherwise mis-parse. */
     private fun Element.heal() = apply {
         healChangelogBulletHeadings()
+        logUnknownCalloutClasses()
     }
 
     // Google's generator sometimes promotes a changelog bullet to a heading, e.g. mediarouter 1.9.0-alpha02:
@@ -522,6 +524,14 @@ class GroupPageParser {
             Log.issue(Issue.Stray, "${stray.baseUri()}: '${stray.text()}' is a changelog bullet, demoted to a paragraph")
             stray.tagName("p")
         }
+    }
+
+    // Google's generator renders callouts as <aside class="...">
+    private val calloutClasses = setOf("note", "caution", "warning", "deprecated")
+
+    private fun Element.logUnknownCalloutClasses() {
+        val unknown = select("aside").flatMap { it.classList() }.filterNot { it in calloutClasses }.distinct()
+        if (unknown.isNotEmpty()) Log.issue(Issue.Callout, "${baseUri()}: unknown aside class ${unknown.joinToString { "'$it'" }}")
     }
 
     /** A heading, with its text, version, and release date read once. */
@@ -1835,6 +1845,7 @@ enum class Issue(val emoji: String, val label: String) {
     Blank("♻️", "stored notes or commits kept"),
     Stale("🧹", "stored entries not found again"),
     Stray("🩹", "changelog bullets rendered as headings"),
+    Callout("💬", "unknown callout classes"),
 }
 
 object Log {
