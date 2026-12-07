@@ -467,6 +467,12 @@ class GroupPageParser {
     private val notesSafelist = Safelist.relaxed()
         .addTags("details", "summary", "kbd", "samp", "var", "dl", "dt", "dd", "figure", "figcaption", "aside")
         .addAttributes("aside", "class")
+    private val knownUnsupportedTags = mapOf(
+        "devsite-hats-survey" to "survey-widget chrome; unwrap lossless",
+        "devsite-code" to "wraps pre 1:1; unwrap lossless",
+        "section" to "code-snippet tab containers; content kept",
+        "value" to "malformed source placeholder; word lost upstream",
+    )
     private val githubCommitsPath = Regex("^/[^/]+/[^/]+/(?:commits|compare)/[^/]+/?$")
     private val releasedAnnouncement = Regex("(?i)\\b(?:is|are|has been|have been)\\s+released\\b")
     private val commitAnnouncement = Regex("(?i)\\bcontains?\\s+(?:(?:these|the\\s+following)\\s+)?commits\\b")
@@ -478,11 +484,12 @@ class GroupPageParser {
     fun parse(document: Document): GroupPage? {
         val url = document.location().pageUrl
         val id = url.substringAfter(RELEASES_URL, "").ifEmpty { return null }
+        val strippedTags = mutableMapOf<String, Int>()
         fun fail(message: String): Nothing = error("$url: $message")
         val body = document.selectFirst(".devsite-article-body")?.heal() ?: fail("no article body")
         val name = document.selectFirst("h1.devsite-page-title")?.text()?.ifBlank { null } ?: fail("no page title")
         val group = Group(id, name, url)
-        val page = Page(group, body)
+        val page = Page(group, body, strippedTags)
         val sections = mutableListOf<VersionSection>()
         val enclosing = ArrayDeque<Heading>()
         var current: Heading? = null
@@ -507,6 +514,8 @@ class GroupPageParser {
                 }
             }
         }
+        val unknownTags = strippedTags.keys - knownUnsupportedTags.keys
+        if (unknownTags.isNotEmpty()) Log.issue(Issue.Unsupported, "$id: stripped ${unknownTags.joinToString { "$it×${strippedTags[it]}" }}")
         return GroupPage(group, sections.deduplicated(group)).also { it.log() }
     }
 
@@ -546,7 +555,7 @@ class GroupPageParser {
     }
 
     /** The headings and ids of a page, indexed once. */
-    private inner class Page(val group: Group, val body: Element) {
+    private inner class Page(val group: Group, val body: Element, private val strippedTags: MutableMap<String, Int>) {
         val headings: List<Heading> = body.select(HEADINGS).map(::Heading)
         private val dated: Set<Element> = headings.filter { it.date != null }.mapTo(mutableSetOf(), Heading::element)
         private val ids: Map<String, Int> = body.select("[id]").groupingBy(Element::id).eachCount()
@@ -571,8 +580,11 @@ class GroupPageParser {
             val section = Jsoup.parseBodyFragment(elements.joinToString("", transform = Element::outerHtml), group.url)
             val commits = section.commitLogUrl()
             section.body().stripLeadingReleaseMetadata()
+            val rawTags = section.getAllElements().mapTo(mutableSetOf(), Element::normalName)
             // Cleaning also resolves relative links against the page URL.
-            val cleaned = Cleaner(notesSafelist).clean(section).body().stripEmptyDivs()
+            val cleanedDocument = Cleaner(notesSafelist).clean(section)
+            (rawTags - cleanedDocument.getAllElements().mapTo(mutableSetOf(), Element::normalName)).forEach { strippedTags.merge(it, 1, Int::plus) }
+            val cleaned = cleanedDocument.body().stripEmptyDivs()
             val html = cleaned.takeIf { it.hasVisibleDetails() }?.html().orEmpty()
             return html to commits
         }
@@ -1846,6 +1858,7 @@ enum class Issue(val emoji: String, val label: String) {
     Stale("🧹", "stored entries not found again"),
     Stray("🩹", "changelog bullets rendered as headings"),
     Callout("💬", "unknown callout classes"),
+    Unsupported("🧽", "unsupported tags stripped from notes"),
 }
 
 object Log {
