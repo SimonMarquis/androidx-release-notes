@@ -19,7 +19,7 @@
       "name": "Activity",
       "version": "1.8.0-alpha02",
       "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.8.0-alpha02",
-      "html": "<strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#developer-preview-2\">Android 14 (Upside Down Cake) Developer Preview 2 SDK</a>.</span> \n<p><strong>Dependency update</strong></p>\n<ul>\n <li>From <a href=\"https://developer.android.com/jetpack/androidx/releases/activity#1.7.0-rc01\">Activity <code>1.7.0-rc01</code></a>: Activity now depends on <a href=\"https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.0\"><code>Lifecycle 2.6.0</code></a>.</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#developer-preview-2\">Android 14 (Upside Down Cake) Developer Preview 2 SDK</a>.</span>\n</aside>\n<p><strong>Dependency update</strong></p>\n<ul>\n <li>From <a href=\"https://developer.android.com/jetpack/androidx/releases/activity#1.7.0-rc01\">Activity <code>1.7.0-rc01</code></a>: Activity now depends on <a href=\"https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.0\"><code>Lifecycle 2.6.0</code></a>.</li>\n</ul>",
       "commits": null
     },
     {
@@ -145,7 +145,7 @@
       "name": "credentials",
       "version": "1.2.0-alpha02",
       "url": "https://developer.android.com/jetpack/androidx/releases/credentials#1.2.0-alpha02",
-      "html": "<strong>Note:</strong><span> This version will only compile against the Android 14 Developer Preview 2 SDK.</span> \n<p><strong>API Changes</strong></p>\n<ul>\n <li>Enable testing of provider request classes by making constructors public.</li>\n <li>Make icons required in all entry classes. However if credential providers do not provide icons, this library will have fallback icons.</li>\n <li>Allow credential providers to set multiple authentication action entries, and set a title for each.</li>\n <li>Remove all privileged request classes. Providers can now simply get the origin from <code>android.service.credentials.CallingAppInfo</code> class, and do not need to handle special request classes for privileged calls (calls on behalf of another app).</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the Android 14 Developer Preview 2 SDK.</span>\n</aside>\n<p><strong>API Changes</strong></p>\n<ul>\n <li>Enable testing of provider request classes by making constructors public.</li>\n <li>Make icons required in all entry classes. However if credential providers do not provide icons, this library will have fallback icons.</li>\n <li>Allow credential providers to set multiple authentication action entries, and set a title for each.</li>\n <li>Remove all privileged request classes. Providers can now simply get the origin from <code>android.service.credentials.CallingAppInfo</code> class, and do not need to handle special request classes for privileged calls (calls on behalf of another app).</li>\n</ul>",
       "commits": null
     },
     {
