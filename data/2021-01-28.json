@@ -64,7 +64,7 @@
       "name": "Navigation Compose",
       "version": "1.0.0-alpha06",
       "url": "https://developer.android.com/jetpack/androidx/releases/navigation#compose-1.0.0-alpha06",
-      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Added a <code>getBackStackEntry(route: String)</code> extension method on <code>NavController</code> that returns the associated <code>NavBackStackEntry</code>. (<a href=\"https://android-review.googlesource.com/#/q/If89316ee73218d779dfaa593eeba53a44d9dfb50\">If8931</a>)</li>\n</ul>\n<strong>Note:</strong><span> Navigation Compose <code>1.0.0-alpha06</code> is only compatible with Compose <code>1.0.0-alpha11</code>.</span>",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>Added a <code>getBackStackEntry(route: String)</code> extension method on <code>NavController</code> that returns the associated <code>NavBackStackEntry</code>. (<a href=\"https://android-review.googlesource.com/#/q/If89316ee73218d779dfaa593eeba53a44d9dfb50\">If8931</a>)</li>\n</ul>\n<aside class=\"note\">\n <strong>Note:</strong><span> Navigation Compose <code>1.0.0-alpha06</code> is only compatible with Compose <code>1.0.0-alpha11</code>.</span>\n</aside>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/6207afb1646d302c5d29c2c67d332b48db87fb27..aee18b103203a91ee89df91f0af5df2ecff356d6/navigation/navigation-compose"
     },
     {

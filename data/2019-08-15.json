@@ -10,7 +10,7 @@
       "name": "Drawerlayout",
       "version": "1.1.0-alpha03",
       "url": "https://developer.android.com/jetpack/androidx/releases/drawerlayout#1.1.0-alpha03",
-      "html": "<strong>Note:</strong><span> This version is dependent on the Java 8 programming language. Please read <a href=\"https://developer.android.com/studio/write/java8-support\">Use Java 8 language features</a> to learn how to use it in your project.</span> \n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed binary incompatibility with <code>androidx.core:core:1.2.0-alpha03</code> (<a href=\"https://issuetracker.google.com/issues/139103874\">b/139103874</a>)</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version is dependent on the Java 8 programming language. Please read <a href=\"https://developer.android.com/studio/write/java8-support\">Use Java 8 language features</a> to learn how to use it in your project.</span>\n</aside>\n<p><strong>Bug fixes</strong></p>\n<ul>\n <li>Fixed binary incompatibility with <code>androidx.core:core:1.2.0-alpha03</code> (<a href=\"https://issuetracker.google.com/issues/139103874\">b/139103874</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/4b4213f254744094416b5c3e0a6779783ddae7f7..d38639de31ef1465359504032e1dbf994d2b58b5/drawerlayout"
     },
     {

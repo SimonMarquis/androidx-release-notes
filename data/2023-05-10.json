@@ -10,7 +10,7 @@
       "name": "Activity",
       "version": "1.8.0-alpha04",
       "url": "https://developer.android.com/jetpack/androidx/releases/activity#1.8.0-alpha04",
-      "html": "<strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#beta-2\">Android 14 (Upside Down Cake) Beta 2 SDK</a>.</span> \n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>From <a href=\"https://developer.android.com/jetpack/androidx/releases/activity#1.7.1\">Activity 1.7.1</a>: - The <code>ReportFullyDrawExecuter</code> no longer leaks when using <code>ComponentActivity</code> with <code>ActivityScenario</code>. (<a href=\"https://android-review.googlesource.com/#/q/Id2ff2311e16d89fc7309a6e99f302cf3e8d9d595\">Id2ff2</a>, <a href=\"https://issuetracker.google.com/277434271\">b/277434271</a>)</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#beta-2\">Android 14 (Upside Down Cake) Beta 2 SDK</a>.</span>\n</aside>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>From <a href=\"https://developer.android.com/jetpack/androidx/releases/activity#1.7.1\">Activity 1.7.1</a>: - The <code>ReportFullyDrawExecuter</code> no longer leaks when using <code>ComponentActivity</code> with <code>ActivityScenario</code>. (<a href=\"https://android-review.googlesource.com/#/q/Id2ff2311e16d89fc7309a6e99f302cf3e8d9d595\">Id2ff2</a>, <a href=\"https://issuetracker.google.com/277434271\">b/277434271</a>)</li>\n</ul>",
       "commits": null
     },
     {
@@ -100,7 +100,7 @@
       "name": "Core and Core-ktx",
       "version": "1.12.0-alpha04",
       "url": "https://developer.android.com/jetpack/androidx/releases/core#1.12.0-alpha04",
-      "html": "<strong>Note:</strong><span> This version will only compile against the Android 14 Beta 2 SDK.</span>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the Android 14 Beta 2 SDK.</span>\n</aside>",
       "commits": null
     },
     {
@@ -127,7 +127,7 @@
       "name": "credentials",
       "version": "1.2.0-alpha04",
       "url": "https://developer.android.com/jetpack/androidx/releases/credentials#1.2.0-alpha04",
-      "html": "<strong>Note:</strong><span> This version will only compile against the Android 14 Beta 2 SDK.</span>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the Android 14 Beta 2 SDK.</span>\n</aside>",
       "commits": null
     },
     {
@@ -190,7 +190,7 @@
       "name": "privacysandbox sdkruntime",
       "version": "1.0.0-alpha04",
       "url": "https://developer.android.com/jetpack/androidx/releases/privacysandbox-sdkruntime#1.0.0-alpha04",
-      "html": "<strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#beta-2\">Android 14 (Upside Down Cake) Beta 2 SDK</a>.</span> \n<p><strong>New Features</strong></p>\n<ul>\n <li>Initial support for starting Activities inside SDK sandbox (available for UDC+ devices): SDK need to register handler by calling <code>SdkSandboxControllerCompat#registerSdkSandboxActivityHandler</code> then App could start Activity for SDK by calling <code>SdkSandboxManagerCompat#startSdkSandboxActivity</code>.</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#beta-2\">Android 14 (Upside Down Cake) Beta 2 SDK</a>.</span>\n</aside>\n<p><strong>New Features</strong></p>\n<ul>\n <li>Initial support for starting Activities inside SDK sandbox (available for UDC+ devices): SDK need to register handler by calling <code>SdkSandboxControllerCompat#registerSdkSandboxActivityHandler</code> then App could start Activity for SDK by calling <code>SdkSandboxManagerCompat#startSdkSandboxActivity</code>.</li>\n</ul>",
       "commits": null
     },
     {
@@ -199,7 +199,7 @@
       "name": "Transition",
       "version": "1.5.0-alpha01",
       "url": "https://developer.android.com/jetpack/androidx/releases/transition#1.5.0-alpha01",
-      "html": "<strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#beta-1\">Android 14 (Upside Down Cake) Beta 2 SDK</a>.</span> \n<p><strong>New Features</strong></p>\n<ul>\n <li>Transitions support seeking on API 34 and above. A new API was added to <code>TransitionManager</code>, <code>controlDelayedTransition()</code>, which returns a <code>TransisionSeekController</code> that allows seeking the Transition.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li><code>TransitionManager</code> has a new method, <code>controlDelayedTransition()</code>, that allows applications to control the progress of transition animations on API 34+. The returned <code>TransitionSeekController</code> lets the developer know when the transition is ready for seeking, the duration of the animation, and allows setting the current time of the animation. Only Transitions that override <code>isSeekable()</code> to return true are supported by <code>controlDelayedTransition()</code>.</li>\n <li>Transitions have a new method, <code>getRootTransition()</code>, that returns the Transition containing the current Transition or the current Transition if it isn't contained by any other Transition. This can be useful if the developer needs to have listeners for when the entire Transition starts or ends.</li>\n <li><code>TransitionListeners</code> now have new <code>onTransitionStart()</code> and <code>onTransitionEnd()</code> listeners that allow the developer to know whether the transition is starting or ending going in reverse or not. This can be important for developing seekable transitions that have <code>TransitionListeners</code>.</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Transitions now copy their <code>TransitionListeners</code> when they are cloned. This means that adding new listeners during <code>createAnimator()</code> will not affect the root Transition.</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This version will only compile against the <a href=\"https://developer.android.com/about/versions/14#beta-1\">Android 14 (Upside Down Cake) Beta 2 SDK</a>.</span>\n</aside>\n<p><strong>New Features</strong></p>\n<ul>\n <li>Transitions support seeking on API 34 and above. A new API was added to <code>TransitionManager</code>, <code>controlDelayedTransition()</code>, which returns a <code>TransisionSeekController</code> that allows seeking the Transition.</li>\n</ul>\n<p><strong>API Changes</strong></p>\n<ul>\n <li><code>TransitionManager</code> has a new method, <code>controlDelayedTransition()</code>, that allows applications to control the progress of transition animations on API 34+. The returned <code>TransitionSeekController</code> lets the developer know when the transition is ready for seeking, the duration of the animation, and allows setting the current time of the animation. Only Transitions that override <code>isSeekable()</code> to return true are supported by <code>controlDelayedTransition()</code>.</li>\n <li>Transitions have a new method, <code>getRootTransition()</code>, that returns the Transition containing the current Transition or the current Transition if it isn't contained by any other Transition. This can be useful if the developer needs to have listeners for when the entire Transition starts or ends.</li>\n <li><code>TransitionListeners</code> now have new <code>onTransitionStart()</code> and <code>onTransitionEnd()</code> listeners that allow the developer to know whether the transition is starting or ending going in reverse or not. This can be important for developing seekable transitions that have <code>TransitionListeners</code>.</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Transitions now copy their <code>TransitionListeners</code> when they are cloned. This means that adding new listeners during <code>createAnimator()</code> will not affect the root Transition.</li>\n</ul>",
       "commits": null
     },
     {
@@ -253,7 +253,7 @@
       "name": "WindowManager",
       "version": "1.1.0-rc01",
       "url": "https://developer.android.com/jetpack/androidx/releases/window#1.1.0-rc01",
-      "html": "<strong>Note:</strong><span> Please refer to <a href=\"https://android-developers.googleblog.com/2023/04/whats-new-in-windowmanager-110-beta01.html\">What’s new in WindowManager 1.1.0-beta01</a>.</span> \n<p><strong>New Features</strong></p>\n<ul>\n <li>Release <code>ActivityEmbedding</code> as a stable API.</li>\n <li>Various bug fixes.</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> Please refer to <a href=\"https://android-developers.googleblog.com/2023/04/whats-new-in-windowmanager-110-beta01.html\">What’s new in WindowManager 1.1.0-beta01</a>.</span>\n</aside>\n<p><strong>New Features</strong></p>\n<ul>\n <li>Release <code>ActivityEmbedding</code> as a stable API.</li>\n <li>Various bug fixes.</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/a200cb82769634cecdb118ec4f0bfdf0b086e597..0c26f64947eb47c353adc923210c3d786bcf1931/window"
     },
     {

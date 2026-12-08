@@ -118,7 +118,7 @@
       "name": "Compose Material3 Adaptive",
       "version": "1.0.0-alpha07",
       "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive#adaptive-1.0.0-alpha07",
-      "html": "<strong>Note:</strong><span> This page contains the Jetpack Compose Material3 Adaptive libraries starting from alpha07.</span>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> This page contains the Jetpack Compose Material3 Adaptive libraries starting from alpha07.</span>\n</aside>",
       "commits": null
     },
     {

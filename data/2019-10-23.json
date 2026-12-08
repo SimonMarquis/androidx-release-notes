@@ -64,7 +64,7 @@
       "name": "Coordinatorlayout",
       "version": "1.1.0-rc01",
       "url": "https://developer.android.com/jetpack/androidx/releases/coordinatorlayout#1.1.0-rc01",
-      "html": "<strong>Note:</strong><span> The next release of CoordinatorLayout will remove the deprecated <code>DefaultBehavior</code> annotation. Switch all usages of that annotation to the <code>AttachedBehavior</code> interface instead.</span> \n<p><strong>New features</strong></p>\n<ul>\n <li>Exposed CoordinatorLayout to accessibility services (<a href=\"https://android-review.googlesource.com/c/platform/frameworks/support/+/1056175\">aosp/1056175</a>)</li>\n</ul>",
+      "html": "<aside class=\"note\">\n <strong>Note:</strong><span> The next release of CoordinatorLayout will remove the deprecated <code>DefaultBehavior</code> annotation. Switch all usages of that annotation to the <code>AttachedBehavior</code> interface instead.</span>\n</aside>\n<p><strong>New features</strong></p>\n<ul>\n <li>Exposed CoordinatorLayout to accessibility services (<a href=\"https://android-review.googlesource.com/c/platform/frameworks/support/+/1056175\">aosp/1056175</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/c8501f258905089258e1d19e04fd610bb923c364..b98f40c889e3083050d4270e953874921fde8e52/coordinatorlayout"
     },
     {
