@@ -407,6 +407,11 @@ fun Document.rssReleases(): List<ListedRelease> = select("entry").map { entry ->
     if (link.fragment != fragment) Log.issue(Issue.Link, "RSS '$title' (#$fragment) links to $link")
     val content = Jsoup.parseBodyFragment(entry.selectFirst("content")?.wholeText().orEmpty(), FEED_URL)
     ListedRelease(date, id, OffsetDateTime.parse(text("updated")).toInstant(), content.releaseLinks("RSS '$title'"))
+}.also { releases ->
+    val updated = selectFirst("feed > updated")?.text()?.let { OffsetDateTime.parse(it).toInstant() }
+        ?: releases.mapNotNull(ListedRelease::updated).maxOrNull()
+    val timestamp = Path(".", ".rss-updated")
+    if (updated == null) timestamp.deleteIfExists() else timestamp.writeAtomically("$updated\n")
 }
 
 /** Turns the all-channel page into one listed release per date heading. */

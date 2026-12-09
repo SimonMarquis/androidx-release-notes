@@ -31,12 +31,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-java
 
-      - name: Sync RSS feed
-        run: |
-          feed="$RUNNER_TEMP/androidx-release-notes.xml"
-          curl --fail --silent --show-error --location --retry 3 \
-            https://developer.android.com/feeds/androidx-release-notes.xml --output "$feed"
-          ./scripts/androidx-release-notes.main.kts sync rss --input "$feed" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: ./scripts/androidx-release-notes.main.kts sync rss 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: SimonMarquis/setup-github-app-as-bot@v1
         with:
@@ -45,37 +40,25 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - name: Open RSS sync PR and enable auto-merge
+      - name: 📡 Create or update RSS sync PR
+        env:
+          TITLE: 🤖 RSS sync
         run: |
           git add -- data
-          git diff --cached --quiet && exit 0
-
-          updated=$(python3 - "$RUNNER_TEMP/androidx-release-notes.xml" <<'PY'
-          import sys
-          import xml.etree.ElementTree as ET
-          from datetime import datetime, timezone
-
-          feed = ET.parse(sys.argv[1]).getroot()
-          stamp = feed.findtext("{*}updated")
-          stamps = [stamp] if stamp else [node.text for node in feed.findall("{*}entry/{*}updated")]
-          latest = max(datetime.fromisoformat(value).astimezone(timezone.utc) for value in stamps)
-          print(latest.isoformat().replace("+00:00", "Z").replace(":", ""))
-          PY
-          )
-          branch="automation/rss-sync-$updated"
-          pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
-            -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f base="$GITHUB_REF_NAME" -f state=all \
-            --jq '.[0] | select(. != null) | [.state, .number] | @tsv')
-          if [[ -n "$pr" ]]; then
-            read -r state number <<< "$pr"
-            [[ "$state" == open ]] || exit 0
-          else
-            if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null; then
-              git commit -m "🤖 RSS sync"
-              git push origin "HEAD:refs/heads/$branch"
-            fi
-            git fetch --no-tags origin "refs/heads/$branch"
-            number=$(gh pr create --base "$GITHUB_REF_NAME" --head "$branch" \
-              --title "$(git log -1 --format=%s FETCH_HEAD)" --body "")
+          if git diff --cached --quiet -- data; then
+            echo "::notice::UP-TO-DATE"; exit 0
           fi
-          gh pr merge "$number" --auto --squash
+
+          updated=$(< .rss-updated)
+          branch="automation/rss-sync-${updated//:/}"
+          state=$(gh pr list --head "$branch" --base "$GITHUB_REF_NAME" --state all \
+            --json state,isCrossRepository --jq 'map(select(.isCrossRepository == false))[0].state // empty')
+          case "$state" in CLOSED|MERGED) exit 0 ;; esac
+
+          git commit -m "$TITLE" -- data
+          git push --force origin "HEAD:refs/heads/$branch"
+
+          if [[ "$state" != OPEN ]]; then
+            gh pr create --title "$TITLE" --body "" --base "$GITHUB_REF_NAME" --head "$branch"
+          fi
+          gh pr merge "$branch" --auto --squash
