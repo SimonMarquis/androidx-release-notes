@@ -363,9 +363,20 @@ class Mirror(private val directory: Path) {
 /** Fetches documents following redirects, optionally through a [mirror]. */
 class Fetcher(private val mirror: Mirror?) {
     /** Loads [input], a URL or a local file whose links resolve against [baseUri]. */
-    fun load(input: String, baseUri: String, parser: Parser = Parser.htmlParser()): Document =
-        if (input.startsWith("https://") || input.startsWith("http://")) fetch(input, parser) ?: error("$input does not exist")
+    fun load(input: String, baseUri: String, parser: Parser = Parser.htmlParser()): Document {
+        val document = if (input.startsWith("https://") || input.startsWith("http://")) fetch(input, parser) ?: error("$input does not exist")
         else Jsoup.parse(Path(input), "UTF-8", baseUri, parser).also { Log.info("📂 Reading $input") }
+        if (baseUri == FEED_URL) writeRssTimestamp(document)
+        return document
+    }
+
+    private fun writeRssTimestamp(feed: Document) {
+        fun updated(element: Element) = OffsetDateTime.parse(element.text()).toInstant()
+        val latest = feed.selectFirst("feed > updated")?.let(::updated)
+            ?: feed.select("entry > updated").maxOfOrNull(::updated)
+        val timestamp = Path(".", ".rss-updated")
+        if (latest == null) timestamp.deleteIfExists() else timestamp.writeAtomically("$latest\n")
+    }
 
     /** Returns the document at its final URL ([Document.location]), or null when the page does not exist. */
     fun fetch(url: String, parser: Parser = Parser.htmlParser()): Document? {
@@ -407,11 +418,6 @@ fun Document.rssReleases(): List<ListedRelease> = select("entry").map { entry ->
     if (link.fragment != fragment) Log.issue(Issue.Link, "RSS '$title' (#$fragment) links to $link")
     val content = Jsoup.parseBodyFragment(entry.selectFirst("content")?.wholeText().orEmpty(), FEED_URL)
     ListedRelease(date, id, OffsetDateTime.parse(text("updated")).toInstant(), content.releaseLinks("RSS '$title'"))
-}.also { releases ->
-    val updated = selectFirst("feed > updated")?.text()?.let { OffsetDateTime.parse(it).toInstant() }
-        ?: releases.mapNotNull(ListedRelease::updated).maxOrNull()
-    val timestamp = Path(".", ".rss-updated")
-    if (updated == null) timestamp.deleteIfExists() else timestamp.writeAtomically("$updated\n")
 }
 
 /** Turns the all-channel page into one listed release per date heading. */
