@@ -1,0 +1,16 @@
+name: 🔥 Warmup script dependencies
+description: Resolve the script dependencies with retries, so transient Maven errors (e.g. 429) cannot fail the real run.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -uo pipefail
+
+        for attempt in {1..5}; do
+          ./scripts/androidx-release-notes.main.kts --help > /dev/null && exit 0
+          echo "::warning::Dependency resolution failed (attempt $attempt/5)"
+          [[ $attempt -lt 5 ]] && sleep $((attempt * 10))
+        done
+        echo "::error::Unable to resolve the script dependencies"
+        exit 1
