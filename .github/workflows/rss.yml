@@ -47,7 +47,7 @@ jobs:
           [[ -z "$(git status --porcelain -- data)" ]] && { echo "::notice::UP-TO-DATE"; exit 0; }
           git add -- data
 
-          branch="automation/rss-sync-$(tr ':' '-' < .rss-updated)"
+          branch="automation/rss-sync-$(LC_ALL=C tr -c '[:alnum:]\n' '-' < .rss-updated)"
           state=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
             -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f base="$GITHUB_REF_NAME" -f state=all --jq '.[0].state // empty')
           [[ "$state" == closed ]] && { echo "::warning::Skipping closed or merged PR for $branch"; exit 0; }
