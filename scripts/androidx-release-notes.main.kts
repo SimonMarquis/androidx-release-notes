@@ -626,7 +626,11 @@ class GroupPageParser {
 
         // The safelist strips devsite chrome (e.g. hats-survey) but keeps its <div> wrapper, leaving an empty one behind.
         private fun Element.stripEmptyDivs(): Element = apply {
-            select("div").filter { it.children().isEmpty() && it.text().isBlank() }.forEach { it.remove() }
+            select("div").filter { it.children().isEmpty() && it.text().isBlank() }.forEach { div ->
+                // Its surrounding whitespace would otherwise leave a trailing space on the previous line.
+                listOfNotNull(div.previousSibling(), div.nextSibling()).filter { it is TextNode && it.isBlank }.forEach(Node::remove)
+                div.remove()
+            }
         }
     }
 
