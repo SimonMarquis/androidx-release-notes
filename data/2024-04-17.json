@@ -365,11 +365,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/02b55f664eba38e42e362e1af3913be1df552d55..67004410fdbff19f90caa4cc43965ab21dca1943/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha21",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha21",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha21",
       "html": "<ul>\n <li>This release was triggered due to a technical issue in the previous release that resulted in missing source jars. There are no new commits in this release.</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/02b55f664eba38e42e362e1af3913be1df552d55..67004410fdbff19f90caa4cc43965ab21dca1943/wear/compose/compose-material3"
     },

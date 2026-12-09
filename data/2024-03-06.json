@@ -257,11 +257,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/e1b82c49c59d8e976ce558aba5586f6c61bc9054..638a8d3a474af45f6ad5fdc3d6d1836ea42d1778/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha19",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha19",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha19",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have added <code>TimeText</code> to the Wear Compose Material3 library. This component shows the current time (and additional status) at the top of the screen. The new, concise Material3 API avoids duplication between linear and curved content. (<a href=\"https://android-review.googlesource.com/#/q/I4d7c3330f94a055cff326b2f71e4e7b252bb3a5c\">I4d7c3</a>)</li>\n <li>We have updated parameter names from <code>onSelected</code> to <code>onSelect</code> for <code>RadioButton</code>. (<a href=\"https://android-review.googlesource.com/#/q/I1a971db9ef5b7cc4c218edc8973d87cfb4602c1c\">I1a971</a>)</li>\n <li>Tokenize <code>RadioButton</code> and <code>SplitRadioButton</code> and also refactor the existing methods to reduce the amount of <code>CompositionLocal</code> lookup by adding cached instances of colors, and making methods of <code>RadioButtonColors</code> and <code>SplitRadioButtonColors</code> internal. (<a href=\"https://android-review.googlesource.com/#/q/I02b33fe3153a7fe596d5f83b0c6464b4eb9de282\">I02b33</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/e1b82c49c59d8e976ce558aba5586f6c61bc9054..638a8d3a474af45f6ad5fdc3d6d1836ea42d1778/wear/compose/compose-material3"
     },

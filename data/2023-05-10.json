@@ -212,11 +212,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/01bd392d5702480f8bfe61a8f8bbbea64cf362a0..6f3ac2bd197d5e61ab2708125b57d6ae4003ad68/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha04",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha04",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha04",
       "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>We have added <code>IconButton</code> to Material3, a circular button with a single slot for icon/image. There are four variations: <code>IconButton</code>, <code>FilledIconButton</code>, <code>FilledTonalIconButton</code> and <code>OutlinedIconButton</code>. For different sizes of <code>IconButton</code>, we recommend using <code>Modifier.touchTargetAwareSize</code> and <code>ExtraSmallButtonSize</code>, <code>SmallButtonSize</code>, <code>DefaultButtonSize</code> and <code>LargeButtonSizeIcon</code> provided in <code>IconButtonDefaults</code>. We also provide <code>IconButtonDefaults.iconSizeFor</code> to determine the recommended icon size for a given button size. (<a href=\"https://android-review.googlesource.com/#/q/I721d46af2b1d2d17185cbcf530e831f03a53e47e\">I721d4</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/01bd392d5702480f8bfe61a8f8bbbea64cf362a0..6f3ac2bd197d5e61ab2708125b57d6ae4003ad68/wear/compose/compose-material3"
     },

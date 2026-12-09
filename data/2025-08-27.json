@@ -275,15 +275,6 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/9bb311be04ba2343c1638d5cb466dd6c8ac83a0c..ac0232628e5809ea2a906b356273e36e7c734bd5/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
-      "version": "1.5.0",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.5.0",
-      "html": "<p><strong>Important changes since 1.4.0</strong></p>\n<p>First release of the Wear Compose Material 3 library, which supports the new Material 3 Expressive design system. This release includes:</p>\n<ul>\n <li>Updated <code>MaterialTheme</code> and dynamic color theming.</li>\n <li>New <code>AppScaffold, ScreenScaffold</code>, <code>HorizontalPagerScaffold</code>, and <code>VerticalPagerScaffold</code> components to lay out the structure of the screen and coordinate <code>ScrollIndicator</code>,<code>TimeText</code>,<code>HorizontalPageIndicator</code>, and <code>VerticalPageIndicator</code> animations.</li>\n <li>Shape morphing <code>IconButton</code>, <code>TextButton</code>, <code>IconToggleButton</code>, and <code>TextToggleButton</code>, with variations that animate when pressed or checked.</li>\n <li><code>EdgeButton</code>, which has a special shape designed for the bottom of the screen.</li>\n <li><code>ButtonGroup</code> implements an expressive group of buttons, in a row that shape-morphs when touched.</li>\n <li><code>AlertDialog</code> and <code>ConfirmationDialog</code> with variations for additional dialog content.</li>\n <li><code>TimePicker</code> and <code>DatePicker</code> components.</li>\n <li>Progress indicators include <code>CircularProgressIndicator</code> (with segmented variation), <code>ArcProgressIndicator</code>, and <code>LinearProgressIndicator</code>.</li>\n</ul>\n<p>In addition, Wear Compose Foundation 1.5.0 includes the following:</p>\n<ul>\n <li><code>TransformingLazyColumn</code>, a lazy, vertically scrolling list that supports scaling and morphing animations.</li>\n <li>Support for paging in Wear Compose Foundation with <code>HorizontalPager</code> and <code>VerticalPager</code>.</li>\n <li>Hierarchical Focus Groups - used to annotate composables in an application to keep track of the active part of the composition and coordinate focus.</li>\n</ul>\n<p>Read about more about (<a href=\"https://android-developers.googleblog.com/2025/08/introducing-material-3-expressive-for-wear-os.html\">Material 3 Expressive for Wear OS</a>)</p>",
-      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/9bb311be04ba2343c1638d5cb466dd6c8ac83a0c..ac0232628e5809ea2a906b356273e36e7c734bd5/wear/compose"
-    },
-    {
       "group": "webkit",
       "id": "webkit",
       "name": "Webkit",

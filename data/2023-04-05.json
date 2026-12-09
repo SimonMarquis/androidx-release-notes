@@ -302,11 +302,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5e7d256f82fbafb6d059ab7b18fddd87c7531553..a200cb82769634cecdb118ec4f0bfdf0b086e597/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha02",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha02",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha02",
       "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have added a <code>DefaultTextStyle</code> to Wear Compose Material 3 which defaults the <code>PlatformTextStyle.includeFontPadding</code> to true (the current setting). This will allow us to synchronize turning off font padding by default with the Compose libraries in the future (see <a href=\"https://medium.com/androiddevelopers/fixing-font-padding-in-compose-text-768cd232425b\">Fix font padding in Compose for background</a>). (<a href=\"https://android-review.googlesource.com/q/I7e461cf9492e85077b05a9eb79dc108da1a81015\">I7e461</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5e7d256f82fbafb6d059ab7b18fddd87c7531553..a200cb82769634cecdb118ec4f0bfdf0b086e597/wear/compose/compose-material3"
     },

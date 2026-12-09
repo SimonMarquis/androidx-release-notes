@@ -383,15 +383,6 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/28fb1203e01e0641625f00bce1005f140dd5c198..9bb311be04ba2343c1638d5cb466dd6c8ac83a0c/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
-      "version": "1.5.0-rc02",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.5.0-rc02",
-      "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Fixed a bug in <code>TimePicker</code> where long, internationalised strings for the period (AM/PM) could break the layout. (<a href=\"https://android-review.googlesource.com/#/q/I0fa81d6d1bc0ea9c3f222f8be07247f71e9d7bf7\">I0fa81</a>)</li>\n</ul>",
-      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/28fb1203e01e0641625f00bce1005f140dd5c198..9bb311be04ba2343c1638d5cb466dd6c8ac83a0c/wear/compose"
-    },
-    {
       "group": "window",
       "id": "window",
       "name": "WindowManager",

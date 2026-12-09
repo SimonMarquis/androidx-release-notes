@@ -329,11 +329,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/67004410fdbff19f90caa4cc43965ab21dca1943..fbd1ac175922f44c69a13545d194066ee428b342/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha22",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha22",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha22",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have updated the Material3 <code>ColorScheme</code>. (<a href=\"https://android-review.googlesource.com/#/q/I7b2b8f5feb5f6504ddc7d8690e93c3fe90799de2\">I7b2b8</a>)</li>\n <li>We have updated the Material3 Switch - as well as some color changes, the tick now matches that used for the Checkbox. (<a href=\"https://android-review.googlesource.com/#/q/Icac7bdbe6bbc1297ca2a76705f0ab7e8d26a7ebc\">Icac7b</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>Update all integration demos to use new <code>rotaryScrollable</code> modifier. (<a href=\"https://android-review.googlesource.com/#/q/I250903329c8a3115c5ccd1fa9fa7878295209abf\">I25090</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/67004410fdbff19f90caa4cc43965ab21dca1943..fbd1ac175922f44c69a13545d194066ee428b342/wear/compose/compose-material3"
     },

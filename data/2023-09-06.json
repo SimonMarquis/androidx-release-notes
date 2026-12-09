@@ -329,11 +329,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/3315f1ef094c312203fe26841287902916fbedf5..9ce75ea1baa2af10dda8f787f69c40c6654bcac1/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha11",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha11",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha11",
       "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We update updated the typography for Material3 Cards to <code>TitleMedium</code>. (<a href=\"https://android-review.googlesource.com/#/q/I597bd10236b298339794f24ceef31a6dbd2a91c3\">I597bd</a>)</li>\n <li>We have updated the typography and alignment for our Material3 <code>ListHeader</code> and <code>ListSubheader</code>. (<a href=\"https://android-review.googlesource.com/#/q/Ib5ceb8b15ce694a6ce27a3598c696a640bb76566\">Ib5ceb</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/3315f1ef094c312203fe26841287902916fbedf5..9ce75ea1baa2af10dda8f787f69c40c6654bcac1/wear/compose/compose-material3"
     },
