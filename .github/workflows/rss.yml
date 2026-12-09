@@ -38,11 +38,59 @@ jobs:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
 
-      - name: Commit and push data
+      - name: 📡 Create or update RSS sync PR
+        env:
+          TITLE: 🤖 RSS sync
         run: |
-          [[ -z "$(git status --porcelain -- data)" ]] && exit 0
-          git add data
-          git commit -m "🤖 RSS sync"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          # Stage the sync output, including new release files.
+          git add -- data
+
+          # An empty feed can leave us with neither a timestamp nor changes.
+          if [[ ! -s .rss-updated ]]; then
+            git diff --cached --quiet -- data || { echo "::error::Missing RSS timestamp for changed data"; exit 1; }
+            echo "::notice::UP-TO-DATE"; exit 0
+          fi
+
+          # Look up this feed update, including PRs whose branch was deleted.
+          branch="automation/rss-sync-$(LC_ALL=C tr -c '[:alnum:]' '-' < .rss-updated)"
+          state=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f base="$GITHUB_REF_NAME" -f state=all --jq '.[0].state // empty')
+
+          # Close a pending PR if its changes are no longer needed on the base branch.
+          if git diff --cached --quiet -- data; then
+            if [[ "$state" == open ]]; then
+              gh pr close "$branch" --delete-branch
+              echo "::notice::Closed stale PR for $branch"
+            fi
+            echo "::notice::UP-TO-DATE"; exit 0
+          fi
+
+          # Respect a previous close or merge for this timestamp.
+          [[ "$state" == closed ]] && { echo "::warning::Skipping closed or merged PR for $branch"; exit 0; }
+
+          # Preserve the PR head and its CI checks when the staged tree already matches.
+          if [[ "$state" == open ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            if git diff --cached --quiet FETCH_HEAD --; then
+              echo "::notice::PR already up to date for $branch"
+              gh pr merge "$branch" --auto --squash
+              exit 0
+            fi
+          fi
+
+          # Publish the current sync result to its timestamped branch.
+          git commit -m "$TITLE" -- data
+          git push --force origin "HEAD:refs/heads/$branch"
+
+          # Pushing updates an open PR. Create one on the first run for this timestamp.
+          if [[ "$state" == open ]]; then
+            echo "::notice::Updated existing PR for $branch"
+          else
+            gh pr create --title "$TITLE" --body "" --base "$GITHUB_REF_NAME" --head "$branch"
+            echo "::notice::Created PR for $branch"
+          fi
+
+          # Let GitHub squash-merge the PR when required checks pass.
+          gh pr merge "$branch" --auto --squash
