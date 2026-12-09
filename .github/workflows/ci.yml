@@ -26,6 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-java
+      - uses: ./.github/actions/warmup-script
 
       - uses: ./.github/actions/minify-assets
       - run: ./scripts/androidx-release-notes.main.kts build --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
@@ -53,6 +54,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 2 # Include the PR merge commit's base parent.
       - uses: ./.github/actions/setup-java
+      - uses: ./.github/actions/warmup-script
       - id: html-diff
         uses: ./.github/actions/html-diff
 
