@@ -31,18 +31,51 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-java
 
-      - run: ./scripts/androidx-release-notes.main.kts sync rss 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Sync RSS feed
+        run: |
+          feed="$RUNNER_TEMP/androidx-release-notes.xml"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://developer.android.com/feeds/androidx-release-notes.xml --output "$feed"
+          ./scripts/androidx-release-notes.main.kts sync rss --input "$feed" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: SimonMarquis/setup-github-app-as-bot@v1
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
 
-      - name: Commit and push data
+      - name: Open RSS sync PR and enable auto-merge
         run: |
-          [[ -z "$(git status --porcelain -- data)" ]] && exit 0
-          git add data
-          git commit -m "🤖 RSS sync"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git add -- data
+          git diff --cached --quiet && exit 0
+
+          updated=$(python3 - "$RUNNER_TEMP/androidx-release-notes.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          feed = ET.parse(sys.argv[1]).getroot()
+          stamp = feed.findtext("{*}updated")
+          stamps = [stamp] if stamp else [node.text for node in feed.findall("{*}entry/{*}updated")]
+          latest = max(datetime.fromisoformat(value).astimezone(timezone.utc) for value in stamps)
+          print(latest.isoformat().replace("+00:00", "Z").replace(":", ""))
+          PY
+          )
+          branch="automation/rss-sync-$updated"
+          pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f base="$GITHUB_REF_NAME" -f state=all \
+            --jq '.[0] | select(. != null) | [.state, .number] | @tsv')
+          if [[ -n "$pr" ]]; then
+            read -r state number <<< "$pr"
+            [[ "$state" == open ]] || exit 0
+          else
+            if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null; then
+              git commit -m "🤖 RSS sync"
+              git push origin "HEAD:refs/heads/$branch"
+            fi
+            git fetch --no-tags origin "refs/heads/$branch"
+            number=$(gh pr create --base "$GITHUB_REF_NAME" --head "$branch" \
+              --title "$(git log -1 --format=%s FETCH_HEAD)" --body "")
+          fi
+          gh pr merge "$number" --auto --squash
