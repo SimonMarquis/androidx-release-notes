@@ -437,11 +437,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/3f3da5079e3673cd35c9f14ffb59b9d21d6fd1b6..5e7d256f82fbafb6d059ab7b18fddd87c7531553/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha01",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#material3-1.0.0-alpha01",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha01",
       "html": "<p><strong>New Features</strong></p>\n<ul>\n <li>\n  <p>Material 3 is the next evolution of Material Design and includes updated theming and redesigned components. Material 3 on Wear Compose is designed to be cohesive with the Material 3 Compose library on Android. This first alpha release contains early, functional implementations of the following:</p>\n  <ul>\n   <li>Material theme - configures the color scheme, typography and shapes consistently across components in the library. The Material3 theme has revised colors which support accessible contrast. (<a href=\"https://android-review.googlesource.com/#/q/I8400524e8aaa1d3231571a1e29ba75850cc7f9ab\">I84005</a>)</li>\n   <li>Text/Icon - building blocks for Wear Compose apps (<a href=\"https://android.googlesource.com/platform/frameworks/support/+/2b07cd3007cc2a2afd2e730e46cd584ccafab343\">I8e06a</a>)</li>\n  </ul>\n </li>\n <li>\n  <p>We will continue to develop Wear Material (<code>androidx.wear.compose:compose-material</code>) and Wear Material 3 (<code>androidx.wear.compose:compose-material3</code>) in parallel. Future material3 releases will extend the widget set to include other familiar components from Compose for Wear OS, such as buttons, pickers, and sliders.</p>\n </li>\n <li>\n  <p>The Wear Material and Wear Material 3 libraries are mutually exclusive and should not be mixed in the same app, primarily because they reference different themes which would lead to unexpected inconsistencies.</p>\n </li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/5e7d256f82fbafb6d059ab7b18fddd87c7531553/wear/compose/compose-material3"
     },

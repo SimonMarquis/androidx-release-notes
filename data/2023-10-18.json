@@ -275,11 +275,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/1f7407d4293384a1b91bc142880e3525048b3443..465c5c5b7a0d79793bddb26a695f67aba8ea2f7e/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha14",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha14",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha14",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have removed the <code>indicatorStyle</code> parameter from the Material3 <code>HorizontalPageIndicator</code> - instead, it will follow the device screen shape (linear or round). (<a href=\"https://android-review.googlesource.com/#/q/I83728bf6fd56805a7281e98e08cde5f58553a156\">I83728</a>)</li>\n <li>We have separated the colors for <code>SplitToggleButton</code> from those for <code>ToggleButton</code>, by adding a new <code>SplitToggleButtonColors</code> class. (<a href=\"https://android-review.googlesource.com/#/q/I78bee267eeca5a62c18874b7a8ae225685f08dbe\">I78bee</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/1f7407d4293384a1b91bc142880e3525048b3443..465c5c5b7a0d79793bddb26a695f67aba8ea2f7e/wear/compose/compose-material3"
     },

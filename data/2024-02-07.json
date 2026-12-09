@@ -293,11 +293,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/51191bc12f96f233fc08995e1b4e8ff8b88bc7ce..ca2a8cf8da3a3502fccc593974f8085653e38261/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha17",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha17",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha17",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have updated the Button API to use <code>buttonColors</code> by default and removed the duplicate <code>filledButtonColors</code>. (<a href=\"https://android-review.googlesource.com/#/q/I4fe3b136aeb435d35c629e4fa0ab32bd2931b72f\">I4fe3b</a>)</li>\n <li>We have refactored default patterns for <code>ButtonColors</code>, <code>IconButtonColors</code> and <code>TextButtonColors</code> by creating a cached instance internally and reducing the usage of <code>CompositionLocal</code>. (<a href=\"https://android-review.googlesource.com/#/q/I5f51c87cd5538f78a37318366580883fe8f9d63f\">I5f51c</a>)</li>\n <li>We have removed the overhead of <code>rememberUpdatedState</code> in Component specific color classes and marked accessor methods inside color classes as internal. (<a href=\"https://android-review.googlesource.com/#/q/If657116447ba9a8c7079ca01a96d80e46af44367\">If6571</a>)</li>\n</ul>\n<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have updated <code>Modifier.minimumInteractiveComponentSize</code> to use <code>Modifier.node</code>. (<a href=\"https://android-review.googlesource.com/#/q/Iba6b72447e6ce95f323e77769ad65e6d8b962d84\">Iba6b7</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/51191bc12f96f233fc08995e1b4e8ff8b88bc7ce..ca2a8cf8da3a3502fccc593974f8085653e38261/wear/compose/compose-material3"
     },

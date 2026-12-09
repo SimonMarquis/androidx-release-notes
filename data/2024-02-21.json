@@ -239,11 +239,11 @@
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/ca2a8cf8da3a3502fccc593974f8085653e38261..e1b82c49c59d8e976ce558aba5586f6c61bc9054/wear/compose"
     },
     {
-      "group": "wear-compose-m3",
-      "id": "wear-compose-material3",
-      "name": "Wear Compose Material3",
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
       "version": "1.0.0-alpha18",
-      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose-m3#1.0.0-alpha18",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha18",
       "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have refactored the defaults pattern for <code>CardColors</code>, <code>ToggleButtonColors</code> and <code>SplitToggleButtonColors</code> by creating cached instances internally and reducing the usage of <code>CompositionLocal</code>. (<a href=\"https://android-review.googlesource.com/#/q/If3fece36743a67fda21bb2c11533d70093568802\">If3fec</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/ca2a8cf8da3a3502fccc593974f8085653e38261..e1b82c49c59d8e976ce558aba5586f6c61bc9054/wear/compose/compose-material3"
     },
