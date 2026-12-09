@@ -374,7 +374,7 @@ class Fetcher(private val mirror: Mirror?) {
         val latest = feed.selectFirst("feed > updated")?.let(::updated)
             ?: feed.select("entry > updated").maxOfOrNull(::updated)
         val timestamp = Path(".", ".rss-updated")
-        if (latest == null) timestamp.deleteIfExists() else timestamp.writeAtomically("$latest\n")
+        if (latest == null) timestamp.deleteIfExists() else timestamp.writeAtomically(latest.toString())
     }
 
     /** Returns the document at its final URL ([Document.location]), or null when the page does not exist. */
