@@ -1,0 +1,67 @@
+name: 🔍 Release note HTML diff
+description: >-
+  Diff the stored release note HTML between HEAD^1 and the checked-out data, and upload the patch.
+  Requires a checkout with fetch-depth 2, so HEAD^1 is the PR merge commit's base parent.
+outputs:
+  preview:
+    description: Truncated preview of the HTML diff
+    value: ${{ steps.report.outputs.preview }}
+  stat:
+    description: Shortstat summary of the HTML diff
+    value: ${{ steps.report.outputs.stat }}
+  artifact-url:
+    description: Download link for the complete HTML diff
+    value: ${{ steps.upload.outputs.artifact-url }}
+runs:
+  using: composite
+  steps:
+    - id: report
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        # The base commit is only present when checked out with fetch-depth 2.
+        if ! git rev-parse --verify --quiet 'HEAD^1^{commit}' > /dev/null; then
+          echo "::error::HEAD^1 is missing, check out with fetch-depth: 2"
+          exit 1
+        fi
+
+        # Skip the extraction when no release file changed.
+        git diff --quiet HEAD^1 HEAD -- ':(glob)data/*.json' && exit 0
+
+        # Export the base data, then extract both HTML snapshots.
+        work="$RUNNER_TEMP/html-diff"
+        mkdir -p "$work/base-data"
+        git archive HEAD^1:data | tar -x -C "$work/base-data"
+        ./scripts/androidx-release-notes.main.kts extract-html --input "$work/base-data" --output "$work/base"
+        ./scripts/androidx-release-notes.main.kts extract-html --output "$work/head"
+
+        # Diff the snapshots; exit code 1 only means they differ.
+        cd "$work"
+        git diff --no-index --no-prefix --no-renames --no-color --text --unified=2 -- base head > release-notes.diff || [[ $? == 1 ]]
+        [[ -s release-notes.diff ]] || exit 0
+
+        # Summarize the change, e.g. "2 files changed, 2 insertions(+), 2 deletions(-)".
+        stat=$(git diff --no-index --no-renames --shortstat -- base head) || [[ $? == 1 ]]
+
+        # Keep file headers and changed lines, under the 65,536 character PR comment limit.
+        {
+          echo "patch=$work/release-notes.diff"
+          echo "stat=${stat# }"
+          echo 'preview<<EOF'
+          LC_ALL=C awk '
+            /^diff --git / { hunk = 0 }
+            /^@@ / { hunk = 1 }
+            /^diff --git |^(new|deleted) file mode / || (hunk && /^[+-]/) {
+              if ((bytes += length($0) + 1) > 60000) { print "… (see full diff)"; exit }
+              print
+            }
+          ' release-notes.diff
+          echo EOF
+        } >> "$GITHUB_OUTPUT"
+    - id: upload
+      if: steps.report.outputs.patch != ''
+      uses: actions/upload-artifact@v7
+      with:
+        archive: false
+        path: ${{ steps.report.outputs.patch }}
