@@ -47,8 +47,7 @@ jobs:
           [[ -z "$(git status --porcelain -- data)" ]] && exit 0
           git add -- data
 
-          updated=$(< .rss-updated)
-          branch="automation/rss-sync-${updated//:/-}"
+          branch="automation/rss-sync-$(tr ':' '-' < .rss-updated)"
           state=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
             -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f base="$GITHUB_REF_NAME" -f state=all --jq '.[0].state // empty')
           [[ "$state" == closed ]] && exit 0
