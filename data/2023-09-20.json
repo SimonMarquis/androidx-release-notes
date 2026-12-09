@@ -2,7 +2,7 @@
   "date": "2023-09-20",
   "id": "tag:google.com,2016:androidx-release-notes#september_20_2023",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#september_20_2023",
-  "updated": "2023-09-20T00:00:00Z",
+  "updated": "2026-12-09T12:33:01.598849078Z",
   "entries": [
     {
       "group": "activity",
@@ -273,6 +273,15 @@
       "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#1.3.0-alpha06",
       "html": "<p><strong>Bug Fixes</strong></p>\n<ul>\n <li>We have added support for <code>Modifier.edgeSwipeToDismiss</code> with <code>SwipeToReveal</code>. (<a href=\"https://android-review.googlesource.com/#/q/I95774a7df008db12756215dc8a064001008103c5\">I95774</a>, <a href=\"https://issuetracker.google.com/issues/293444286\">b/293444286</a>)</li>\n <li>We have added samples for the Material <code>SwipeToRevealChip</code> and <code>SwipeToRevealCard</code>. (<a href=\"https://android-review.googlesource.com/#/q/Ieb9748b14e08f9bea96fa71df891fa525ae4c013\">Ieb974</a>)</li>\n <li>We have updated the baseline profiles for Wear Compose Foundation and Material libraries. (<a href=\"https://android-review.googlesource.com/#/q/I1dd1fda77f5a192ddda2c2681644c4f4f246bbb0\">I1dd1f</a>)</li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/9ce75ea1baa2af10dda8f787f69c40c6654bcac1..91bb8c1f81dcb031bda00fcd8e55f1e890b56f06/wear/compose"
+    },
+    {
+      "group": "wear-compose",
+      "id": "wear-compose-material-3",
+      "name": "Wear Compose Material 3",
+      "version": "1.0.0-alpha12",
+      "url": "https://developer.android.com/jetpack/androidx/releases/wear-compose#material3-1.0.0-alpha12",
+      "html": "<p><strong>API Changes</strong></p>\n<ul>\n <li>We have updated <code>IconButton</code> to use Material Design tokens. (<a href=\"https://android-review.googlesource.com/#/q/I3f13723c96d2ed657344b417c93866d58bceddeb\">I3f137</a>)</li>\n <li>We have updated <code>IconToggleButton</code> to use Material Design tokens. (<a href=\"https://android-review.googlesource.com/#/q/I7d2637fed5145b454c3eb53f539fd54ed8c9091c\">I7d263</a>)</li>\n <li>We have made public the constructors of <code>CheckboxColors</code>, <code>RadioButtonColors</code>, <code>SwitchColors</code>. (<a href=\"https://android-review.googlesource.com/#/q/I82b735520ebd2b76aa11ba7d9730c854aee180cc\">I82b73</a>)</li>\n</ul>",
+      "commits": "https://android.googlesource.com/platform/frameworks/support/+log/9ce75ea1baa2af10dda8f787f69c40c6654bcac1..91bb8c1f81dcb031bda00fcd8e55f1e890b56f06/wear/compose/compose-material3"
     },
     {
       "group": "wear-compose-m3",

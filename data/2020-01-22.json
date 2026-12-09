@@ -2,7 +2,7 @@
   "date": "2020-01-22",
   "id": "tag:google.com,2016:androidx-release-notes#january_22_2020",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#january_22_2020",
-  "updated": "2020-01-22T00:00:00Z",
+  "updated": "2026-12-09T12:33:01.568163342Z",
   "entries": [
     {
       "group": "activity",
@@ -28,7 +28,7 @@
       "name": "Camera-Camera2",
       "version": "1.0.0-alpha09",
       "url": "https://developer.android.com/jetpack/androidx/releases/camera#camera-camera2-1.0.0-alpha09",
-      "html": "<p><strong>API changes</strong></p>\n<ul>\n <li>\n  <p>Add camera2 interop path for extracting a Camera2 camera ID. You can extract the camera ID from <code>CameraInfo</code> using <code>Camera2CameraInfo.extractCameraId()</code>. The following code sample shows how to use this:</p>\n  <div></div>\n  <pre><code><span>Camera</span><span> </span><span>camera</span><span> </span><span>=</span><span> </span><span>provider</span><span>.</span><span>bindToLifecycle</span><span>(...);</span>\n<span>String</span><span> </span><span>cameraId</span><span> </span><span>=</span>\n<span>    </span><span>Camera2CameraInfo</span><span>.</span><span>extractCameraId</span><span>(</span><span>camera</span><span>.</span><span>getCameraInfo</span><span>());</span>\n</code></pre>\n  <p>The <code>Camera2CameraInfo</code> class requires the <code>ExperimentalCamera2Interop</code> markerClass.</p>\n </li>\n</ul>",
+      "html": "<p><strong>API changes</strong></p>\n<ul>\n <li>\n  <p>Add camera2 interop path for extracting a Camera2 camera ID. You can extract the camera ID from <code>CameraInfo</code> using <code>Camera2CameraInfo.extractCameraId()</code>. The following code sample shows how to use this:</p> \n  <pre><code><span>Camera</span><span> </span><span>camera</span><span> </span><span>=</span><span> </span><span>provider</span><span>.</span><span>bindToLifecycle</span><span>(...);</span>\n<span>String</span><span> </span><span>cameraId</span><span> </span><span>=</span>\n<span>    </span><span>Camera2CameraInfo</span><span>.</span><span>extractCameraId</span><span>(</span><span>camera</span><span>.</span><span>getCameraInfo</span><span>());</span>\n</code></pre>\n  <p>The <code>Camera2CameraInfo</code> class requires the <code>ExperimentalCamera2Interop</code> markerClass.</p>\n </li>\n</ul>",
       "commits": "https://android.googlesource.com/platform/frameworks/support/+log/94383d99a6ed372cd569bd5ab7d9aab5e0b056ba..0a3d894e8fe0217f1312fb163a89ad51bf15794e/camera/camera-camera2"
     },
     {
