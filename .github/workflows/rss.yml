@@ -44,18 +44,21 @@ jobs:
         env:
           TITLE: 🤖 RSS sync
         run: |
-          [[ -z "$(git status --porcelain -- data)" ]] && exit 0
+          [[ -z "$(git status --porcelain -- data)" ]] && { echo "::notice::UP-TO-DATE"; exit 0; }
           git add -- data
 
           branch="automation/rss-sync-$(tr ':' '-' < .rss-updated)"
           state=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
             -f head="$GITHUB_REPOSITORY_OWNER:$branch" -f base="$GITHUB_REF_NAME" -f state=all --jq '.[0].state // empty')
-          [[ "$state" == closed ]] && exit 0
+          [[ "$state" == closed ]] && { echo "::warning::Skipping closed or merged PR for $branch"; exit 0; }
 
           git commit -m "$TITLE" -- data
           git push --force origin "HEAD:refs/heads/$branch"
 
-          if [[ "$state" != open ]]; then
+          if [[ "$state" == open ]]; then
+            echo "::notice::Updated existing PR for $branch"
+          else
             gh pr create --title "$TITLE" --body "" --base "$GITHUB_REF_NAME" --head "$branch"
+            echo "::notice::Created PR for $branch"
           fi
           gh pr merge "$branch" --auto --squash
