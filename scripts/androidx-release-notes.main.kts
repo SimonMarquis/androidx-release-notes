@@ -23,6 +23,7 @@ import com.github.ajalt.clikt.parameters.options.check
 import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.option
+import com.github.ajalt.clikt.parameters.options.required
 import kotlinx.html.*
 import kotlinx.html.stream.createHTML
 import kotlinx.serialization.json.Json
@@ -48,6 +49,7 @@ import org.jsoup.safety.Safelist
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.URI
+import java.net.URLEncoder
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpRequest.BodyPublishers
@@ -70,6 +72,7 @@ import kotlin.io.path.copyToRecursively
 import kotlin.io.path.createTempFile
 import kotlin.io.path.deleteIfExists
 import kotlin.io.path.exists
+import kotlin.io.path.isDirectory
 import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.moveTo
 import kotlin.io.path.name
@@ -86,7 +89,7 @@ class ReleaseNotesCommand : NoOpCliktCommand(__FILE__.name) {
     override fun help(context: Context) = "Build and maintain the AndroidX release-notes archive."
 
     init {
-        subcommands(SyncCommand(), BuildCommand(), IgnoreCommand(), ReleasesCommand())
+        subcommands(SyncCommand(), BuildCommand(), IgnoreCommand(), ReleasesCommand(), ExtractHtmlCommand())
     }
 }
 
@@ -148,6 +151,28 @@ class IgnoreCommand : CliktCommand(name = "ignore") {
     override fun run() {
         val release = Archive().ignore(date) ?: throw UsageError("No stored release for $date")
         echo("🙈 Ignored the release of $date (${release.entries.size} entries).")
+    }
+}
+
+class ExtractHtmlCommand : CliktCommand(name = "extract-html") {
+    override fun help(context: Context) = "Write each stored release note HTML fragment to its own file."
+    private val input by option(help = "Directory containing dated release JSON files.").default(DATA_DIR)
+    private val output by option(help = "Directory receiving the extracted HTML files.").required()
+
+    override fun run() {
+        require(Path(input).isDirectory()) { "Missing data directory: $input" }
+        val destination = Path(output).createDirectories()
+        for (release in Archive(Path(input)).load()) {
+            val seen = mutableSetOf<EntryKey>()
+            for (entry in release.entries) {
+                require(seen.add(entry.key)) { "Duplicate entry on ${release.date}: ${entry.key}" }
+                val path = listOf(entry.group, entry.id, entry.version).joinToString("/") {
+                    require(it.isNotEmpty() && it != "." && it != "..") { "Invalid entry key: ${entry.key}" }
+                    URLEncoder.encode(it, Charsets.UTF_8)
+                }
+                destination.resolve("${release.date}/$path.html").writeAtomically(entry.html)
+            }
+        }
     }
 }
 

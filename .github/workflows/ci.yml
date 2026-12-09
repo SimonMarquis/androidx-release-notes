@@ -40,6 +40,22 @@ jobs:
           retention-days: ${{ github.retention_days }}
           include-hidden-files: true
 
+  html-diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      preview: ${{ steps.html-diff.outputs.preview }}
+      stat: ${{ steps.html-diff.outputs.stat }}
+      url: ${{ steps.html-diff.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # Include the PR merge commit's base parent.
+      - uses: ./.github/actions/setup-java
+      - id: html-diff
+        uses: ./.github/actions/html-diff
+
   screenshots:
     needs: build
     runs-on: ubuntu-latest
@@ -74,8 +90,8 @@ jobs:
           if-no-files-found: error
 
   comment:
-    needs: [build, screenshots]
-    # Still post the build links when screenshots fail; fork PRs cannot read the GitHub App secrets.
+    needs: [build, html-diff, screenshots]
+    # Still post the build links when screenshots or the HTML diff fail; fork PRs cannot read the GitHub App secrets.
     if: >-
       !cancelled()
       && needs.build.result == 'success'
@@ -92,13 +108,15 @@ jobs:
 
       - name: Post artifact links in PR comment
         env:
+          HTML_DIFF_PREVIEW: ${{ needs.html-diff.outputs.preview }}
+          HTML_DIFF_STAT: ${{ needs.html-diff.outputs.stat }}
+          HTML_DIFF_ROW: ${{ needs.html-diff.outputs.url && format('| Release note HTML diff | [Download]({0}) |', needs.html-diff.outputs.url) || '' }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           SITE_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts/${{ needs.build.outputs.site_artifact_id }}
           SCREENSHOTS: ${{ needs.screenshots.result == 'success' && format('[Download]({0})', needs.screenshots.outputs.artifact_url) || '❌ Failed' }}
           CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-            --edit-last --create-if-none --body-file - <<EOF
+          cat > comment.md <<EOF
           <!-- release-notes-pr -->
           #### [$GITHUB_WORKFLOW]($CI_RUN_URL)
 
@@ -106,6 +124,14 @@ jobs:
           | :--- | :--- |
           | Site | [Download]($SITE_URL) |
           | Screenshots | $SCREENSHOTS |
+          $HTML_DIFF_ROW
 
           <sub><em>The artifacts expire after $GITHUB_RETENTION_DAYS days.</em></sub>
           EOF
+          if [[ -n "$HTML_DIFF_PREVIEW" ]]; then
+            # Expand small diffs, collapse large ones.
+            open=''; (( $(wc -l <<< "$HTML_DIFF_PREVIEW") < 50 )) && open=' open'
+            printf '\n<details%s><summary><b>%s</b></summary>\n\n```diff\n%s\n```\n</details>\n' "$open" "$HTML_DIFF_STAT" "$HTML_DIFF_PREVIEW" >> comment.md
+          fi
+
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file comment.md
