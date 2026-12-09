@@ -10,7 +10,7 @@
       "name": "Android Games",
       "version": "1.0.0-alpha02",
       "url": "https://developer.android.com/jetpack/androidx/releases/games#games-performance-tuner-1.0.0-alpha02",
-      "html": "<p>The Android Gaming library was renamed to the Android Games library.</p>\n<div></div>\n<pre><code>androidx.gaming -&gt; androidx.games\n</code></pre>",
+      "html": "<p>The Android Gaming library was renamed to the Android Games library.</p>\n<pre><code>androidx.gaming -&gt; androidx.games\n</code></pre>",
       "commits": null
     }
   ]
