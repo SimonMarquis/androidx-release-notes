@@ -363,12 +363,11 @@ class Mirror(private val directory: Path) {
 /** Fetches documents following redirects, optionally through a [mirror]. */
 class Fetcher(private val mirror: Mirror?) {
     /** Loads [input], a URL or a local file whose links resolve against [baseUri]. */
-    fun load(input: String, baseUri: String, parser: Parser = Parser.htmlParser()): Document {
-        val document = if (input.startsWith("https://") || input.startsWith("http://")) fetch(input, parser) ?: error("$input does not exist")
+    fun load(input: String, baseUri: String, parser: Parser = Parser.htmlParser()): Document =
+        if (input.startsWith("https://") || input.startsWith("http://")) fetch(input, parser) ?: error("$input does not exist")
         else Jsoup.parse(Path(input), "UTF-8", baseUri, parser).also { Log.info("📂 Reading $input") }
-        if (baseUri == FEED_URL) writeRssTimestamp(document)
-        return document
-    }
+
+    fun loadRss(input: String): Document = load(input, FEED_URL, Parser.xmlParser()).also(::writeRssTimestamp)
 
     private fun writeRssTimestamp(feed: Document) {
         fun updated(element: Element) = OffsetDateTime.parse(element.text()).toInstant()
@@ -751,7 +750,7 @@ class Sync(
 
     /** The listed releases to sync, or null to sync whole groups. */
     private fun select(): List<ListedRelease>? = when (source) {
-        Source.Rss -> fetcher.load(input ?: FEED_URL, FEED_URL, Parser.xmlParser()).rssReleases()
+        Source.Rss -> fetcher.loadRss(input ?: FEED_URL).rssReleases()
         Source.AllChannel -> fetcher.load(input ?: ALL_CHANNEL_URL, ALL_CHANNEL_URL).allChannelReleases()
         is Source.Groups -> null
     }?.sameDaysMerged()?.selected()
