@@ -1175,8 +1175,6 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
         write(SitePage.DatesIndex, decorated)
         write(SitePage.GroupsIndex, decorated)
         write(SitePage.ArtifactsIndex, decorated)
-        // The dated pages moved from the site root to dates/; keep the old URLs working with redirect stubs.
-        decorated.forEach { release -> output.resolve("${release.date}.html").writeAtomically(redirectStub(release.date)) }
         val sitemapXml = sitemap(lastModified)
         output.resolve("sitemap.xml").writeAtomically(sitemapXml)
         output.resolve("sitemap.xml.gz").writeAtomically(sitemapXml.gzip())
@@ -1544,26 +1542,6 @@ class SiteRenderer(private val static: Path, private val output: Path, private v
     }
 
     private fun plural(count: Int, one: String, many: String) = "$count ${if (count == 1) one else many}"
-
-    private fun redirectStub(date: LocalDate): String = "<!DOCTYPE html>\n" + createHTML(prettyPrint = true).html {
-        head {
-            meta(charset = "utf-8")
-            meta {
-                attributes["http-equiv"] = "refresh"
-                attributes["content"] = "0;url=${SitePage.Dated(date).path}"
-            }
-            link(rel = "canonical", href = siteUrl + SitePage.Dated(date).path)
-            title("The release notes for ${date.heading} moved")
-        }
-        body {
-            val path = SitePage.Dated(date).path
-            p {
-                +"These release notes moved to "
-                a(path) { +path }
-                +"."
-            }
-        }
-    }
 
     //endregion
 
