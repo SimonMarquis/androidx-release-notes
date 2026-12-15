@@ -22,18 +22,18 @@ jobs:
     outputs:
       site_artifact_id: ${{ steps.site.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-java
-      - uses: ./.github/actions/warmup-script
+      - uses: $/.github/actions/setup-java
+      - uses: $/.github/actions/warmup-script
 
-      - uses: ./.github/actions/minify-assets
+      - uses: $/.github/actions/minify-assets
       - run: ./scripts/androidx-release-notes.main.kts build --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
       # Native Pages previews are in private alpha. See https://github.com/actions/deploy-pages/issues/337
       - name: Upload complete site
         id: site
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: site
           path: site
@@ -49,14 +49,14 @@ jobs:
       stat: ${{ steps.html-diff.outputs.stat }}
       url: ${{ steps.html-diff.outputs.artifact-url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 2 # Include the PR merge commit's base parent.
-      - uses: ./.github/actions/setup-java
-      - uses: ./.github/actions/warmup-script
+      - uses: $/.github/actions/setup-java
+      - uses: $/.github/actions/warmup-script
       - id: html-diff
-        uses: ./.github/actions/html-diff
+        uses: $/.github/actions/html-diff
 
   screenshots:
     needs: build
@@ -65,26 +65,26 @@ jobs:
     outputs:
       artifact_url: ${{ steps.screenshots.outputs.artifact-url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: .github/actions
       - name: Download site
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           artifact-ids: ${{ needs.build.outputs.site_artifact_id }}
           path: site
 
       - name: Capture screenshots
         timeout-minutes: 10
-        uses: ./.github/actions/screenshot
+        uses: $/.github/actions/screenshot
         with:
           page: site/index.html
           output: screenshots
           optimize: false
       - name: Upload screenshots
         id: screenshots
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: screenshots
           path: screenshots/*.png
