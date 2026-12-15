@@ -25,10 +25,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-java
-      - uses: ./.github/actions/warmup-script
+      - uses: $/.github/actions/setup-java
+      - uses: $/.github/actions/warmup-script
 
-      - uses: ./.github/actions/minify-assets
+      - uses: $/.github/actions/minify-assets
       - run: ./scripts/androidx-release-notes.main.kts build --minified 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
       # Native Pages previews are in private alpha. See https://github.com/actions/deploy-pages/issues/337
       - name: Upload complete site
@@ -53,10 +53,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2 # Include the PR merge commit's base parent.
-      - uses: ./.github/actions/setup-java
-      - uses: ./.github/actions/warmup-script
+      - uses: $/.github/actions/setup-java
+      - uses: $/.github/actions/warmup-script
       - id: html-diff
-        uses: ./.github/actions/html-diff
+        uses: $/.github/actions/html-diff
 
   screenshots:
     needs: build
@@ -77,7 +77,7 @@ jobs:
 
       - name: Capture screenshots
         timeout-minutes: 10
-        uses: ./.github/actions/screenshot
+        uses: $/.github/actions/screenshot
         with:
           page: site/index.html
           output: screenshots
