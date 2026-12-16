@@ -60,7 +60,6 @@ runs:
                 --hide-scrollbars \
                 --force-device-scale-factor="$dpr" \
                 --window-size="$width,$height" \
-                --virtual-time-budget=2000 \
                 $([[ "$theme" == dark ]] && echo --force-dark-mode) \
                 --screenshot="$screenshot" \
                 "file://$(realpath "$PAGE")"
