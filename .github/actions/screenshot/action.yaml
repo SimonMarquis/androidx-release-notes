@@ -52,6 +52,8 @@ runs:
                 --no-sandbox \
                 --no-first-run \
                 --disable-gpu \
+                --enable-logging=stderr \
+                --v=1 \
                 --enable-features=OverlayScrollbar:mode/overlay \
                 --hide-scrollbars \
                 --force-device-scale-factor="$dpr" \
