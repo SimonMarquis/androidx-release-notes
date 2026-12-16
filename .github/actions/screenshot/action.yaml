@@ -55,6 +55,7 @@ runs:
                 --enable-logging=stderr \
                 --v=1 \
                 --host-resolver-rules="MAP * ~notfound" \
+                --blink-settings=ImagesEnabled=false \
                 --enable-features=OverlayScrollbar:mode/overlay \
                 --hide-scrollbars \
                 --force-device-scale-factor="$dpr" \
