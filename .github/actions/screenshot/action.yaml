@@ -54,6 +54,7 @@ runs:
                 --disable-gpu \
                 --enable-logging=stderr \
                 --v=1 \
+                --host-resolver-rules="MAP * ~notfound" \
                 --enable-features=OverlayScrollbar:mode/overlay \
                 --hide-scrollbars \
                 --force-device-scale-factor="$dpr" \
