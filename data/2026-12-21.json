@@ -2,9 +2,36 @@
   "date": "2026-12-21",
   "id": "tag:google.com,2016:androidx-release-notes#december_21_2026",
   "link": "https://developer.android.com/jetpack/androidx/versions/all-channel#december_21_2026",
-  "updated": "2026-12-22T00:16:35.265418927Z",
+  "updated": "2026-12-27T17:42:01.038051444Z",
   "rssUpdated": "2026-12-21T00:00:00Z",
   "entries": [
+    {
+      "group": "media3",
+      "id": "media3",
+      "name": "Media3",
+      "version": "1.9.5",
+      "url": "https://developer.android.com/jetpack/androidx/releases/media3#1.9.5",
+      "html": "<ul>\n <li>Audio:\n  <ul>\n   <li>Fix an issue during consecutive offloaded audio playback where <code>AudioTrack</code> timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.</li>\n  </ul></li>\n</ul>",
+      "commits": "https://github.com/androidx/media/commits/1.9.5"
+    },
+    {
+      "group": "media3",
+      "id": "media3",
+      "name": "Media3",
+      "version": "1.10.2",
+      "url": "https://developer.android.com/jetpack/androidx/releases/media3#1.10.2",
+      "html": "<ul>\n <li>Audio:\n  <ul>\n   <li>Fix an issue during consecutive offloaded audio playback where <code>AudioTrack</code> timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.</li>\n  </ul></li>\n</ul>",
+      "commits": "https://github.com/androidx/media/commits/1.10.2"
+    },
+    {
+      "group": "media3",
+      "id": "media3",
+      "name": "Media3",
+      "version": "1.11.2",
+      "url": "https://developer.android.com/jetpack/androidx/releases/media3#1.11.2",
+      "html": "<ul>\n <li>Audio:\n  <ul>\n   <li>Fix an issue during consecutive offloaded audio playback where <code>AudioTrack</code> timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.</li>\n  </ul></li>\n</ul>",
+      "commits": "https://github.com/androidx/media/commits/1.11.2"
+    },
     {
       "group": "media3",
       "id": "media3",
